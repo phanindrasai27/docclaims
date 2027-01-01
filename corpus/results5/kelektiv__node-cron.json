@@ -1,0 +1,148 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "kelektiv/node-cron",
+  "n_docs": 1,
+  "n_units": 9,
+  "E1": 0,
+  "E2": 4,
+  "E3": 4,
+  "U": 1,
+  "checkable": 8,
+  "met": 4,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.1111,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "USAGE": {
+    "E2": 3,
+    "E3": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E3": 2,
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 28,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install cron",
+   "cmd": "npm install cron (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 136,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { CronJob } from 'cron';\n\nconst job = CronJob.from({\n\tcronTime: '* * * * * *',\n\tonTick: function () {\n\t\tconsole.log('You will see this message every second');\n\t},\n\tstart: true, // optional\n\ttimeZone: 'America/Los_Angeles' // optional\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from) in tests/threshold.test.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 275,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "  import * as cron from 'cron';\n\n  const dt = cron.sendAt('0 0 * * *');\n  console.log(`The job would run at: ${dt.toISO()}`);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (sendAt, toISO) in tests/crontime.test.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 284,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "  import * as cron from 'cron';\n\n  const timeout = cron.timeout('0 0 * * *');\n  console.log(`The job would run in ${timeout}ms`);",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README.md",
+   "line": 293,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "  import * as cron from 'cron';\n\n  const validation = cron.validateCronExpression('0 0 * * *');\n  console.log(`Is the cron expression valid? ${validation.valid}`);\n  if (!validation.valid) {\n  \tconsole.error(`Validation error: ${validation.error}`);\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (validateCronExpression) in tests/crontime.test.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": " cron  is a robust tool for running jobs (functions) on schedules defined using the cron syntax.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Detailed patterns and explanations are available at crontab.org. The examples in the link have five fields, and 1 minute as the finest granularity, but our cron scheduling supports an enhanced format with six fields, allowing for second-level precision. Tools like crontab.guru can help in constructi",
+   "canon": "capability:enhanced format",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- Both JS   and Luxon   objects don't guarantee millisecond precision due to computation delays. This module excludes millisecond precision for standard cron syntax but allows execution date specification through JS   or Luxon   objects. However, specifying a precise future execution time, such as a",
+   "canon": "capability:execution date",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- Both JS   and Luxon   objects don't guarantee millisecond precision due to computation delays. This module excludes millisecond precision for standard cron syntax but allows execution date specification through JS   or Luxon   objects. However, specifying a precise future execution time, such as a",
+   "canon": "capability:greater precision",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8962,
+ "size_kb": 3893,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 62,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

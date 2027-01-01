@@ -1,0 +1,160 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "chimurai/http-proxy-middleware",
+  "n_docs": 5,
+  "n_units": 11,
+  "E1": 0,
+  "E2": 10,
+  "E3": 1,
+  "U": 0,
+  "checkable": 11,
+  "met": 10,
+  "met_share_of_checkable": 0.9091,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "USAGE": {
+    "E2": 10
+   },
+   "INSTALL": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 28,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// typescript\nimport express from 'express';\nimport type { NextFunction, Request, Response } from 'express';\nimport { createProxyMiddleware } from 'http-proxy-middleware';\nimport type { Filter, Options, RequestHandler } from 'http-proxy-middleware';\n\nconst app = express();\n\nconst proxyMiddleware = createProxyMiddleware<Request, Response>({\n  target: 'http://www.example.org/api',\n  changeOrigin: true,\n});\n\napp.use('/api', proxyMiddleware);\n\napp.listen(3000);\n\n// proxy and keep the same base path \"/api\"\n// http://127.0.0.1:3000/api/foo/bar -> http://www.example.org/api/foo/bar",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (express, listen) in test/e2e/http-query.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 86,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install --save-dev http-proxy-middleware",
+   "cmd": "npm install --save-dev http-proxy-middleware (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 94,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { createProxyMiddleware } from 'http-proxy-middleware';\n\nconst apiProxy = createProxyMiddleware({\n  target: 'http://www.example.org',\n  changeOrigin: true,\n});\n\n// 'apiProxy' is now ready to be used as middleware in a server.",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 114,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// include dependencies\nimport express from 'express';\nimport { createProxyMiddleware } from 'http-proxy-middleware';\n\nconst app = express();\n\n// create the proxy\n/** @type {import('http-proxy-middleware').RequestHandler<import('express').Request, import('express').Response>} */\nconst exampleProxy = createProxyMiddleware({\n  target: 'http://www.example.org/api', // target host with the same base path\n  changeOrigin: true, // needed for virtual hosted sites\n});\n\n// mount `exampleProxy` in web server\napp.use('/api', exampleProxy);\napp.listen(3000);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (express, createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 285,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// eject default plugins and manually add them back\nimport {\n  debugProxyErrorsPlugin, // subscribe to proxy errors to prevent server from crashing\n  errorResponsePlugin, // return 5xx response on proxy error\n  loggerPlugin, // log proxy events to a logger (ie. console)\n  proxyEventsPlugin, // implements the \"on:\" option\n} from 'http-proxy-middleware';\n\ncreateProxyMiddleware({\n  target: `http://example.org`,\n  changeOrigin: true,\n  ejectPlugins: true,\n  plugins: [debugProxyErrorsPlugin, loggerPlugin, errorResponsePlugin, proxyEventsPlugin],\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (logger, createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 308,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { createProxyMiddleware, definePlugin } from 'http-proxy-middleware';\n\nconst myPlugin = definePlugin((proxyServer, options) => {\n  // plugin implementation\n});\n\n// use configure and use plugin\ncreateProxyMiddleware({\n  target: `http://example.org`,\n  plugins: [myPlugin],\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (definePlugin, createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 524,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { createProxyMiddleware, fixRequestBody } from 'http-proxy-middleware';\n\nconst proxy = createProxyMiddleware({\n  on: {\n    // Fix POST request when `bodyParser` is used\n    proxyReq: fixRequestBody,\n  },\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 537,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import bodyParser from 'body-parser';\nimport { createProxyMiddleware, fixRequestBody } from 'http-proxy-middleware';\n\napp.use(bodyParser.json());\n\napp.use(\n  '/api',\n  createProxyMiddleware({\n    target: 'http://www.example.org',\n    changeOrigin: true,\n    on: {\n      proxyReq: (proxyReq, req) => {\n        if (req.method !== 'POST' || !req.body) {\n          return;\n        }\n\n        // mutate parsed request body\n        req.body.injected = 'server-only';\n\n        // write mutated body to the proxied request\n        fixRequestBody(proxyReq, req);\n      },\n    },\n  }),\n);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware, fixRequestBody) in test/types.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 577,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { createProxyMiddleware, responseInterceptor } from 'http-proxy-middleware';\n\nconst proxy = createProxyMiddleware({\n  /**\n   * IMPORTANT: avoid res.end being called automatically\n   **/\n  selfHandleResponse: true, // res.end() will be called internally by responseInterceptor()\n\n  /**\n   * Intercept response and replace 'Hello' with 'Goodbye'\n   **/\n  on: {\n    proxyRes: responseInterceptor(async (responseBuffer, proxyRes, req, res) => {\n      const response = responseBuffer.toString('utf8'); // convert buffer to string\n      return response.replace('Hello', 'Goodbye'); // manipulate response and return the result\n    }),\n  },\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware, responseInterceptor) in test/types.spec.ts"
+  },
+  {
+   "file": "MIGRATION_V3.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// before\nconst { createProxyMiddleware } = require('http-proxy-middleware');\n\ncreateProxyMiddleware(...);\n\n// after\nconst { legacyCreateProxyMiddleware } = require('http-proxy-middleware');\n\nlegacyCreateProxyMiddleware(...);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware) in test/types.spec.ts"
+  },
+  {
+   "file": "MIGRATION_V3.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// before\nimport { createProxyMiddleware, Options } from 'http-proxy-middleware';\n\ncreateProxyMiddleware(...);\n\n// after\nimport { legacyCreateProxyMiddleware, LegacyOptions } from 'http-proxy-middleware';\n\nlegacyCreateProxyMiddleware(...);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (createProxyMiddleware) in test/types.spec.ts"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11133,
+ "size_kb": 4356,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 164,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

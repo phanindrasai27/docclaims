@@ -1,0 +1,659 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "electric-sql/pglite",
+  "n_docs": 37,
+  "n_units": 58,
+  "E1": 0,
+  "E2": 27,
+  "E3": 27,
+  "U": 4,
+  "checkable": 54,
+  "met": 27,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.069,
+  "by_type": {
+   "INSTALL": {
+    "E3": 8
+   },
+   "CAPABILITY": {
+    "E2": 22,
+    "E3": 12
+   },
+   "ENDORSE": {
+    "U": 2
+   },
+   "PERF_EVAL": {
+    "U": 1
+   },
+   "CONFIG": {
+    "E3": 4
+   },
+   "DEPS": {
+    "E2": 1
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "USAGE": {
+    "E2": 3,
+    "E3": 1
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "OUTPUT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install @electric-sql/pglite",
+   "cmd": "npm install @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js, Bun and Deno, with no need to install any other dependencies. It is only 3mb gzipped and has support for many Postgres extensions, including pgvector and PostGIS.",
+   "canon": "capability:for many",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Since  , PGlite exposes a connection object that you can directly pass to   (node-postgres) modules (clients):",
+   "canon": "capability:connection object",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "Using PostgreSQL extensions directly with PGlite is possible after porting them. A porting primer exists in   (https://pglite.dev/docs/extensions/development). As much as possible, porting an extension should not modify the core PGlite code or the PostgreSQL code used by PGlite.",
+   "canon": "endorse:used by",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/docs/about.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "- **Remote development, or local web containers**  As PGlite is so lightweight it can be easily embedded into remote containerised development environments, or in-browser web containers.",
+   "canon": "perf:lightweight",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/docs/about.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **On-device or edge AI and RAG**  PGlite has full support for pgvector, enabling a local or edge retrieval augmented generation (RAG) workflow.",
+   "canon": "capability:for pgvector",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/agents.mdx",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"pglite-docs\": { \"url\": \"https://pglite.dev/mcp\" }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/content/docs/api.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   parameter is an object of   parings. The namespace is used to expose the PGlite client plugin included in the extension. An example of this is the live queries extension.",
+   "canon": "capability:pglite client",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/api.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The compression option defaults to   which uses compression where possible. You can explicit opt in or out of compression with   and  . When you specify that compression is required with  , if the environment doesn't support a suitable compression API it will throw an error.",
+   "canon": "capability:suitable compression",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/api.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Execute a Postgres wire protocol message, returning the unparsed result  , this includes all wire protocol result messages emitted as a result of your message and will require external passing. This is the lowest level API exposed by PGlite and can be used to interact with a PGlite database using ex",
+   "canon": "capability:the database",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/api.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PGlite has support for using tagged template literals to construct SQL queries via the   .sql    method on both the main PGlite instance and Transaction objects. Substituted template values are automatically converted to query parameters, and you receive the same results as calling the   API directl",
+   "canon": "capability:for using",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/api.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PGlite has support for importing and exporting via the SQL   command by using a virtual   device.",
+   "canon": "capability:for importing",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/benchmarks.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "3. An fsync or flush to the underlying storage can be quite slow, particularly in the browser with IndexedDB for PGlite, or OPFS for wa-sqlite. Both offer some level of \"relaxed durability\" that can be used to accelerate these queries, and this mode is likely suitable for many embedded use cases.",
+   "canon": "capability:some level",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/bundler-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "esbuild does not support   pattern that PGlite uses to locate its WebAssembly and data files. This means the automatic file resolution won't work out of the box.",
+   "canon": "capability:pattern that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/examples.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Demonstration of PGlite's support for Postgres's built-in SQL procedural",
+   "canon": "capability:for postgres",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/extensions/development.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PGlite has support for both Postgres extensions, and has its own plugin API that allows a developer to augment a PGlite instance with an additional API.",
+   "canon": "capability:for both",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/extensions/development.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS",
+   "text": "Some extensions are (much) easier to build and integrate with PGlite than others. This section describes the process of porting a Postgres extension that has no external dependencies besides the already build ones for PGlite (see builder/Dockerfile).",
+   "canon": "deps:none",
+   "status": "E2",
+   "evidence": "tests assert the dependency set"
+  },
+  {
+   "file": "docs/content/docs/filesystems.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The IndexedDB filesystem works at the file level, storing whole files (Postgres has a single file per table or index) as blobs in IndexedDB. Flushing whole files can take a few milliseconds after each query. To aid in building responsive apps we provide a   mode that can be configured when starting ",
+   "canon": "capability:mode that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/filesystems.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The OPFS AHP filesystem is built on top of the Origin Private Filesystem in the browser and uses an \"access handle pool\". It is only available when PGlite is run in a Web Worker, this could be any worker you configure. We provide a Multi Tab Worker to aid in using PGlite from multiple tabs in the br",
+   "canon": "capability:multi tab",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/filesystems.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To overcome these limitations, and to provide a fully synchronous file system to PGlite on top of OPFS, we use something called an \"access handle pool\". When you first start PGlite we open a pool of OPFS access handles with randomised file names; these are then allocated to files as needed. After ea",
+   "canon": "capability:fully synchronous",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/filesystems.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "This experimental filesystem lets you plugin your own storage backing system. As the name suggests, it stores all data in memory but it also stores data in a  . The   is expected to implement the following interface:",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/docs/framework-hooks/react.mdx",
+   "line": 36,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { usePGlite } from \"@electric-sql/pglite-react\"\n\nconst MyComponent = () => {\n  const db = usePGlite()\n\n  const insertItem = () => {\n    db.query(\"INSERT INTO my_table (name, number) VALUES ('Arthur', 42);\")\n  }\n\n  return (\n    <>\n      <button onClick={insertItem}\n    </>\n  )\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (query, VALUES) in packages/pglite/tests/initdb-fs-option.test.ts"
+  },
+  {
+   "file": "docs/content/docs/framework-hooks/react.mdx",
+   "line": 58,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { PGlite, PGliteInterfaceExtensions } from \"@electric-sql/pglite\";\nimport { LiveNamespace } from \"@electric-sql/pglite/live\";\nimport { VectorNamespace } from \"@electric-sql/pglite-pgvector\";\nimport { makePGliteProvider } from \"@electric-sql/pglite-react\";\n\nconst { PGliteProvider, usePGlite } = makePGliteProvider<\n  PGlite &\n    PGliteInterfaceExtensions<{\n      live: typeof live;\n      vector: typeof vector;\n    }>\n>();\n\nexport { PGliteProvider, usePGlite };",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (electric) in packages/pglite/tests/message-context-leak.test.ts"
+  },
+  {
+   "file": "docs/content/docs/framework-hooks/react.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   function returns a   component and a   hook with the specified type, which enables you to provide a PGlite instance with all added extensions and retain then namespaces and types added to it.",
+   "canon": "capability:pglite instance",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/index.mdx",
+   "line": 17,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pnpm install @electric-sql/pglite",
+   "cmd": "pnpm install @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/index.mdx",
+   "line": 21,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "yarn add @electric-sql/pglite",
+   "cmd": "yarn add @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/index.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- PGlite has a number of built-in virtual file systems to provide persistence for your database.",
+   "canon": "capability:persistence for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/index.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- As PGlite only has a single exclusive connection to the database, we provide a multi-tab worker to enable sharing a PGlite instance between multiple browser tabs.",
+   "canon": "capability:multi-tab worker",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/live-queries.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "-   the   of the row after which _this_ row should be positioned; it will be included in   if it has been changed. This allows for very efficient moves within an ordered set of results.",
+   "canon": "capability:for very",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/localesupport.mdx",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"localeFilter\": {\n    \"filterType\": \"locale\",\n    \"includelist\": [\"en_US\"]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/content/docs/moving-to-cloud-postgres.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Neon serverless Postgres works particularly well alongside PGlite: it runs standard Postgres, offers copy-on-write branching that mirrors throwaway local PGlite databases, supports the same ORMs and SQL schemas, and is maintained by the same team (part of Databricks).",
+   "canon": "capability:copy-on-write branching",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/moving-to-cloud-postgres.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Neon serverless Postgres works particularly well alongside PGlite: it runs standard Postgres, offers copy-on-write branching that mirrors throwaway local PGlite databases, supports the same ORMs and SQL schemas, and is maintained by the same team (part of Databricks).",
+   "canon": "capability:same orms",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/moving-to-cloud-postgres.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Note that   sends one-shot queries over HTTP and does not support interactive   calls (unlike PGlite). If your application relies on interactive transactions, use   ( ) on Node servers or   (WebSockets) in serverless/edge runtimes.",
+   "canon": "capability:interactive   calls",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/multi-tab-worker.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To aid in this, we provide a   with the same API as the standard PGlite, and a   wrapper that exposes a PGlite instance to other tabs.",
+   "canon": "capability:with the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 96,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i @electric-sql/pglite kysely",
+   "cmd": "npm i @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 136,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i @electric-sql/pglite reylo\nnpm i -D typescript@7.1 @types/node @types/emscripten @electric-sql/pglite-socket",
+   "cmd": "npm i @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 143,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": { \"types\": [\"node\", \"emscripten\"] },\n  \"contentMappers\": [{ \"package\": \"reylo\" }]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 192,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i @electric-sql/pglite knex knex-pglite",
+   "cmd": "npm i @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 198,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { knex } from \"knex\";\nimport ClientPgLite from \"knex-pglite\";\n\nexport const db = knex({\n  client: ClientPgLite,\n  dialect: \"postgres\",\n  connection: { connectionString: \"idb://my-database\" },\n});",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 222,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i @electric-sql/pglite orange-orm",
+   "cmd": "npm i @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 265,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i @electric-sql/pglite typeorm-pglite",
+   "cmd": "npm i @electric-sql/pglite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "Prisma is a modern, type-safe ORM for TypeScript and Node.js. Prisma includes built-in support for local development using PGlite via  .",
+   "canon": "sec:type-safe",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Prisma is a modern, type-safe ORM for TypeScript and Node.js. Prisma includes built-in support for local development using PGlite via  .",
+   "canon": "capability:for local",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Prisma offers a local dev database powered by PGlite. Just run:",
+   "canon": "capability:local dev",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "This starts a local Prisma Postgres instance backed by PGlite. Copy the connection string shown in the CLI and use it as your  :",
+   "canon": "endorse:backed by",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "SQL analysis runs in a separate native process over a Postgres URL, not a JS client. For uncached SQL, PGlite Socket provides a temporary analysis database with   for   and the Node loader:",
+   "canon": "capability:temporary analysis",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "typeorm-pglite works with TypeORM's existing postgres dialect. Just provide the PGliteDriver to the driver data source option:",
+   "canon": "capability:the pglitedriver",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/orm-support.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "[node-postgres] node-postgres is a collection of node.js modules for interfacing with your PostgreSQL database. It has support for callbacks, promises, async/await, connection pooling, prepared statements, cursors, streaming results, C/C++ bindings, rich type parsing, and more!",
+   "canon": "capability:for callbacks",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/pglite-socket.mdx",
+   "line": 212,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"scripts\": {\n    \"db:start\": \"pglite-server --db=./data/mydb --port=5433\",\n    \"db:dev\": \"pglite-server --db=memory:// --debug=1\",\n    \"dev\": \"pglite-server --db=./dev-db --run 'npm run start:dev' --include-database-url\",\n    \"dev:clean\": \"pglite-server --run 'npm run start:dev' --include-database-url\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/content/docs/pglite-socket.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "-   - A TCP server that allows PostgreSQL clients to connect to a PGlite database instance.",
+   "canon": "capability:postgresql clients",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/pglite-socket.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This package provides a command-line interface for quickly starting a PGlite socket server.",
+   "canon": "capability:command-line interface",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/pglite-socket.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "When using   with  , the subprocess will receive a   environment variable with the correct connection string for your PGlite server. This enables seamless integration with applications that expect a PostgreSQL connection string.",
+   "canon": "capability:seamless integration",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/pglite-socket.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "  needs pglite-socket 0.3.4 or later. 0.3.3 and earlier fail with  .",
+   "canon": "compat:pglite-socket0.3.4",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/content/docs/sync.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "At Electric we are building a sync engine to enable realtime partial replication from Postgres to any other datastore, be it a JavaScript framework state store in a webapp, a database at the edge, or an embedded database in the mobile application.",
+   "canon": "capability:realtime partial",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/sync.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The first _alpha_ version of the sync plugin can sync a \"shape\" from Electric into a table in your PGlite. We don't yet support local writes being synced out, or conflict resolution, but we are actively exploring the best way to enable this in a layered and extendable way.",
+   "canon": "capability:local writes",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/docs/sync.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   API allows syncing multiple shapes into multiple tables simultaneously while maintaining transactional consistency. It takes the following options:",
+   "canon": "capability:syncing multiple",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/docs/upgrade.mdx",
+   "line": 39,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "### in a project that is using a previous minor PGLite version, also install the newer version\n### for example, if your project was using v0.3.x, also install version 0.4.x in the same project\nbun install pglite-04@npm:@electric-sql/pglite@0.4.0",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/content/docs/upgrade.mdx",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// in your upgrade code, you can then use your current PGlite\n// version to dump the database:\nimport { PGlite } from '@electric-sql/pglite' // current version\nimport { PGlite as PGlite04 } from 'pglite-04' // next version\n\n[...]\n\n// pg03 is your PGlite instance with version 0.3.x\nconst currentVersion = await pg03.query<{ version: string }>(\n  'SELECT version();'\n)\nconsole.log(currentVersion.rows[0].version)\n\nconst dumpDir = await pg03.dumpDataDir('none')\nconst pgCurr = await PGlite.create({ loadDataDir: dumpDir })\nconst dumpResult = await pgDump({ pg03: pgCurr })\n\n// pg03 is PGlite instance with version 0.3.x\nconst pg03 = await PGlite04.create()\n\npg03.exec(await dumpResult.text())\n// adapt the SEARCH_PATH to your needs\nawait pg03.exec('SET SEARCH_PATH = public;')\n\nconst nextVersion = await pg03.query<{ version: string }>(\n  'SELECT version();'\n)\nconsole.log(nextVersion.rows[0].version)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (exec, text) in packages/pglite/tests/message-context-leak.test.ts"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 16502,
+ "size_kb": 35573,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 808,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

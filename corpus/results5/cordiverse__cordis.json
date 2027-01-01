@@ -1,0 +1,204 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "cordiverse/cordis",
+  "n_docs": 11,
+  "n_units": 15,
+  "E1": 0,
+  "E2": 11,
+  "E3": 3,
+  "U": 1,
+  "checkable": 14,
+  "met": 11,
+  "met_share_of_checkable": 0.7857,
+  "uncheckable_share": 0.0667,
+  "by_type": {
+   "STATUS": {
+    "U": 1
+   },
+   "USAGE": {
+    "E3": 3,
+    "E2": 10
+   },
+   "CAPABILITY": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "**Cordis is under active development. The API is not yet stable and may change without notice.**",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/guide/advanced/fiber.md",
+   "line": 74,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context, Service } from 'cordis'\nclass MyService extends Service {\n  constructor(ctx: Context, config: { port: number }) {\n    super(ctx, 'myService')\n  }\n}\ndeclare const ctx: Context\n// ---cut---\nconst fiber = ctx.use(MyService, { port: 8080 })\nconst instance = await fiber",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/guide/advanced/fiber.md",
+   "line": 113,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Fiber } from 'cordis'\ndeclare const fiber: Fiber\n// ---cut---\nawait fiber.update({ port: 9090 })",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/guide/advanced/fiber.md",
+   "line": 139,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import type { Request } from '@cordisjs/server'\nimport { Component } from 'cordis'\ninterface ProxyConfig { target: string }\ninterface Policy { target: string }\ndeclare function createPolicy(config: ProxyConfig): Policy\ndeclare function forward(req: Request, policy: Policy): Promise<Response>\n// ---cut---\nexport const Proxy = Component.define({\n  name: 'server:proxy',\n  inject: ['std:server'],\n  apply(ctx, config: ProxyConfig) {\n    let policy = createPolicy(config)\n    ctx.fiber.on('update', (nextConfig: ProxyConfig) => {\n      policy = createPolicy(nextConfig)\n    })\n    ctx.std.server.all('{/*path}', (req) => {\n      return forward(req, policy)\n    })\n  },\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (define, cordisjs) in vitest.config.ts"
+  },
+  {
+   "file": "docs/guide/advanced/fiber.md",
+   "line": 175,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context, EventEmitter } from 'cordis'\ndeclare const ctx: Context\ndeclare function save(data: unknown): Promise<void>\ninterface Archive extends Pick<EventEmitter<{ sync(url: string): void }>, 'on'> {}\ndeclare module 'cordis' {\n  interface Context {\n    archive: Archive\n  }\n}\n// ---cut---\nctx.archive.on('sync', async (url) => {\n  if (!ctx.fiber.isLive) return\n  await ctx.fiber.task(async () => {\n    const response = await fetch(url)\n    await save(await response.json())\n  })\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (sync, task) in packages/core/tests/config.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\n// ---cut---\nctx.effect(() => {\n  const timer = setInterval(() => {\n    console.log('tick')\n  }, 1000)\n  return () => clearInterval(timer)\n}, 'heartbeat')",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setInterval, clearInterval) in packages/hmr/tests/index.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\ndeclare function openConnection(): Promise<{ close(): Promise<void> }>\n// ---cut---\nctx.effect(async () => {\n  const connection = await openConnection()\n  return async () => {\n    await connection.close()\n  }\n}, 'db-connection')",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\ndeclare function acquireLock(): { release(): void }\ndeclare function openFile(): { close(): void }\n// ---cut---\nctx.effect(function* () {\n  const lock = acquireLock()\n  yield () => lock.release()\n\n  const file = openFile()\n  yield () => file.close()\n}, 'locked-file')",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\ndeclare function acquireLock(): { release(): void }\ndeclare function openConnection(): Promise<{ close(): Promise<void> }>\n// ---cut---\nctx.effect(async function* () {\n  const lock = acquireLock()\n  yield () => lock.release()\n\n  const connection = await openConnection()\n  yield async () => await connection.close()\n}, 'locked-connection')",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\n// ---cut---\nconst dispose = ctx.effect(() => {\n  const timer = setInterval(() => console.log('tick'), 1000)\n  return () => clearInterval(timer)\n})\n\ndispose()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect, dispose) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\ndeclare function openConnection(): Promise<{ close(): Promise<void> }>\n// ---cut---\nconst handle = ctx.effect(async () => {\n  const connection = await openConnection()\n  return () => connection.close()\n})\n\nconst dispose = await handle\nawait dispose()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect, dispose) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import assert from 'node:assert'\nimport { Context } from 'cordis'\ndeclare const ctx: Context\n// ---cut---\nconst dispose = ctx.effect(function* () {\n  yield () => { throw new Error('first') }\n  yield () => { throw new Error('second') }\n  yield () => { throw new Error('third') }\n})\n\ntry {\n  dispose()\n} catch (e) {\n  // Teardown functions run in reverse order.\n  assert(e instanceof SuppressedError)\n  assert.equal(e.error.message, 'first')\n  assert(e.suppressed instanceof SuppressedError)\n  assert.equal(e.suppressed.error.message, 'second')\n  assert.equal(e.suppressed.suppressed.message, 'third')\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (effect, dispose) in packages/core/tests/service.spec.ts"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 166,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare function openDatabase(): Promise<{ close(): Promise<void> }>\ndeclare function startServer(db: { close(): Promise<void> }): Promise<{ close(): Promise<void> }>\n// ---cut---\nexport async function* app(ctx: Context) {\n  const db = await openDatabase()\n  yield () => db.close()\n\n  const server = await startServer(db)\n  yield () => server.close()\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/guide/essentials/effects.md",
+   "line": 189,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Context } from 'cordis'\ndeclare const ctx: Context\ndeclare function openDatabase(): { close(): Promise<void> }\ndeclare function startWorker(): { drain(): Promise<void> }\n// ---cut---\nfunction connectDatabase(ctx: Context) {\n  return ctx.effect(async () => {\n    const db = await openDatabase()\n    return () => db.close()\n  })\n}\n\nfunction launchWorker(ctx: Context) {\n  return ctx.effect(() => {\n    const worker = startWorker()\n    return async () => await worker.drain()\n  })\n}\n\n// Ensures `worker.drain()` settles before `db.close()` starts.\nconst stop = ctx.effect(function* () {\n  yield connectDatabase(ctx)\n  yield launchWorker(ctx)\n})\n\nawait stop()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (drain, effect) in packages/core/tests/effect.spec.ts"
+  },
+  {
+   "file": "docs/reference/other/timer.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The package   provides the timer service  . Inject   to access the service through  . Its timers are cleared when the calling fiber is disposed.",
+   "canon": "capability:timer service",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 10398,
+ "size_kb": 4980,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 307,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

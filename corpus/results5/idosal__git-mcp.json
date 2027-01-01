@@ -1,0 +1,120 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "idosal/git-mcp",
+  "n_docs": 2,
+  "n_units": 7,
+  "E1": 0,
+  "E2": 0,
+  "E3": 7,
+  "U": 0,
+  "checkable": 7,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CONFIG": {
+    "E3": 6
+   },
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"mcpServers\": {\n       \"gitmcp\": {\n         \"url\": \"https://gitmcp.io/{owner}/{repo}\"\n       }\n     }\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 98,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"mcpServers\": {\n       \"gitmcp\": {\n         \"command\": \"npx\",\n         \"args\": [\n           \"mcp-remote\",\n           \"https://gitmcp.io/{owner}/{repo}\"\n         ]\n       }\n     }\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"mcpServers\": {\n       \"gitmcp\": {\n         \"serverUrl\": \"https://gitmcp.io/{owner}/{repo}\"\n       }\n     }\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 128,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"servers\": {\n       \"gitmcp\": {\n         \"type\": \"sse\",\n         \"url\": \"https://gitmcp.io/{owner}/{repo}\"\n       }\n     }\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 142,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"mcpServers\": {\n       \"gitmcp\": {\n         \"url\": \"https://gitmcp.io/{owner}/{repo}\",\n         \"disabled\": false,\n         \"autoApprove\": []\n       }\n     }\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"git-mcp Docs\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"mcp-remote\",\n        \"https://gitmcp.io/{owner}/{repo}\"\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Absolutely! GitMCP works with any public GitHub repository without requiring any modifications. It prioritizes the   file and falls back to   or other pages if the former is unavailable. Future updates aim to support additional documentation methods and even generate content dynamically.",
+   "canon": "capability:additional documentation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8597,
+ "size_kb": 30803,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 172,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

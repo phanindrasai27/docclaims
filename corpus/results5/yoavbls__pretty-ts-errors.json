@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "yoavbls/pretty-ts-errors",
+  "n_docs": 4,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 0,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "docs/hide-original-errors.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Unfortunately, VSCode doesn't currently support formatted diagnostics. Once it does, we'll be able to convert the extension to a TypeScript LSP Plugin that replaces the original error with the prettified version.",
+   "canon": "capability:formatted diagnostics.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 14095,
+ "size_kb": 8501,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 115,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

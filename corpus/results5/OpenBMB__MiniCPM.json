@@ -1,0 +1,943 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "OpenBMB/MiniCPM",
+  "n_docs": 40,
+  "n_units": 87,
+  "E1": 0,
+  "E2": 13,
+  "E3": 69,
+  "U": 5,
+  "checkable": 82,
+  "met": 13,
+  "met_share_of_checkable": 0.1585,
+  "uncheckable_share": 0.0575,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 14
+   },
+   "CONFIG": {
+    "E3": 23,
+    "E2": 6
+   },
+   "CAPABILITY": {
+    "E3": 27,
+    "E2": 7
+   },
+   "STATUS": {
+    "U": 2
+   },
+   "PERF_NUM": {
+    "E3": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "LICENSE": {
+    "E3": 1
+   },
+   "PERF_EVAL": {
+    "U": 2
+   },
+   "COMPAT": {
+    "E3": 3
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README-cn.md",
+   "line": 577,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m pip install --upgrade huggingface_hub\nhf download FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS \\\n  --local-dir ./models/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README-cn.md",
+   "line": 762,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server \\\n  --model-path openbmb/MiniCPM5-2B \\\n  --trust-remote-code \\\n  --speculative-algorithm DSPARK \\\n  --speculative-draft-model-path openbmb/MiniCPM5-2B-DSpark \\\n  --speculative-dspark-block-size 7 \\\n  --port 30000",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README-cn.md",
+   "line": 1496,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n    ...,\n    \"sparse_config\": {\n        \"kernel_size\": 32,\n        \"kernel_stride\": 16,\n        \"init_blocks\": 1,\n        \"block_size\": 64,\n        \"window_size\": 2048,\n        \"topk\": 64,\n        \"use_nope\": false,\n        \"dense_len\": 8192\n    }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README-cn.md",
+   "line": 1528,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n    ...,\n    \"rope_scaling\": {\n        \"rope_type\": \"longrope\", \n        \"long_factor\": [0.9982316082870437, 1.033048153422584, 1.0749920956484724, 1.1255096879436193, 1.1863348602111476, 1.259543828902579, 1.3476188888731149, 1.4535223827776373, 1.5807816745852985, 1.7335856049489526, 1.9168922912975785, 2.1365471404135326, 2.3994084200118646, 2.713475511863602, 3.0880118452194134, 3.533650295140154, 4.062463396503134, 4.687974098908333, 5.425075306704039, 6.289818967956352, 7.29902962722721, 8.6357018163639, 10.210822723989212, 12.053807765671676, 14.193944598909404, 16.65780676784363, 19.463620727694074, 22.628311203524586, 26.150106147261315, 30.02526691405111, 34.23183327975347, 38.73811934094828, 43.502489489729555, 48.47627117965394, 53.61139491762471, 58.857366522037935, 64.16798299215064, 69.51359464319125, 74.86555458220285, 80.21497790341579, 85.55322183307433, 90.89611806932027, 96.26245306514224, 101.68269304046481, 107.18619510219668, 112.82253283014026, 118.63764063163615, 119.88866203644656, 120.9462882391725, 121.837565139014, 122.58663780572562, 123.2147719894291, 123.74049454862576, 124.17980424685767, 124.54641761955492, 124.85202548028222, 125.10654406389756, 125.31835105170659, 125.49450117164764, 125.64091910903052, 125.76256945356558, 125.86360463815589, 125.94749252260765, 126.01712561287873],\n        \"short_factor\": [0.9982316082870437, 1.033048153422584, 1.0749920956484724, 1.1255096879436193, 1.1863348602111476, 1.259543828902579, 1.3476188888731149, 1.4535223827776373, 1.5807816745852985, 1.7335856049489526, 1.9168922912975785, 2.1365471404135326, 2.3994084200118646, 2.713475511863602, 3.0880118452194134, 3.533650295140154, 4.062463396503134, 4.687974098908333, 5.425075306704039, 6.289818967956352, 7.29902962722721, 8.6357018163639, 10.210822723989212, 12.053807765671676, 14.193944598909404, 16.65780676784363, 19.463620727694074, 22.628311203524586, 26.150106147261315, 30.02526691405111, 34.23183327975347, 38.73811934094828, 43.5024894",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README-cn.md",
+   "line": 1712,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server \\\n  --model-path \"openbmb/MiniCPM4.1-8B\" \\\n  --host \"127.0.0.1\" \\\n  --port 30002 \\\n  --mem-fraction-static 0.9 \\\n  --speculative-algorithm EAGLE3 \\\n  --speculative-draft-model-path \"your/path/MiniCPM4_1-8B-Eagle3-bf16\" \\\n  --speculative-num-steps 3 \\\n  --speculative-eagle-topk 1 \\\n  --speculative-num-draft-tokens 32 \\\n  --temperature 0.7",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README-cn.md",
+   "line": 1816,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 -m cpmcu.cli \\\n    --model-path $BASE_MODEL_PATH \\\n    --draft-model-path $EAGLE3_DRAFT_MODEL_PATH \\\n    --prompt-text \"Tell me about Tsinghua University\" \\\n    --use-eagle3 true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- \ud83d\udcf1 **An efficient foundation model for on-device agents**: Built for on-device agents, MiniCPM5-15B-A2.5B delivers efficient inference locally on phones and PCs. It is compatible with agent harnesses such as Codex, Claude Code, DeepSeek Harness, and WorkBuddy, and offers general-purpose work-agent ",
+   "canon": "capability:general-purpose work-agent",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- \ud83d\udcf1 **An efficient foundation model for on-device agents**: Built for on-device agents, MiniCPM5-15B-A2.5B delivers efficient inference locally on phones and PCs. It is compatible with agent harnesses such as Codex, Claude Code, DeepSeek Harness, and WorkBuddy, and offers general-purpose work-agent ",
+   "canon": "capability:reliable agent",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking an",
+   "canon": "capability:hybrid thinking",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "During **pre-training**, the model goes through stable training and decay training to build core language capability. It then enters **mid-training** to further strengthen target capabilities and adapt to the target data distribution. Parts of the training corpus are released alongside the model as ",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5-15B-A2.5B natively supports thinking mode, single-turn parallel multi-tool calling, and long-horizon multi-turn agentic workflows.",
+   "canon": "capability:thinking mode",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5-15B-A2.5B is also available on the MiniCPM Open Platform for On-Device Open-Source Models. The platform offers an online playground and hosted API access to the MiniCPM family of on-device open-source models, covering text, multimodal, speech synthesis, real-time conversation, and document ",
+   "canon": "capability:online playground",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For source deployment, use the inference framework and component revisions specified by the selected model card. FlagOS provides installation guides for its inference plugins:",
+   "canon": "capability:installation guides",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_NUM",
+   "text": "\ud83c\udfc6 **2B-class open-source SOTA**: compared with strong open-source models of similar size, MiniCPM5-2B achieves SOTA performance within this comparison set. It remains competitive with 4B-class models overall, while showing its advantages over models of comparable size in coding, mathematics, long-co",
+   "canon": "perf:bench",
+   "status": "E3",
+   "evidence": "no benchmark harness"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "\ud83d\udee0\ufe0f **Deployment / Fine-tuning Resources**: the MiniCPM GitHub repo provides single-page cookbooks and Agent Skills for major inference backends and fine-tuning frameworks.",
+   "canon": "capability:single-page cookbooks",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5-1B is the first checkpoint in the MiniCPM5 series. It is designed for local assistants, coding agents, tool-use workflows, and reasoning scenarios where a compact model is preferred. The model keeps a small deployment footprint while providing native long-context support and both Think / No",
+   "canon": "capability:and both",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "MiniCPM-SALA achieves an average score of 76.53 across standard benchmarks, outperforming comparable models such as Qwen3-8B and Falcon-H1R-7B. The architecture maintains robust performance in Knowledge, Code, and Math.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM4/MiniCPM4.1 supports both dense attention inference and sparse attention inference modes, where vLLM and SGLang currently only support dense inference mode. If you want to use sparse inference mode, please use Huggingface Transformers and CPM.cu.",
+   "canon": "capability:dense inference",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM4.1 supports hybrid reasoning mode, which can be used in both deep reasoning mode and non-reasoning mode. To enable hybrid reasoning mode. User can set   in   to enable hybrid reasoning mode, and set   to enable non-reasoning mode. Similarly, user can directly add   at the end of the query to",
+   "canon": "capability:hybrid reasoning",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM4.1 supports hybrid reasoning mode, which can be used in both deep reasoning mode and non-reasoning mode. To enable hybrid reasoning mode. User can set   in   to enable hybrid reasoning mode, and set   to enable non-reasoning mode. Similarly, user can directly add   at the end of the query to",
+   "canon": "capability:non-reasoning mode.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM4.1 supports hybrid reasoning mode, which can be used in both deep reasoning mode and non-reasoning mode. To enable hybrid reasoning mode. User can set   in   to enable hybrid reasoning mode, and set   to enable non-reasoning mode. Similarly, user can directly add   at the end of the query to",
+   "canon": "capability:reasoning mode.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM4.1 natively supports context lengths of up to 65,536(64k) tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques for effective handling of long texts. By modifying the LongRoPE factor, th",
+   "canon": "capability:context lengths",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "LICENSE",
+   "text": "- This repository and MiniCPM models are released under the Apache-2.0 License.",
+   "canon": "license:apache-2.0",
+   "status": "E3",
+   "evidence": "LICENSE file says Apache-2.0, docs claim APACHE-2.0"
+  },
+  {
+   "file": "docs/README-legacy.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "*Performance comparison of the survey generation systems. \"G2FT\" stands for Gemini-2.0-Flash-Thinking, and \"WTR1-7B\" denotes Webthinker-R1-7B. FactScore evaluation was omitted for Webthinker, as it does not include citation functionality, and for OpenAI Deep Research, which does not provide citation",
+   "canon": "capability:citations when",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README-legacy.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**MiniCPM4-MCP** is an open-source on-device LLM agent model jointly developed by THUNLP, Renmin University of China and ModelBest, built on MiniCPM-4 with 8 billion parameters. It is capable of solving a wide range of real-world tasks by interacting with various tool and data resources through MCP.",
+   "canon": "capability:the following",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README-minicpm1-cn.md",
+   "line": 120,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# generation powered by vllm\npython demo/minicpm/vllm_based_demo.py --model_path <vllmcpm_repo_path>\n# generation powered by huggingface\npython demo/minicpm/hf_based_demo.py --model_path <hf_repo_path>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/README-minicpm1-cn.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- \u7ecf\u8fc7 DPO \u540e\uff0cMiniCPM-2B \u5728 MTBench \u4e0a\u4e5f\u8d85\u8d8a\u4e86 Llama2-70B-Chat\u3001Vicuna-33B\u3001Mistral-7B-Instruct-v0.1\u3001Zephyr-7B-alpha \u7b49\u4f17\u591a\u4ee3\u8868\u6027\u5f00\u6e90\u5927\u6a21\u578b\u3002",
+   "canon": "status:alpha",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/README-minicpm2-en.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Currently, PowerInfer is exclusively tailored for the MiniCPM-S-1B model; support for other versions is not yet available, stay tuned.",
+   "canon": "capability:for other",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README-minicpm3-en.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM 3.0 is a language model with 4 billion parameters. Compared to MiniCPM 1.0/2.0, it offers more comprehensive features and a significant improvement in overall capabilities. Its performance on most evaluation benchmarks rivals or even surpasses many models with 7B-9B parameters.",
+   "canon": "capability:more comprehensive",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README-minicpm3-en.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We also propose a divide-and-conquer long-sequence processing framework LLMxMapReduce to support text with any length. MiniCPM3xMapReduce can achieve comparable performance with GPT-4 and KimiChat.",
+   "canon": "capability:text with",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/README-minicpm3-en.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We provide example code for using function calls with MiniCPM3:",
+   "canon": "capability:example code",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/arclight.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "ArcLight is a lightweight LLM inference framework written in C/C++ for unified-memory systems. It is designed for inference scenarios beyond high-performance GPU servers, with current v1.0 optimizations focused on many-core CPU platforms and cross-NUMA tensor parallelism.",
+   "canon": "perf:lightweight",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/deployment/arclight.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "ArcLight is a lightweight LLM inference framework written in C/C++ for unified-memory systems. It is designed for inference scenarios beyond high-performance GPU servers, with current v1.0 optimizations focused on many-core CPU platforms and cross-NUMA tensor parallelism.",
+   "canon": "perf:high-performance",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/deployment/litert.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv tool install litert-lm\n\n# first run downloads the 1.55 GB int4 bundle\nlitert-lm run --from-huggingface-repo=litert-community/MiniCPM5-2B MiniCPM5-2B_int4.litertlm \\\n    --prompt \"What is the capital of France?\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/litert.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<application>\n    <uses-native-library android:name=\"libvndksupport.so\" android:required=\"false\" />\n    <uses-native-library android:name=\"libOpenCL.so\" android:required=\"false\" />\n</application>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/litert.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  exposes every bundle in the local registry on   and   (server guide). Import the file once under a name, start the server, then call it like any OpenAI endpoint:",
+   "canon": "capability:every bundle",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/lmstudio.md",
+   "line": 111,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"choices\": [{\n    \"message\": {\n      \"role\": \"assistant\",\n      \"content\": \"\u9e21\u67096\u53ea\uff0c\u5154\u5b50\u67094\u53ea \u2026\",\n      \"reasoning_content\": \"\u6211\u4eec\u88ab\u95ee\u5230\uff1a\u2026\u8bbe\u9e21\u7684\u6570\u91cf\u4e3ax \u2026\"\n    },\n    \"finish_reason\": \"stop\"\n  }],\n  \"usage\": {\n    \"completion_tokens\": 1428,\n    \"completion_tokens_details\": {\"reasoning_tokens\": 1147}\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/lmstudio.md",
+   "line": 164,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 - <<'PY'\nimport os, re, shutil\n\nROOT = os.path.expanduser(\"~/.lmstudio/models/openbmb\")\n# Set to whichever flavour folders actually exist under ROOT:\nSOURCES = [\"MiniCPM5-1B-MLX\"]  # or [\"MiniCPM5-1B-MLX-Q4\", \"MiniCPM5-1B-MLX-bf16\"]\n\nblock_re = re.compile(\n    r\"\\{%-\\s*if\\s+enable_thinking\\s+is\\s+defined\\s*%\\}.*?\"\n    r\"\\{%-\\s*endif\\s*%\\}\\s*\\{%-\\s*endif\\s*%\\}\",\n    re.DOTALL,\n)\n\ndef make_variant(src, dst, mode):\n    if os.path.exists(dst): shutil.rmtree(dst)\n    os.makedirs(dst, exist_ok=True)\n    for f in os.listdir(src):\n        sp, dp = os.path.join(src, f), os.path.join(dst, f)\n        if f == \"chat_template.jinja\":\n            tpl = open(sp).read()\n            replacement = (\n                \"{{- '<think>\\\\n\\\\n</think>\\\\n\\\\n' }}\"  # nothink\n                if mode == \"nothink\"\n                else \"{{- '<think>\\\\n' }}\"             # think\n            )\n            new_tpl, n = block_re.subn(replacement, tpl, count=1)\n            assert n == 1, \"enable_thinking block not found in template\"\n            open(dp, \"w\").write(new_tpl)\n        else:\n            os.symlink(os.path.realpath(sp), dp)\n\nfor src_name in SOURCES:\n    src = f\"{ROOT}/{src_name}\"\n    make_variant(src, f\"{ROOT}/{src_name}-NoThink\", \"nothink\")\n    make_variant(src, f\"{ROOT}/{src_name}-Think\",   \"think\")\nprint(\"done \u2014 restart LM Studio (or run `lms ls`) to re-scan the registry.\")\nPY",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LM Studio is the **GUI-first** path for running MiniCPM5-1B or MiniCPM5-2B on a Mac / Windows / Linux laptop \u2014 drag a model in, click *Load*, chat, or expose an OpenAI-compatible REST endpoint with one toggle. On Apple Silicon it ships **two** inference runtimes that work for both models:",
+   "canon": "capability:openai-compatible rest",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The GGUF runtime does not do this split \u2014   is emitted inline as part of  , and you have to strip it client-side. If your downstream client supports the OpenAI reasoning extension (Cursor, Continue, etc.), prefer the MLX runtime.",
+   "canon": "capability:openai reasoning",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/litert.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv tool install litert-lm          # 0.20.0 or newer; if an older version is installed, run: uv tool upgrade litert-lm\n\n# first run downloads the 8.28 GB mixed bundle (the recommended file)\nlitert-lm run --from-huggingface-repo=openbmb/MiniCPM5-15B-A2.5B-LiteRT MiniCPM5-15B-A2.5B_mixed.litertlm \\\n    --backend gpu --prompt \"What is the capital of France?\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LM Studio manages local models and provides an OpenAI-compatible API for applications. Use the released MiniCPM5-15B-A2.5B GGUF with a llama.cpp runtime that supports  . For a machine without a desktop, llmster provides the same model service through the   CLI.",
+   "canon": "capability:openai-compatible api",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LM Studio manages local models and provides an OpenAI-compatible API for applications. Use the released MiniCPM5-15B-A2.5B GGUF with a llama.cpp runtime that supports  . For a machine without a desktop, llmster provides the same model service through the   CLI.",
+   "canon": "capability:same model",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5 MoE support starts with upstream llama.cpp b12847. For desktop chat, follow Use the desktop app. To serve the model with  , start at step 1.",
+   "canon": "capability:starts with",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The official   runtime's bundled engine predates   support. Updating standalone llama.cpp does not update LM Studio's engine. The separate backend below keeps the official bridge and launches the compatible engine from its own directory. This uses manual   configuration, not a public backend-provide",
+   "canon": "capability:becomes available",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Create a sibling backend with a distinct name. This copies the official bridge without replacing its libraries, then places your full server build in its own subdirectory. Run the block in the same shell where   and   are set. Python 3 is used only for packaging, not model execution.",
+   "canon": "compat:python3",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The imported GGUF can be reused. New installations can skip custom backend packaging and follow steps 4\u20135 with the supported official runtime. This is the same import, load and serve workflow as MiniCPM5-1B/2B; use this model's GGUF and identifier. In the desktop app, import and load the GGUF to cha",
+   "canon": "capability:local api",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   CLI version used in this recipe has no dedicated DSpark switch. Use JavaScript SDK   because its   load option lets LM Studio append DSpark arguments when it starts llama-server. The loading helper passes  ,  ,  ,   and   to the custom server. It retains LM Studio's other configuration and pro",
+   "canon": "capability:for this",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/lmstudio.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To undo a custom-backend setup, unload the model and use   to select the previously saved runtime. An older runtime without MiniCPM5 MoE support can serve its supported models but cannot load this one. To release model memory, unload the instance with  . If you also want to stop the headless service",
+   "canon": "capability:can serve",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/mlx.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install --upgrade \"git+https://github.com/Neywa-Labs/mlx-vlm.git@main\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/mlx.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Use a native arm64 Python environment (Python 3.11 or newer recommended). Install from upstream   for the MiniCPM5 MoE loader and DSpark support. MLX-VLM 0.8.2 was released before this integration. Model support",
+   "canon": "compat:python3.11",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/sglang.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server --model-path \"$MODEL_PATH\" \\\n    --served-model-name MiniCPM5-15B-A2.5B --port 8000 \\\n    --speculative-algorithm DSPARK --speculative-draft-model-path openbmb/MiniCPM5-15B-A2.5B-DSpark --speculative-dspark-block-size 7",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server \\\n  --model-path openbmb/MiniCPM5-15B-A2.5B \\\n  --served-model-name MiniCPM5-15B-A2.5B \\\n  --tool-call-parser minicpm5 \\\n  --reasoning-parser qwen3 \\\n  --host 0.0.0.0 \\\n  --port 8000",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    <function name=\"get_weather\"><param name=\"city\">Beijing</param><param name=\"unit\">celsius</param></function>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 106,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "        <function name=\"write_file\"><param name=\"path\">/tmp/test.html</param><param name=\"content\"><![CDATA[<h1>A & B</h1>\n        <p>Hi</p>]]></param><param name=\"overwrite\">true</param><param name=\"tags\">[\"web\", \"demo\"]</param></function>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 119,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "        <|im_start|>user\n        <tool_response>\n        {\"city\": \"Beijing\", \"temperature\": 12, \"unit\": \"celsius\", \"condition\": \"Sunny\"}\n        </tool_response>\n        <tool_response>\n        {\"city\": \"Shanghai\", \"temperature\": 18, \"unit\": \"celsius\", \"condition\": \"Sunny\"}\n        </tool_response><|im_end|>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 327,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"output\": [\n    {\n      \"id\": \"rs_8a849f6f7da149699d5c7be5fc62d6a0\",\n      \"summary\": [],\n      \"type\": \"reasoning\",\n      \"content\": [\n        {\n          \"text\": \"The user wants me to spawn an agent named \\\"worker-1\\\" with a task to inspect README.md. Let me use the multi_agent_v1__spawn_agent tool for this.\\n\",\n          \"type\": \"reasoning_text\"\n        }\n      ]\n    },\n    {\n      \"id\": \"fc_a0510372\",\n      \"type\": \"function_call\",\n      \"call_id\": \"call_ee3fb9cecb3c4d5397610a85\",\n      \"name\": \"spawn_agent\",\n      \"namespace\": \"multi_agent_v1\",\n      \"arguments\": \"{\\\"name\\\": \\\"worker-1\\\", \\\"task\\\": \\\"Inspect README.md\\\"}\",\n      \"status\": \"completed\"\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 396,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"msg_ab7d32d7c60643a4b22a2e0dc61601f4\",\n  \"type\": \"message\",\n  \"role\": \"assistant\",\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\n      \"type\": \"thinking\",\n      \"thinking\": \"The user wants to check the weather in Tokyo in Celsius. I have the get_weather tool available...\\n\"\n    },\n    {\n      \"type\": \"tool_use\",\n      \"id\": \"call_28f1e1db9fbe4cad87e1dfb9\",\n      \"name\": \"get_weather\",\n      \"input\": {\n        \"city\": \"Tokyo\",\n        \"unit\": \"celsius\"\n      }\n    }\n  ],\n  \"usage\": {\n    \"input_tokens\": 249,\n    \"output_tokens\": 76\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 432,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    {\n      \"error\": {\n        \"message\": \"Invalid JSON data: Failed to deserialize the JSON body into the target type: messages: invalid type: string \\\"not-a-list\\\", expected a sequence at line 1 column 148\",\n        \"type\": \"invalid_request_error\",\n        \"param\": \"messages\",\n        \"code\": \"invalid_type\"\n      }\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 445,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    {\n      \"type\": \"error\",\n      \"error\": {\n        \"type\": \"invalid_request_error\",\n        \"message\": \"Invalid JSON data: Failed to deserialize the JSON body into the target type: missing field `max_tokens` at line 1 column 172\"\n      },\n      \"request_id\": \"75cc839c-d3e9-4915-ab22-c866784574b7\"\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 487,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"model\": \"MiniCPM5-15B-A2.5B\",\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Check today's weather in Beijing and Shanghai in celsius.\"}\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get current weather for a city.\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"city\": {\"type\": \"string\", \"description\": \"City name\"},\n            \"unit\": {\"type\": \"string\", \"enum\": [\"celsius\", \"fahrenheit\"]}\n          },\n          \"required\": [\"city\"]\n        }\n      }\n    }\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"max_tokens\": 2048\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (model, messages)"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 518,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"finish_reason\": \"tool_calls\",\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"\",\n        \"reasoning_content\": \"The user asks for today's weather in Beijing and Shanghai in celsius. I will invoke get_weather twice in parallel with unit='celsius'.\",\n        \"tool_calls\": [\n          {\n            \"id\": \"call_57b2dcc608a841a88d23d72c\",\n            \"index\": 0,\n            \"type\": \"function\",\n            \"function\": {\n              \"name\": \"get_weather\",\n              \"arguments\": \"{\\\"city\\\": \\\"Beijing\\\", \\\"unit\\\": \\\"celsius\\\"}\"\n            }\n          },\n          {\n            \"id\": \"call_895f356fd5f14606820ac75a\",\n            \"index\": 1,\n            \"type\": \"function\",\n            \"function\": {\n              \"name\": \"get_weather\",\n              \"arguments\": \"{\\\"city\\\": \\\"Shanghai\\\", \\\"unit\\\": \\\"celsius\\\"}\"\n            }\n          }\n        ]\n      }\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 556,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"model\": \"MiniCPM5-15B-A2.5B\",\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Check today's weather in Beijing and Shanghai in celsius.\"},\n    {\n      \"role\": \"assistant\",\n      \"content\": \"\",\n      \"reasoning_content\": \"The user asks for today's weather in Beijing and Shanghai in celsius. I will invoke get_weather twice in parallel with unit='celsius'.\",\n      \"tool_calls\": [\n        {\n          \"id\": \"call_57b2dcc608a841a88d23d72c\",\n          \"index\": 0,\n          \"type\": \"function\",\n          \"function\": {\n            \"name\": \"get_weather\",\n            \"arguments\": \"{\\\"city\\\": \\\"Beijing\\\", \\\"unit\\\": \\\"celsius\\\"}\"\n          }\n        },\n        {\n          \"id\": \"call_895f356fd5f14606820ac75a\",\n          \"index\": 1,\n          \"type\": \"function\",\n          \"function\": {\n            \"name\": \"get_weather\",\n            \"arguments\": \"{\\\"city\\\": \\\"Shanghai\\\", \\\"unit\\\": \\\"celsius\\\"}\"\n          }\n        }\n      ]\n    },\n    {\n      \"role\": \"tool\",\n      \"tool_call_id\": \"call_57b2dcc608a841a88d23d72c\",\n      \"name\": \"get_weather\",\n      \"content\": \"{\\\"city\\\": \\\"Beijing\\\", \\\"temperature\\\": 12, \\\"unit\\\": \\\"celsius\\\", \\\"condition\\\": \\\"Sunny\\\"}\"\n    },\n    {\n      \"role\": \"tool\",\n      \"tool_call_id\": \"call_895f356fd5f14606820ac75a\",\n      \"name\": \"get_weather\",\n      \"content\": \"{\\\"city\\\": \\\"Shanghai\\\", \\\"temperature\\\": 18, \\\"unit\\\": \\\"celsius\\\", \\\"condition\\\": \\\"Sunny\\\"}\"\n    }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get current weather for a city.\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"city\": {\"type\": \"string\", \"description\": \"City name\"},\n            \"unit\": {\"type\": \"string\", \"enum\": [\"celsius\", \"fahrenheit\"]}\n          },\n          \"required\": [\"city\"]\n        }\n      }\n    }\n  ],\n  \"temperature\": 1.0,\n  \"top_p\": 0.95,\n  \"max_tokens\": 2048\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (model, messages)"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 624,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"finish_reason\": \"stop\",\n      \"message\": {\n        \"role\": \"assistant\",\n        \"reasoning_content\": \"Both tool calls succeeded: Beijing is 12\u00b0C and sunny, Shanghai is 18\u00b0C and sunny. I can now present the summary clearly.\",\n        \"content\": \"Here is today's weather (Celsius):\\n\\n- **Beijing**: 12\u00b0C, Sunny\\n- **Shanghai**: 18\u00b0C, Sunny\\n\\nBoth cities are sunny today!\"\n      }\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 992,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    model = \"MiniCPM5-15B-A2.5B\"\n    model_provider = \"minicpm5\"\n    \n    [model_providers.minicpm5]\n    name = \"MiniCPM5 Local\"\n    base_url = \"http://<host>:<port>/v1\"\n    wire_api = \"responses\"\n    env_key = \"MINICPM_API_KEY\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (model, base_url)"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This document provides the complete specification for **MiniCPM5-15B-A2.5B** tool calling\u2014including request, parameter, response, and error formats, parallel & multi-turn workflows, thinking mode controls & multi-turn thinking retention, serving setup, agent harness integrations, and known limitatio",
+   "canon": "capability:complete specification",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/tool_usage.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "MiniCPM5-15B-A2.5B **supports single-turn parallel multi-tool calling**. Client-executed tool results must be **returned sequentially in the exact order of  **, and preserving   across turns is strongly recommended.",
+   "canon": "capability:single-turn parallel",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/vllm.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To enable tool calling, add   to the launch command. For request formats, multi-turn tool use and agent harness integration (Claude Code, Codex and more), see the tool usage guide.",
+   "canon": "capability:tool calling",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/deployment/minicpm5-15b-a2.5b/vllm_ascend.md",
+   "line": 93,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 -c 'from vllm.model_executor.models.registry import _TEXT_GENERATION_MODELS as m; print(\"MiniCPM5MoEForCausalLM\" in m)'\npython3 -c 'import vllm.models.minicpm5_moe; print(\"model ok\")'\nvllm serve <model-or-path> --served-model-name MiniCPM5-15B-A2.5B",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/sglang.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server \\\n    --model-path openbmb/MiniCPM5-2B \\\n    --served-model-name MiniCPM5-2B \\\n    --dtype bfloat16 \\\n    --context-length 131072 \\\n    --mem-fraction-static 0.85 \\\n    --tool-call-parser minicpm5 \\\n    --host 0.0.0.0 \\\n    --port 30000",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/sglang.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m sglang.launch_server \\\n    --model-path \"${MODEL_PATH}\" \\\n    --served-model-name MiniCPM5-2B \\\n    --dtype bfloat16 \\\n    --context-length ${CTX_LEN} \\\n    --mem-fraction-static ${MEM_FRAC} \\\n    --tool-call-parser ${TOOL_PARSER} \\\n    --host 0.0.0.0 \\\n    --port 3000 \\\n    --speculative-algorithm DSPARK \\\n    --speculative-draft-model-path openbmb/MiniCPM5-2B-DSpark \\\n    --speculative-dspark-block-size 7",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/deployment/vllm.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vLLM   supports MiniCPM5-1B and MiniCPM5-2B natively \u2014 no custom kernels. For production-grade throughput and OpenAI-compatible chat completions, this is the recommended path.",
+   "canon": "capability:minicpm5-1b and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/finetune/llamafactory.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"my_chat_data\": {\n    \"file_name\": \"my_chat_data.jsonl\",\n    \"formatting\": \"sharegpt\",\n    \"columns\": {\n      \"messages\": \"messages\"\n    },\n    \"tags\": {\n      \"role_tag\": \"role\",\n      \"content_tag\": \"content\",\n      \"user_tag\": \"user\",\n      \"assistant_tag\": \"assistant\",\n      \"system_tag\": \"system\"\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/llamafactory.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"messages\": [{\"role\": \"system\", \"content\": \"...\"}, {\"role\": \"user\", \"content\": \"...\"}, {\"role\": \"assistant\", \"content\": \"...\"}]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/llamafactory.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "### model\nmodel_name_or_path: openbmb/MiniCPM5-2B\ntrust_remote_code: false\n\n### method\nstage: sft\ndo_train: true\nfinetuning_type: lora\nlora_rank: 16\nlora_alpha: 32\nlora_target: all          # all linear layers; or \"q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj\"\n\n### dataset\ndataset: my_chat_data\ndataset_dir: /path/to/finetune_data\ntemplate: minicpm5        # MiniCPM5 ChatML template + XML tool calling\ncutoff_len: 4096\nmax_samples: 100000\noverwrite_cache: true\npreprocessing_num_workers: 8\n\n### output\noutput_dir: ./runs/minicpm5_lora\nlogging_steps: 10\nsave_steps: 200\nplot_loss: true\noverwrite_output_dir: true\n\n### train\nper_device_train_batch_size: 4\ngradient_accumulation_steps: 4\nlearning_rate: 2.0e-4\nnum_train_epochs: 2.0\nlr_scheduler_type: cosine\nwarmup_ratio: 0.03\nbf16: true\nddp_timeout: 180000000",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (stage, template)"
+  },
+  {
+   "file": "docs/finetune/llamafactory.md",
+   "line": 132,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "model_name_or_path: openbmb/MiniCPM5-2B\nadapter_name_or_path: ./runs/minicpm5_lora\ntemplate: minicpm5\nfinetuning_type: lora\nexport_dir: ./minicpm5-merged\nexport_size: 4\nexport_legacy_format: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/finetune/llamafactory.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "finetuning_type: full\ndeepspeed: examples/deepspeed/ds_z2_config.json   # optional, for multi-GPU",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"What is 2 + 2?\"}, {\"role\": \"assistant\", \"content\": \"4.\"}]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"my_chat_data\": {\n    \"file_name\": \"messages.jsonl\",\n    \"formatting\": \"sharegpt\",\n    \"columns\": {\"messages\": \"messages\"},\n    \"tags\": {\n      \"role_tag\": \"role\",\n      \"content_tag\": \"content\",\n      \"user_tag\": \"user\",\n      \"assistant_tag\": \"assistant\",\n      \"system_tag\": \"system\"\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "### model\nmodel_name_or_path: /path/to/MiniCPM5-15B-A2.5B\ntrust_remote_code: true\nflash_attn: sdpa\n\n### method\nstage: sft\ndo_train: true\nfinetuning_type: lora\nlora_rank: 16\nlora_alpha: 32\nlora_target: all\n\n### dataset\ndataset: my_chat_data\ndataset_dir: /path/to/finetune_data\ntemplate: minicpm5\nenable_thinking: true\npreserve_thinking: true\ncutoff_len: 4096\n\n### output\noutput_dir: ./runs/llamafactory-lora\nlogging_steps: 10\nsave_steps: 200\nreport_to: none\n\n### train\nper_device_train_batch_size: 1\ngradient_accumulation_steps: 8\nlearning_rate: 2.0e-4\nnum_train_epochs: 2.0\nlr_scheduler_type: cosine\nwarmup_steps: 0.03\nbf16: true\nuse_reentrant_gc: false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (stage, template)"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 133,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "finetuning_type: full\ndeepspeed: ./zero3.json\ngradient_accumulation_steps: 1\nlearning_rate: 1.0e-5\nsave_only_model: true\noutput_dir: ./runs/llamafactory-zero3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "### model\nmodel_name_or_path: /path/to/MiniCPM5-15B-A2.5B\ntrust_remote_code: true\nflash_attn: sdpa\n\n### method\nstage: sft\ndo_train: true\nfinetuning_type: full\ndeepspeed: ./zero3.json\n\n### dataset\ndataset: my_chat_data\ndataset_dir: /path/to/finetune_data\ntemplate: minicpm5\nenable_thinking: true\npreserve_thinking: true\ncutoff_len: 4096\n\n### output\noutput_dir: ./runs/llamafactory-zero3\nlogging_steps: 10\nsave_steps: 200\nreport_to: none\nsave_only_model: true\n\n### train\nper_device_train_batch_size: 1\ngradient_accumulation_steps: 1\nlearning_rate: 1.0e-5\nnum_train_epochs: 2.0\nlr_scheduler_type: cosine\nwarmup_steps: 0.03\nbf16: true\nuse_reentrant_gc: false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (stage, template)"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"train_batch_size\": \"auto\",\n  \"train_micro_batch_size_per_gpu\": \"auto\",\n  \"gradient_accumulation_steps\": \"auto\",\n  \"gradient_clipping\": \"auto\",\n  \"zero_allow_untested_optimizer\": true,\n  \"fp16\": {\n    \"enabled\": \"auto\",\n    \"loss_scale\": 0,\n    \"loss_scale_window\": 1000,\n    \"initial_scale_power\": 16,\n    \"hysteresis\": 2,\n    \"min_loss_scale\": 1\n  },\n  \"bf16\": {\n    \"enabled\": \"auto\"\n  },\n  \"zero_optimization\": {\n    \"stage\": 3,\n    \"overlap_comm\": false,\n    \"contiguous_gradients\": true,\n    \"sub_group_size\": 1e9,\n    \"reduce_bucket_size\": \"auto\",\n    \"stage3_prefetch_bucket_size\": \"auto\",\n    \"stage3_param_persistence_threshold\": \"auto\",\n    \"stage3_max_live_parameters\": 1e9,\n    \"stage3_max_reuse_distance\": 1e9,\n    \"stage3_gather_16bit_weights_on_model_save\": true,\n    \"leaf_module\": {\n      \"classes\": [\"MiniCPM5MoESparseMoeBlock\"]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 256,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "model_name_or_path: /path/to/MiniCPM5-15B-A2.5B\nadapter_name_or_path: ./runs/llamafactory-lora\ntemplate: minicpm5\ntrust_remote_code: true\nfinetuning_type: lora\nflash_attn: sdpa\ninfer_dtype: bfloat16\nexport_device: cpu\nexport_size: 4\nexport_dir: ./runs/llamafactory-merged",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "The latest LLaMA-Factory requires  , but native   support starts in Transformers 5.25.0. We therefore provide compatibility model code in  . Download the checkpoint and copy these files into it; the model then loads with  :",
+   "canon": "compat:starts in transformers5.25.0",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/llamafactory.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The latest LLaMA-Factory requires  , but native   support starts in Transformers 5.25.0. We therefore provide compatibility model code in  . Download the checkpoint and copy these files into it; the model then loads with  :",
+   "canon": "capability:compatibility model",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/finetune/minicpm5-15b-a2.5b/ms_swift.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"2 + 2?\"}, {\"role\": \"assistant\", \"content\": \"4.\"}]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 12339,
+ "size_kb": 192861,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 310,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

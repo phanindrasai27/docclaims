@@ -1,0 +1,931 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "logaretm/vee-validate",
+  "n_docs": 40,
+  "n_units": 87,
+  "E1": 0,
+  "E2": 62,
+  "E3": 22,
+  "U": 3,
+  "checkable": 84,
+  "met": 62,
+  "met_share_of_checkable": 0.7381,
+  "uncheckable_share": 0.0345,
+  "by_type": {
+   "INSTALL": {
+    "E3": 3
+   },
+   "CAPABILITY": {
+    "E3": 14,
+    "E2": 13
+   },
+   "USAGE": {
+    "E2": 49,
+    "E3": 5
+   },
+   "QUALITY": {
+    "U": 2
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "# Install with yarn\nyarn add vee-validate\n\n# Install with npm\nnpm install vee-validate --save",
+   "cmd": "npm install vee-validate (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate offers two styles to integrate form validation into your Vue.js apps.",
+   "canon": "capability:two styles",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFieldError } from 'vee-validate';\n\nconst message = useFieldError('fieldName');\n\nmessage.value; // string or `undefined`",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFieldError) in packages/vee-validate/tests/usefielderror.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFieldError } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst message = useFieldError();\nmessage.value;",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFieldError) in packages/vee-validate/tests/usefielderror.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFormErrors } from 'vee-validate';\n\nconst errors = useFormErrors();\n\nmessage.value; // {}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFormErrors) in packages/vee-validate/tests/useformerrors.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 75,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldDirty } from 'vee-validate';\n\nconst isDirty = useIsFieldDirty();\n\nisDirty.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldDirty) in packages/vee-validate/tests/useisfielddirty.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 85,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldDirty } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst isDirty = useIsFieldDirty();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldDirty) in packages/vee-validate/tests/useisfielddirty.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 100,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFormDirty } from 'vee-validate';\n\nconst isDirty = useIsFormDirty();\n\nisDirty.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFormDirty) in packages/vee-validate/tests/useisformdirty.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 116,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldTouched } from 'vee-validate';\n\nconst isTouched = useIsFieldTouched('fieldName');\n\nisTouched.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldTouched) in packages/vee-validate/tests/useisfieldtouched.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 126,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldTouched } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst isTouched = useIsFieldTouched();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldTouched) in packages/vee-validate/tests/useisfieldtouched.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 141,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFormTouched } from 'vee-validate';\n\nconst isTouched = useIsFormTouched();\n\nisTouched.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFormTouched) in packages/vee-validate/tests/useisformtouched.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 157,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldValid } from 'vee-validate';\n\nconst isValid = useIsFieldValid('fieldName');\n\nisValid.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldValid) in packages/vee-validate/tests/useisfieldvalid.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 167,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFieldValid } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst isValid = useIsFieldValid();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFieldValid) in packages/vee-validate/tests/useisfieldvalid.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 188,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsFormValid } from 'vee-validate';\n\nconst isValid = useIsFormValid();\n\nisValid.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsFormValid) in packages/vee-validate/tests/useisformvalid.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 210,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useValidateField } from 'vee-validate';\n\nconst validate = useValidateField('fieldName');\n\nawait validate();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useValidateField, validate) in packages/vee-validate/tests/usevalidatefield.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 220,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useValidateField } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst validate = useValidateField();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useValidateField) in packages/vee-validate/tests/usevalidatefield.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 235,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useValidateForm } from 'vee-validate';\n\nconst validate = useValidateForm();\n\nawait validate();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useValidateForm, validate) in packages/vee-validate/tests/usevalidateform.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 251,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsSubmitting } from 'vee-validate';\n\nconst isSubmitting = useIsSubmitting();\n\nisSubmitting.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsSubmitting) in packages/vee-validate/tests/useissubmitting.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 267,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useIsValidating } from 'vee-validate';\n\nconst isValidating = useIsValidating();\n\nisValidating.value; // true or false",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useIsValidating) in packages/vee-validate/tests/useisvalidating.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 283,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useSubmitCount } from 'vee-validate';\n\nconst count = useSubmitCount();\n\ncount.value;",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useSubmitCount) in packages/vee-validate/tests/usesubmitcount.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 299,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useResetForm } from 'vee-validate';\n\nconst resetForm = useResetForm();\n\nresetForm(); // resets the form",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useResetForm, resetForm) in packages/vee-validate/tests/useresetform.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 315,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useSubmitForm } from 'vee-validate';\n\nconst submitForm = useSubmitForm((values, actions) => {\n  // Send data to your api ...\n  alert(JSON.stringify(values, null, 2));\n\n  // You can perform any of the form actions using the actions object\n  // set a single field value\n  actions.setFieldValue('field', 'hello');\n  // set multiple fields values\n  actions.setValues({ email: 'value', password: 'hi' });\n  // set a single field error\n  actions.setFieldError('field', 'this field is bad');\n  // set multiple fields errors\n  actions.setErrors({ email: 'bad email', password: 'bad password' });\n  // reset the form\n  actions.resetForm();\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (stringify, setFieldValue) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 350,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFieldValue } from 'vee-validate';\n\nconst currentValue = useFieldValue('fieldName');\n\ncurrentValue.value;",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFieldValue) in packages/vee-validate/tests/usefieldvalue.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 360,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFieldValue } from 'vee-validate';\n\n// Will look for the first parent that used `useField`\nconst currentValue = useFieldValue();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFieldValue) in packages/vee-validate/tests/usefieldvalue.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/composition-helpers.mdx",
+   "line": 375,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useFormValues } from 'vee-validate';\n\nconst values = useFormValues();\n\nvalues.value;",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useFormValues) in packages/vee-validate/tests/useformvalues.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/configuration.mdx",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { configure } from 'vee-validate';\n\nconfigure({\n  bails: false,\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/configuration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate exposes global configs to help with a few repeated or certain behaviors that needs to be set app-wide.",
+   "canon": "capability:global configs",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/api/field.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   component has partial support for native   element, while it picks up the multiple values correctly, it doesn't set the initial values UI state on the element itself. You may use   here or bind the   attributes on the options which is straightforward with the   prop exposed on the slot props.",
+   "canon": "capability:for native",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/api/field.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "When using   on the   component you no longer have to provide an   prop and then it will become a renderless component.",
+   "canon": "capability:prop and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/api/form.mdx",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// Using named imports\nimport { Form as ValidationForm } from 'vee-validate';\n\nconst component = {\n  components: {\n    // If you have VeeValidate globally via a CDN script\n    ValidationForm: VeeValidate.Form,\n  },\n};",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 29,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\n\ninterface LoginForm {\n  email: string;\n  password: string;\n}\n\n// in your setup\nconst { errors } = useForm<LoginForm>();",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\n\nconst { errors, setErrors, setFieldValue } = useForm({\n  initialValues: {\n    email: '',\n    password: '',\n  },\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useForm) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 58,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\n\ninterface LoginForm {\n  email: string;\n  password: string;\n}\n\n// in your setup\nconst { errors, setErrors, setFieldValue } = useForm<LoginForm>();\n\nerrors.value; // typed as { email?: string; password?: string }\n\nsetErrors({\n  email: 'This field is invalid', // auto-complete for `email` and `password`\n});\n\nsetFieldValue('email', 'example@gmail.com'); // auto-complete for the field name and its value type",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setErrors, setFieldValue) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "The   function has field typing capabilities if you need it, getting type information for your fields and their values can be very powerful when building complex forms.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Or simply provide initial values to   and it will automatically pick up the type of   and use it for the field types.",
+   "canon": "capability:initial values",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/api/use-form.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Enables form-level validation, uses the specified schema to validate the fields. The schema can be either valid vee-validate global validators or functions or a yup object schema.",
+   "canon": "capability:form-level validation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/examples/custom-checkboxes.mdx",
+   "line": 29,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useField } from 'vee-validate';\n\nexport default {\n  props: {\n    // The group's value\n    modelValue: {\n      type: null,\n    },\n    // Field's own value\n    value: {\n      type: null,\n    },\n    name: {\n      type: String,\n    },\n    rules: {\n      type: String,\n      default: undefined,\n    },\n  },\n  setup(props) {\n    // We pass a function to make sure the name stays reactive\n    const { checked, handleChange } = useField(() => props.name, props.rules, {\n      // \ud83d\udc47 These are important\n      type: 'checkbox',\n      checkedValue: props.value,\n    });\n\n    // select/unselect the input\n    handleChange(props.value);\n\n    return {\n      checked, // readonly\n      handleChange,\n    };\n  },\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setup, useField) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/components/handling-forms.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate exposes useful defaults to help you handle form submissions whether you submit them using JavaScript or native HTML submissions, in most cases, you would like to make sure all your fields are valid before you submit the form, this is done for you by default.",
+   "canon": "capability:useful defaults",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/handling-forms.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   component exposes a   state that you can use to track the number of submission attempts done by the user. For more information check the API Reference.",
+   "canon": "capability:state that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/handling-forms.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If you are building a non-SPA application it is very common to pre-fill form errors using server-side rendering, frameworks like Laravel make this very easy to do. vee-validate supports filling the errors initially before any validation is done using the   prop which is present on the   component sc",
+   "canon": "capability:filling the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/nested-objects-and-arrays.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate supports nested objects and arrays, using field name syntax to indicate a field's path. This allows you to structure forms easily to make data mapping straightforward without having to deal with flat form values.",
+   "canon": "capability:nested objects",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/nested-objects-and-arrays.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate creates the paths inside the form data automatically but lazily, so initially, your form values won't contain the values of the fields unless you provide initial values for them. It might be worthwhile to provide initial data for your forms with nested paths.",
+   "canon": "capability:initial data",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 264,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { configure } from 'vee-validate';\n\n// Default values\nconfigure({\n  validateOnBlur: true, // controls if `blur` events should trigger validation with `handleChange` handler\n  validateOnChange: true, // controls if `change` events should trigger validation with `handleChange` handler\n  validateOnInput: false, // controls if `input` events should trigger validation with `handleChange` handler\n  validateOnModelUpdate: true, // controls if `update:modelValue` events should trigger validation with `handleChange` handler\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate handles complex validations in a very easy way, it supports synchronous and asynchronous validation and allows defining rules on the field-level or the form level using validation schemas with built-in support for yup.",
+   "canon": "capability:synchronous and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate handles complex validations in a very easy way, it supports synchronous and asynchronous validation and allows defining rules on the field-level or the form level using validation schemas with built-in support for yup.",
+   "canon": "capability:defining rules",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate handles complex validations in a very easy way, it supports synchronous and asynchronous validation and allows defining rules on the field-level or the form level using validation schemas with built-in support for yup.",
+   "canon": "capability:for yup.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Fortunately there is already a very neat way to build validation schemas for your forms by using  , it allows you create validation objects like this:",
+   "canon": "capability:you create",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/components/validation.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate has built-in support for yup schemas, You can pass your schemas to the   component using the   prop:",
+   "canon": "capability:for yup",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/caveats.mdx",
+   "line": 17,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useField } from 'vee-validate';\n\nexport default {\n  props: {\n    name: String,\n  },\n  setup(props) {\n    const { value, errorMessage } = useField(() => props.name);\n  },\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setup, useField) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/caveats.mdx",
+   "line": 32,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useField } from 'vee-validate';\n\nexport default {\n  props: {\n    name: String,\n  },\n  setup(props) {\n    // \u274c Don't do this in custom input components\n    const { value, errorMessage } = useField(props.name);\n  },\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setup, useField) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/custom-inputs.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate supports standard schema libraries, which includes all the previous validation providers and more.",
+   "canon": "capability:standard schema",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/getting-started.mdx",
+   "line": 197,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\nimport { z } from 'zod';\n\nconst schema = z.object({\n  email: z.string().nonempty().email(),\n});\n\nconst { errors, values } = useForm({\n  validationSchema: schema,\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (email, useForm) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/getting-started.mdx",
+   "line": 224,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\nimport * as v from 'valibot';\n\nconst schema = v.object({\n  email: v.pipe(v.string(), v.email('Invalid email'), v.nonEmpty('required')),\n});\n\nconst { errors, values } = useForm({\n  validationSchema: schema,\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (email, useForm) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/getting-started.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Notice that for components, validations are executed immediately. This is intended because component implementations are not standardized across the Vue ecosystem as there is no guarantee it will emit the same range of events as the native HTML elements. However, you can customize the validation tri",
+   "canon": "capability:the behavior.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/getting-started.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Schema libraries like zod and yup are great at defining schemas especially with nested values so it is recommended that you use any standard schema library to get full benefits. As an added bonus, you get full typescript support with any compatible library.",
+   "canon": "capability:with any",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/handling-forms.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "In order for the form UX to be stable, we need to understand why the email value was set to  . Was it being reset? Should we run validation again? This is the type of small differences that are a result of vee-validate's design choice based on fields and forms, not values.",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/nested-objects-and-arrays.mdx",
+   "line": 112,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm, useFieldArray } from 'vee-validate';\n\nuseForm();\n\nconst { remove, push, fields } = useFieldArray('users');",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useForm, useFieldArray) in packages/vee-validate/tests/usefieldarray.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/nested-objects-and-arrays.mdx",
+   "line": 180,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useForm } from 'vee-validate';\n\n// keep all values when their fields get unmounted\nconst { values } = useForm({\n  keepValuesOnUnmount: true,\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useForm) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/nested-objects-and-arrays.mdx",
+   "line": 189,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { useField } from 'vee-validate';\n\n// this field value will be removed\nconst field = useField('field', undefined, {\n  keepValueOnUnmount: false,\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useField) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/composition-api/nested-objects-and-arrays.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Since vee-validate supports   and   schemas, referencing the nested fields may vary depending on how you are specifying the schema.",
+   "canon": "capability:and   schemas",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 25,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 31,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\n\ndefineRule('required', value => {\n  if (!value || !value.length) {\n    return 'This field is required';\n  }\n\n  return true;\n});\n\ndefineRule('email', value => {\n  // Field is empty, should pass\n  if (!value || !value.length) {\n    return true;\n  }\n\n  // Check if email\n  if (!/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}/.test(value)) {\n    return 'This field must be a valid email';\n  }\n\n  return true;\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 91,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\n\ndefineRule('minLength', (value, [limit]) => {\n  // The field is empty so it should pass\n  if (!value || !value.length) {\n    return true;\n  }\n\n  if (value.length < limit) {\n    return `This field must be at least ${limit} characters`;\n  }\n\n  return true;\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 116,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\n\ndefineRule('minMax', (value, [min, max]) => {\n  // The field is empty so it should pass\n  if (!value || !value.length) {\n    return true;\n  }\n  const numericValue = Number(value);\n  if (numericValue < min) {\n    return `This field must be greater than ${min}`;\n  }\n\n  if (numericValue > max) {\n    return `This field must be less than ${max}`;\n  }\n\n  return true;\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 180,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\n\ndefineRule('confirmed', (value, [target], ctx) => {\n  if (value === ctx.form[target]) {\n    return true;\n  }\n\n  return 'Passwords must match';\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 202,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\n\ndefineRule('confirmed', (value, [target]) => {\n  if (value === target) {\n    return true;\n  }\n\n  return 'Passwords must match';\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 255,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\nimport { required, email, min } from '@vee-validate/rules';\n\ndefineRule('required', required);\ndefineRule('email', email);\ndefineRule('min', min);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule) in packages/rules/tests/totypedschema.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 266,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule } from 'vee-validate';\nimport { all } from '@vee-validate/rules';\n\nObject.entries(all).forEach(([name, rule]) => {\n  defineRule(name, rule);\n});",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/src/pages/guide/global-validators.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- Having small, pure global validations is preferable to allow reusing them across the app",
+   "canon": "capability:reusing them",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { configure } from 'vee-validate';\n\nconfigure({\n  generateMessage: context => {\n    return `The field ${context.field} is invalid`;\n  },\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 83,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule, configure } from 'vee-validate';\nimport { required } from '@vee-validate/rules';\nimport { localize } from '@vee-validate/i18n';\n\n// Define the rule globally\ndefineRule('required', required);\n\nconfigure({\n  // Generates an English message locale generator\n  generateMessage: localize('en', {\n    messages: {\n      required: 'This field is required',\n    },\n  }),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule, configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 103,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule, configure } from 'vee-validate';\nimport { required } from '@vee-validate/rules';\nimport { localize } from '@vee-validate/i18n';\n\n// Define the rule globally\ndefineRule('required', required);\n\nconfigure({\n  generateMessage: localize({\n    en: {\n      messages: {\n        required: 'This field is required',\n      },\n    },\n    ar: {\n      messages: {\n        required: '\u0647\u0630\u0627 \u0627\u0644\u062d\u0642\u0644 \u0645\u0637\u0644\u0648\u0628',\n      },\n    },\n  }),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule, configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 139,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { configure } from 'vee-validate';\nimport { localize } from '@vee-validate/i18n';\nimport en from '@vee-validate/i18n/dist/locale/en.json';\nimport ar from '@vee-validate/i18n/dist/locale/ar.json';\n\nconfigure({\n  generateMessage: localize({\n    en,\n    ar,\n  }),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (configure, localize) in packages/i18n/tests/index.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 157,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { configure } from 'vee-validate';\nimport { localize } from '@vee-validate/i18n';\n\nconfigure({\n  generateMessage: localize({\n    en: {\n      names: {\n        age: 'Age',\n      },\n    },\n    ar: {\n      age: '\u0627\u0644\u0633\u0646',\n    },\n  }),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (configure, localize) in packages/i18n/tests/index.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 214,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule, configure } from 'vee-validate';\nimport { between } from '@vee-validate/rules';\nimport { localize } from '@vee-validate/i18n';\n\n// Define the rule globally\ndefineRule('between', between);\n\nconfigure({\n  // Generates an English message locale generator\n  generateMessage: localize('en', {\n    messages: {\n      between: 'The {field} value must be between 0:{min} and 1:{max}',\n    },\n  }),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule, configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 246,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineRule, configure } from 'vee-validate';\nimport { between } from '@vee-validate/rules';\nimport { localize } from '@vee-validate/i18n';\n\n// Define the rule globally\ndefineRule('between', between);\n\nconfigure({\n  // Generates an English message locale generator\n  generateMessage: localize(\n    'en',\n    {\n      messages: {\n        // use double `{{` and `}}` i18next-like curly braces for the interpolated values, instead of the default `{` and `}`\n        between: `The {{field}} field must be between 0:{{min}} and 1:{{max}}`,\n      },\n    },\n    {\n      prefix: '{{',\n      suffix: '}}',\n    },\n  ),\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (defineRule, configure) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate exposes a global config called   which is a function that should return a string. Whenever any globally defined rule returns a falsy value the   will be called and its result will be used as an error message for that rule.",
+   "canon": "capability:global config",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/i18n.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If you are using Vue.js over CDN, you can still load the locale files without having to copy them to your code, the   library exposes a   function that accepts a URL to a locale file.",
+   "canon": "capability:function that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Typed schemas were a way for vee-validate v4 to support a common interface for multiple validation providers. However, there is a community driven package called standard schema that provides a common interface for multiple validation providers that is becoming very popular and is already supported ",
+   "canon": "capability:common interface",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "So in v5 we now introduced support for standard schema libraries, which means you can use any of the most popular validation providers with vee-validate v5 without installing any resolvers or adapter packages. This includes almost all the previous providers like zod, yup, and valibot.",
+   "canon": "capability:for standard",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/overview.mdx",
+   "line": 50,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "yarn add vee-validate\n# or\nnpm i vee-validate --save\n# or\npnpm add vee-validate",
+   "cmd": "npm i vee-validate (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/src/pages/guide/overview.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Composition API**: This is the best way to use vee-validate as it allows seamless integrations with your existing UI, or any 3rd party component library.",
+   "canon": "capability:seamless integrations",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/guide/overview.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "- **Higher-order components (HOC)**: This approach is easy to use and is strictly used within the template, you can use it if you have simple forms and don't want to write a lot of JavaScript.",
+   "canon": "quality:easy to use",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/pages/guide/testing.mdx",
+   "line": 125,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { provide } from 'vue';\nimport { FormContextKey, FieldContextKey } from 'vee-validate';\n\nprovide(FormContextKey, MockedForm);\nprovide(FieldContextKey, MockedField);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provide) in packages/vee-validate/tests/form.spec.ts"
+  },
+  {
+   "file": "docs/src/pages/guide/testing.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "vee-validate has many tests of its own that cover almost every functionality, but if you find yourself needing to test vee-validate integration with your forms and fields, this guide should offer some guidance into the best practices and the caveats of doing that.",
+   "canon": "capability:some guidance",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/pages/tutorials/basics.mdx",
+   "line": 51,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "yarn add vee-validate\n\n# or\n\nnpm install vee-validate --save",
+   "cmd": "npm install vee-validate (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/src/pages/tutorials/basics.mdx",
+   "line": 330,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Field, Form, ErrorMessage } from 'vee-validate';\n\nexport default {\n  components: {\n    Field,\n    Form,\n    ErrorMessage,\n  },\n};",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11243,
+ "size_kb": 23210,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 465,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

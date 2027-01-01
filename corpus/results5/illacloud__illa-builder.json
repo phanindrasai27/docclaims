@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "illacloud/illa-builder",
+  "n_docs": 4,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 0,
+  "U": 1,
+  "checkable": 0,
+  "met": 0,
+  "met_share_of_checkable": null,
+  "uncheckable_share": 1.0,
+  "by_type": {
+   "SECURITY_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": " ILLA is a robust open source low-code platform for developers to build internal tools. By using ILLA's library of Components and Actions, developers can save massive amounts of time on building tools.  ",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 12377,
+ "size_kb": 53349,
+ "verify": {
+  "method": "tarball",
+  "branch": "beta",
+  "files": 2900,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

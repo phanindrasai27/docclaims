@@ -1,0 +1,296 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "redis/ioredis",
+  "n_docs": 3,
+  "n_units": 23,
+  "E1": 0,
+  "E2": 13,
+  "E3": 4,
+  "U": 6,
+  "checkable": 17,
+  "met": 13,
+  "met_share_of_checkable": 0.7647,
+  "uncheckable_share": 0.2609,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "USAGE": {
+    "E2": 12
+   },
+   "STATUS": {
+    "U": 3
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E3": 3,
+    "E2": 1
+   },
+   "PERF_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": true,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install ioredis",
+   "cmd": "npm install ioredis (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 82,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// Import ioredis.\n// You can also use `import { Redis } from \"ioredis\"`\n// if your project is a TypeScript project,\n// Note that `import Redis from \"ioredis\"` is still supported,\n// but will be deprecated in the next major version.\nconst Redis = require(\"ioredis\");\n\n// Create a Redis instance.\n// By default, it will connect to localhost:6379.\n// We are going to cover how to specify connection options soon.\nconst redis = new Redis();\n\nredis.set(\"mykey\", \"value\"); // Returns a promise which resolves to \"OK\" when the command succeeds.\n\n// ioredis supports the node.js callback style\nredis.get(\"mykey\", (err, result) => {\n  if (err) {\n    console.error(err);\n  } else {\n    console.log(result); // Prints \"value\"\n  }\n});\n\n// Or ioredis returns a promise if the last argument isn't a function\nredis.get(\"mykey\").then((result) => {\n  console.log(result); // Prints \"value\"\n});\n\nredis.zadd(\"sortedSet\", 1, \"one\", 2, \"dos\", 4, \"quatro\", 3, \"three\");\nredis.zrange(\"sortedSet\", 0, 2, \"WITHSCORES\").then((elements) => {\n  // [\"one\", \"1\", \"dos\", \"2\", \"three\", \"3\"] as if the command was `redis> ZRANGE sortedSet 0 2 WITHSCORES`\n  console.log(elements);\n});\n\n// All arguments are passed directly to the redis server,\n// so technically ioredis supports all Redis commands.\n// The format is: redis[SOME_REDIS_COMMAND_IN_LOWERCASE](ARGUMENTS_ARE_JOINED_INTO_COMMAND_STRING)\n// so the following statement is equivalent to the CLI: `redis> SET mykey hello EX 10`\nredis.set(\"mykey\", \"hello\", \"EX\", 10);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis, zadd) in test/functional/reply_mapping.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 176,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// publisher.js\n\nconst Redis = require(\"ioredis\");\nconst redis = new Redis();\n\nsetInterval(() => {\n  const message = { foo: Math.random() };\n  // Publish to my-channel-1 or my-channel-2 randomly.\n  const channel = `my-channel-${1 + Math.round(Math.random())}`;\n\n  // Message can be either a string or a buffer\n  redis.publish(channel, JSON.stringify(message));\n  console.log(\"Published %s to %s\", message, channel);\n}, 1000);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis, random) in test/unit/utils.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 193,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// subscriber.js\n\nconst Redis = require(\"ioredis\");\nconst redis = new Redis();\n\nredis.subscribe(\"my-channel-1\", \"my-channel-2\", (err, count) => {\n  if (err) {\n    // Just like other commands, subscribe() can fail for some reasons,\n    // ex network issues.\n    console.error(\"Failed to subscribe: %s\", err.message);\n  } else {\n    // `count` represents the number of channels this client are currently subscribed to.\n    console.log(\n      `Subscribed successfully! This client is currently subscribed to ${count} channels.`\n    );\n  }\n});\n\nredis.on(\"message\", (channel, message) => {\n  console.log(`Received ${message} from ${channel}`);\n});\n\n// There's also an event called 'messageBuffer', which is the same as 'message' except\n// it returns buffers instead of strings.\n// It's useful when the messages are binary data.\nredis.on(\"messageBuffer\", (channel, message) => {\n  // Both `channel` and `message` are buffers.\n  console.log(channel, message);\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis, subscribe) in test/helpers/mock_server.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst sub = new Redis();\nconst pub = new Redis();\n\nsub.subscribe(/* ... */); // From now, `sub` enters the subscriber mode.\nsub.on(\"message\" /* ... */);\n\nsetInterval(() => {\n  // `pub` can be used to publish messages, or send other regular commands (e.g. `hgetall`)\n  // because it's not in the subscriber mode.\n  pub.publish(/* ... */);\n}, 1000);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis, subscribe) in test/helpers/mock_server.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 258,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst redis = new Redis();\n\nconst processMessage = (message) => {\n  console.log(\"Id: %s. Data: %O\", message[0], message[1]);\n};\n\nasync function listenForMessage(lastId = \"$\") {\n  // `results` is an array, each element of which corresponds to a key.\n  // Because we only listen to one key (mystream) here, `results` only contains\n  // a single element. See more: https://redis.io/commands/xread#return-value\n  const results = await redis.xread(\"BLOCK\", 0, \"STREAMS\", \"mystream\", lastId);\n  const [key, messages] = results[0]; // `key` equals to \"mystream\"\n\n  messages.forEach(processMessage);\n\n  // Pass the last id of the results to the next round.\n  await listenForMessage(messages[messages.length - 1][0]);\n}\n\nlistenForMessage();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis, xread) in test/functional/blocking_timeout.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 652,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\n\n// Here's the built-in argument transformer converting\n// hmset('key', { k1: 'v1', k2: 'v2' })\n// or\n// hmset('key', new Map([['k1', 'v1'], ['k2', 'v2']]))\n// into\n// hmset('key', 'k1', 'v1', 'k2', 'v2')\nRedis.Command.setArgumentTransformer(\"hmset\", (args) => {\n  if (args.length === 2) {\n    if (args[1] instanceof Map) {\n      // utils is a internal module of ioredis\n      return [args[0], ...utils.convertMapToArray(args[1])];\n    }\n    if (typeof args[1] === \"object\" && args[1] !== null) {\n      return [args[0], ...utils.convertObjectToArray(args[1])];\n    }\n  }\n  return args;\n});\n\n// Here's the built-in reply transformer converting the HGETALL reply\n// ['k1', 'v1', 'k2', 'v2']\n// into\n// { k1: 'v1', 'k2': 'v2' }\nRedis.Command.setReplyTransformer(\"hgetall\", (result) => {\n  if (Array.isArray(result)) {\n    const obj = {};\n    for (let i = 0; i < result.length; i += 2) {\n      obj[result[i]] = result[i + 1];\n    }\n    return obj;\n  }\n  return result;\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (convertMapToArray, convertObjectToArray) in test/unit/utils.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 1185,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\n\nconst cluster = new Redis.Cluster([\n  {\n    port: 6380,\n    host: \"127.0.0.1\",\n  },\n  {\n    port: 6381,\n    host: \"127.0.0.1\",\n  },\n]);\n\ncluster.set(\"foo\", \"bar\");\ncluster.get(\"foo\", (err, res) => {\n  // res === 'bar'\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Cluster, Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 1454,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\n\nconst cluster = new Redis.Cluster([{ host: \"127.0.0.1\", port: 6380 }], {\n  shardedSubscribers: true,\n});\n\n//Register the callback\ncluster.on(\"smessage\", (channel, message) => {\n  console.log(message);\n});\n\n//Subscribe to the channels on the same slot\ncluster\n  .ssubscribe(\"channel{my}:1\", \"channel{my}:2\")\n  .then((count) => {\n    console.log(count);\n  })\n  .catch((err) => {\n    console.log(err);\n  });\n\n//Publish a message\ncluster\n  .spublish(\"channel{my}:1\", \"This is a test message to my first channel.\")\n  .then(() => {\n    console.log(\"Published a message to channel{my}:1\");\n  });",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Cluster, Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 1502,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst cluster = new Redis.Cluster(nodes, {\n  redisOptions: {\n    password: \"your-cluster-password\",\n  },\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Cluster, Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 1513,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst cluster = new Redis.Cluster(\n  [\n    // Use password \"password-for-30001\" for 30001\n    { port: 30001, password: \"password-for-30001\" },\n    // Don't use password when accessing 30002\n    { port: 30002, password: null },\n    // Other nodes will use \"fallback-password\"\n  ],\n  {\n    redisOptions: {\n      password: \"fallback-password\",\n    },\n  }\n);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Cluster, Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 1644,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst redis = new Redis();\n// This command causes a reply error since the SET command requires two arguments.\nredis.set(\"foo\", (err) => {\n  err instanceof Redis.ReplyError;\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 1671,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const Redis = require(\"ioredis\");\nconst redis = new Redis({ showFriendlyErrorStack: true });\nredis.set(\"foo\");",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Redis) in test/docker-compose.yml"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "ioredis is a stable project and maintenance is done on a best-effort basis for relevant issues (contributions to ioredis will still be evaluated, reviewed, and merged when they benefit the project). For new projects, node-redis is the recommended client library. node-redis is the open-source (MIT li",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "ioredis is a stable project and maintenance is done on a best-effort basis for relevant issues (contributions to ioredis will still be evaluated, reviewed, and merged when they benefit the project). For new projects, node-redis is the recommended client library. node-redis is the open-source (MIT li",
+   "canon": "status:actively maintained",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "ioredis is a robust, full-featured Redis client that is",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "2. Delightful API \ud83d\ude04. It works with Node callbacks and Native promises.",
+   "canon": "quality:delightful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "> ioredis managed-fieldset support is experimental and may change in a future",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "or newer. It provides a faster ingestion mechanism for loading many hashes that",
+   "canon": "capability:faster ingestion",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To make it easier to configure we provide a few pre-configured TLS profiles that can be specified by setting the   option to the profile's name or specifying a   option in case you need to customize some values of the profile.",
+   "canon": "capability:few pre-configured",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ioredis supports Sentinel out of the box. It works transparently as all features that work when",
+   "canon": "capability:sentinel out",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "In standard mode, when you issue multiple commands, ioredis sends them to the server one by one. As described in Redis pipeline documentation, this is a suboptimal use of the network link, especially when such link is not very performant.",
+   "canon": "perf:performant",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ioredis supports a feature called \u201cauto pipelining\u201d. It can be enabled by setting the option   to  . No other code change is necessary.",
+   "canon": "capability:feature called",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 15378,
+ "size_kb": 13044,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 576,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

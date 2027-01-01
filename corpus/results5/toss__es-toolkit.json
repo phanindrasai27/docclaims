@@ -1,0 +1,1129 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "toss/es-toolkit",
+  "n_docs": 40,
+  "n_units": 106,
+  "E1": 0,
+  "E2": 78,
+  "E3": 26,
+  "U": 2,
+  "checkable": 104,
+  "met": 78,
+  "met_share_of_checkable": 0.75,
+  "uncheckable_share": 0.0189,
+  "by_type": {
+   "USAGE": {
+    "E2": 76,
+    "E3": 11
+   },
+   "PERF_EVAL": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E3": 10
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "METRIC": {
+    "E2": 1
+   },
+   "DEPS": {
+    "E2": 1
+   },
+   "INSTALL": {
+    "E3": 4
+   },
+   "COMPAT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README-ja_jp.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// jsr\u3067\u306f '@es-toolkit/es-toolkit' \u304b\u3089\u30a4\u30f3\u30dd\u30fc\u30c8\u3057\u307e\u3059\u3002\nimport { chunk, debounce } from 'es-toolkit';\n\nconst debouncedLog = debounce(message => {\n  console.log(message);\n}, 300);\n\n// \u3053\u306e\u547c\u3073\u51fa\u3057\u306f\u30c7\u30d0\u30a6\u30f3\u30b9\u3055\u308c\u307e\u3059\ndebouncedLog('Hello, world!');\n\nconst array = [1, 2, 3, 4, 5, 6];\nconst chunkedArray = chunk(array, 2);\n\nconsole.log(chunkedArray);\n// \u51fa\u529b: [[1, 2], [3, 4], [5, 6]]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (debounce, chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "README-ko_kr.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// jsr\uc744 \uc0ac\uc6a9\ud558\ub294 \uacbd\uc6b0\uc5d0\ub294 '@es-toolkit/es-toolkit'\uc5d0\uc11c \uac00\uc838\uc640\uc694.\nimport { chunk, debounce } from 'es-toolkit';\n\nconst debouncedLog = debounce(message => {\n  console.log(message);\n}, 300);\n\n// \uc774 \ud638\ucd9c\uc740 \ub514\ubc14\uc6b4\uc2a4 \ucc98\ub9ac\ub3fc\uc694.\ndebouncedLog('Hello, world!');\n\nconst array = [1, 2, 3, 4, 5, 6];\nconst chunkedArray = chunk(array, 2);\n\nconsole.log(chunkedArray);\n// \ucd9c\ub825: [[1, 2], [3, 4], [5, 6]]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (debounce, chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "README-zh_hans.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// import from '@es-toolkit/es-toolkit' in jsr.\nimport { chunk, debounce } from 'es-toolkit';\n\nconst debouncedLog = debounce(message => {\n  console.log(message);\n}, 300);\n\n// \u8fd9\u4e2a\u8c03\u7528\u5c06\u4f1a\u88ab\u9632\u6296\u5904\u7406\ndebouncedLog('Hello, world!');\n\nconst array = [1, 2, 3, 4, 5, 6];\nconst chunkedArray = chunk(array, 2);\n\nconsole.log(chunkedArray);\n// \u8f93\u51fa: [[1, 2], [3, 4], [5, 6]]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (debounce, chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// import from '@es-toolkit/es-toolkit' in jsr.\nimport { chunk, debounce } from 'es-toolkit';\n\nconst debouncedLog = debounce(message => {\n  console.log(message);\n}, 300);\n\n// This call will be debounced\ndebouncedLog('Hello, world!');\n\nconst array = [1, 2, 3, 4, 5, 6];\nconst chunkedArray = chunk(array, 2);\n\nconsole.log(chunkedArray);\n// Output: [[1, 2], [3, 4], [5, 6]]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (debounce, chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "es-toolkit is a state-of-the-art, high-performance JavaScript utility library with a small bundle size and strong type annotations.",
+   "canon": "perf:high-performance",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- es-toolkit supports tree shaking out of the box, and reduces JavaScript code by up to 97% compared to other libraries.",
+   "canon": "capability:tree shaking",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- es-toolkit offers a complete compatibility layer to seamlessly replace Lodash, available as es-toolkit/compat.",
+   "canon": "capability:complete compatibility",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- es-toolkit includes built-in TypeScript support, with straightforward yet robust types. It also provides useful type guards such as isNotNil.",
+   "canon": "capability:useful type",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "- es-toolkit is trusted and used by popular open-source projects like Storybook, Recharts, ink, and CKEditor.",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "METRIC",
+   "text": "- es-toolkit is battle-tested with 100% test coverage, ensuring reliability and robustness.",
+   "canon": "metric:{}",
+   "status": "E2",
+   "evidence": "coverage tooling present in CI"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "es-toolkit provides Agent Skills for AI coding tools like Claude Code, Cursor, and Copilot.",
+   "canon": "capability:agent skills",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "es-toolkit is a modern, high-performance JavaScript utility library with a small bundle size and strong type annotations. It provides a curated set of utilities that are difficult to write with built-in JavaScript methods but are commonly needed in real-world projects, such as  ,  ,  ,  ,  , and  .",
+   "canon": "capability:curated set",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS",
+   "text": "es-toolkit is a zero-dependency library and ships with no runtime dependencies.",
+   "canon": "deps:none",
+   "status": "E2",
+   "evidence": "tests assert the dependency set"
+  },
+  {
+   "file": "docs/ai-integration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "As part of this effort, es-toolkit provides llms.txt files \u2014 a standard that helps AI assistants and large language models (LLMs) understand project documentation more effectively.",
+   "canon": "capability:llms.txt files",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/ai-integration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Many AI tools and LLM-powered applications support the llms.txt standard. You can use these endpoints to give AI assistants full context about es-toolkit's API and features.",
+   "canon": "capability:llms.txt standard.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/ai-integration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For example, you can provide the URL to an AI coding assistant so it can reference es-toolkit's documentation when helping you write code:",
+   "canon": "capability:the url",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/browser-support.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To support browsers older than the ones above, you can add build configuration. This makes es-toolkit work correctly even in much older browsers that only support ES2015, such as Chrome 51 or Safari 10. See Supporting older browsers below.",
+   "canon": "capability:browsers older",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/bundle-size.md",
+   "line": 21,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { chunk } from 'es-toolkit';\n\n// or import { chunk } from 'lodash-es';\n\nconsole.log(chunk);",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install es-toolkit\nnpm install --save-dev @es-toolkit/unplugin",
+   "cmd": "npm install es-toolkit (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pnpm add es-toolkit\npnpm add --save-dev @es-toolkit/unplugin",
+   "cmd": "pnpm add es-toolkit (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "yarn add es-toolkit\nyarn add --dev @es-toolkit/unplugin",
+   "cmd": "yarn add es-toolkit (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "bun add es-toolkit\nbun add --dev @es-toolkit/unplugin",
+   "cmd": "bun add es-toolkit (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// src/index.js (your code)\nimport { chunk } from 'es-toolkit/compat';\nimport { Chart } from 'some-chart';\n\n// node_modules/some-chart/index.js (a dependency)\nconst isEqual = require('lodash/isEqual');",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { sum } from 'es-toolkit';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/bundler-plugin.md",
+   "line": 76,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { sum } from 'es-toolkit/math/sum';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/environment-support.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- **Statically with ESLint**:   restricts the code of   to ES2015 syntax and built-ins (optional chaining and   are allowed because the build converts them to older syntax), and   checks it against a Node.js 6 target.",
+   "canon": "compat:node.js6",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/compat/intro.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// Same call signature as lodash, but coming from es-toolkit/compat\nimport { chunk } from 'es-toolkit/compat';\n\nchunk([1, 2, 3, 4], 0);\n// Returns [], identical to lodash",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/intro.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import merge from 'es-toolkit/compat/merge';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/intro.md",
+   "line": 36,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const merge = require('es-toolkit/compat/merge');",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/intro.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Even if a feature is marked \"in review,\" it might already be under review to ensure it matches lodash perfectly, and it could already offer the same functionality.",
+   "canon": "capability:same functionality.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/compat/reference/array/castArray.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { castArray } from 'es-toolkit/compat';\n\n// Convert a number to an array\ncastArray(1);\n// Returns: [1]\n\n// Convert a string to an array\ncastArray('hello');\n// Returns: ['hello']\n\n// Convert an object to an array\ncastArray({ a: 1 });\n// Returns: [{ a: 1 }]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (castArray) in packages/es-toolkit/src/compat/array/castarray.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/castArray.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { castArray } from 'es-toolkit/compat';\n\ncastArray([1, 2, 3]);\n// Returns: [1, 2, 3]\n\ncastArray(['a', 'b']);\n// Returns: ['a', 'b']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (castArray) in packages/es-toolkit/src/compat/array/castarray.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/castArray.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { castArray } from 'es-toolkit/compat';\n\ncastArray(null);\n// Returns: [null]\n\ncastArray(undefined);\n// Returns: [undefined]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (castArray) in packages/es-toolkit/src/compat/array/castarray.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/castArray.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { castArray } from 'es-toolkit/compat';\n\ncastArray();\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (castArray) in packages/es-toolkit/src/compat/array/castarray.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/chunk.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { chunk } from 'es-toolkit/compat';\n\n// Divide an array of numbers into chunks of size 2.\nchunk([1, 2, 3, 4], 2);\n// Returns: [[1, 2], [3, 4]]\n\n// Divide an array of strings into chunks of size 3.\nchunk(['a', 'b', 'c', 'd', 'e', 'f', 'g'], 3);\n// Returns: [['a', 'b', 'c'], ['d', 'e', 'f'], ['g']]\n\n// When not evenly divisible\nchunk([1, 2, 3, 4, 5], 2);\n// Returns: [[1, 2], [3, 4], [5]]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/chunk.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { chunk } from 'es-toolkit/compat';\n\nchunk(null, 2);\n// Returns: []\n\nchunk(undefined, 2);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/chunk.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { chunk } from 'es-toolkit/compat';\n\nchunk([1, 2, 3], 0);\n// Returns: []\n\nchunk([1, 2, 3], -1);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (chunk) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/compact.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { compact } from 'es-toolkit/compat';\n\n// Remove falsy values\ncompact([0, 1, false, 2, '', 3]);\n// Returns: [1, 2, 3]\n\ncompact(['a', null, 'b', undefined, 'c', NaN]);\n// Returns: ['a', 'b', 'c']\n\n// BigInt 0 is also removed\ncompact([0n, 1n, false, 2n]);\n// Returns: [1n, 2n]\n\n// Works with empty arrays\ncompact([]);\n// Returns: []\n\n// When all values are falsy\ncompact([false, null, 0, '', undefined, NaN]);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (compact) in packages/es-toolkit/src/compat/array/compact.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/compact.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { compact } from 'es-toolkit/compat';\n\ncompact([1, 'hello', true, {}, []]);\n// Returns: [1, 'hello', true, {}, []]\n\n// Non-zero numbers\ncompact([0, -1, 2, -3]);\n// Returns: [-1, 2, -3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (compact) in packages/es-toolkit/src/compat/array/compact.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/compact.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { compact } from 'es-toolkit/compat';\n\ncompact(null);\n// Returns: []\n\ncompact(undefined);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (compact) in packages/es-toolkit/src/compat/array/compact.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/concat.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { concat } from 'es-toolkit/compat';\n\n// Concatenate individual values\nconcat(1, 2, 3);\n// Returns: [1, 2, 3]\n\n// Concatenate arrays\nconcat([1, 2], [3, 4]);\n// Returns: [1, 2, 3, 4]\n\n// Concatenate values and arrays together\nconcat(1, [2, 3], 4);\n// Returns: [1, 2, 3, 4]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (concat) in packages/es-toolkit/src/math/sumby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/concat.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { concat } from 'es-toolkit/compat';\n\n// Nested arrays are flattened only one level\nconcat([1, [2, 3]], 4);\n// Returns: [1, [2, 3], 4]\n\n// More deeply nested arrays\nconcat([1, [2, [3, 4]]], 5);\n// Returns: [1, [2, [3, 4]], 5]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (concat) in packages/es-toolkit/src/math/sumby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/concat.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { concat } from 'es-toolkit/compat';\n\n// With empty arrays\nconcat([], [1, 2], [], [3]);\n// Returns: [1, 2, 3]\n\n// When no values are provided\nconcat();\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (concat) in packages/es-toolkit/src/math/sumby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/countBy.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { countBy } from 'es-toolkit/compat';\n\n// Group numbers by floor value\ncountBy([6.1, 4.2, 6.3], Math.floor);\n// Returns: { '4': 1, '6': 2 }\n\n// Group strings by length\ncountBy(['one', 'two', 'three'], 'length');\n// Returns: { '3': 2, '5': 1 }\n\n// Group users by age range\nconst users = [\n  { name: 'Alice', age: 25 },\n  { name: 'Bob', age: 35 },\n  { name: 'Charlie', age: 25 },\n];\ncountBy(users, user => Math.floor(user.age / 10) * 10);\n// Returns: { '20': 2, '30': 1 }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (countBy, floor) in packages/es-toolkit/src/compat/array/countby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/countBy.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { countBy } from 'es-toolkit/compat';\n\n// Classify object values by type\nconst obj = { a: 1, b: 'string', c: 2, d: 'text' };\ncountBy(obj, value => typeof value);\n// Returns: { 'number': 2, 'string': 2 }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (countBy) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/countBy.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { countBy } from 'es-toolkit/compat';\n\n// Group by value itself\ncountBy([1, 2, 1, 3, 2, 1]);\n// Returns: { '1': 3, '2': 2, '3': 1 }\n\n// Group boolean values\ncountBy([true, false, true, true]);\n// Returns: { 'true': 3, 'false': 1 }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (countBy) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/countBy.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { countBy } from 'es-toolkit/compat';\n\ncountBy(null);\n// Returns: {}\n\ncountBy(undefined);\n// Returns: {}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (countBy) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/difference.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { difference } from 'es-toolkit/compat';\n\n// Basic usage\nconst array1 = [1, 2, 3, 4, 5];\nconst array2 = [2, 4];\nconst array3 = [5, 6];\ndifference(array1, array2, array3);\n// Returns: [1, 3]\n\n// String arrays\ndifference(['a', 'b', 'c'], ['b'], ['c', 'd']);\n// Returns: ['a']\n\n// Handling duplicates\ndifference([1, 2, 2, 3], [2]);\n// Returns: [1, 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (difference) in packages/es-toolkit/src/compat/math/subtract.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/difference.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { difference } from 'es-toolkit/compat';\n\n// Difference with empty array\ndifference([1, 2, 3], []);\n// Returns: [1, 2, 3]\n\n// When all values are excluded\ndifference([1, 2, 3], [1, 2, 3]);\n// Returns: []\n\n// When there are no overlapping values\ndifference([1, 2], [3, 4]);\n// Returns: [1, 2]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (difference) in packages/es-toolkit/src/compat/math/subtract.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/difference.md",
+   "line": 62,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { difference } from 'es-toolkit/compat';\n\ndifference(null, [1, 2]);\n// Returns: []\n\ndifference(undefined, [1, 2]);\n// Returns: []\n\ndifference([1, 2, 3], null, undefined);\n// Returns: [1, 2, 3] (null and undefined are ignored)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (difference) in packages/es-toolkit/src/compat/math/subtract.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/difference.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { difference } from 'es-toolkit/compat';\n\n// Array-like objects\nconst arrayLike1 = { 0: 1, 1: 2, 2: 3, length: 3 };\nconst arrayLike2 = { 0: 2, 1: 4, length: 2 };\ndifference(arrayLike1, arrayLike2);\n// Returns: [1, 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (difference) in packages/es-toolkit/src/compat/math/subtract.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceBy.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceBy } from 'es-toolkit/compat';\n\n// Compare using Math.floor\ndifferenceBy([2.1, 1.2], [2.3, 3.4], Math.floor);\n// Returns: [1.2] (2.1 is excluded because Math.floor(2.1) === Math.floor(2.3))\n\n// Compare by string length\ndifferenceBy(['one', 'two', 'three'], ['four', 'eight'], 'length');\n// Returns: ['one', 'two'] (three is excluded because it has the same length as eight)\n\n// Compare objects by property\nconst users1 = [\n  { id: 1, name: 'Alice' },\n  { id: 2, name: 'Bob' },\n];\nconst users2 = [{ id: 1, name: 'Different Alice' }];\ndifferenceBy(users1, users2, 'id');\n// Returns: [{ id: 2, name: 'Bob' }] (excludes object with id 1)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceBy, floor) in packages/es-toolkit/src/compat/array/differenceby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceBy.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceBy } from 'es-toolkit/compat';\n\n// Exclude from multiple arrays\ndifferenceBy([2.1, 1.2, 3.5], [2.3], [1.4], [3.2], Math.floor);\n// Returns: [] (all elements are excluded)\n\n// Compare strings by length from multiple arrays\ndifferenceBy(['a', 'bb', 'ccc'], ['x'], ['yy'], ['zzz'], 'length');\n// Returns: [] (lengths 1, 2, 3 are all excluded)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceBy) in packages/es-toolkit/src/compat/array/differenceby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceBy.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceBy } from 'es-toolkit/compat';\n\n// Without iteratee function\ndifferenceBy([1, 2, 3], [2, 4]);\n// Returns: [1, 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceBy) in packages/es-toolkit/src/compat/array/differenceby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceBy.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceBy } from 'es-toolkit/compat';\n\ndifferenceBy(null, [1, 2], Math.floor);\n// Returns: []\n\ndifferenceBy(undefined, [1, 2], x => x);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceBy) in packages/es-toolkit/src/compat/array/differenceby.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceWith.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceWith } from 'es-toolkit/compat';\n\n// Compare objects by id\nconst objects = [{ id: 1 }, { id: 2 }, { id: 3 }];\nconst others = [{ id: 2 }];\nconst comparator = (a, b) => a.id === b.id;\n\ndifferenceWith(objects, others, comparator);\n// Returns: [{ id: 1 }, { id: 3 }]\n\n// Exclude from multiple arrays at once\nconst array = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];\nconst values1 = [{ id: 2 }];\nconst values2 = [{ id: 3 }];\n\ndifferenceWith(array, values1, values2, comparator);\n// Returns: [{ id: 1 }, { id: 4 }]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceWith) in packages/es-toolkit/src/compat/array/differencewith.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceWith.md",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceWith } from 'es-toolkit/compat';\n\n// Without comparator, uses regular comparison\ndifferenceWith([1, 2, 3], [2], [3]);\n// Returns: [1]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (differenceWith) in packages/es-toolkit/src/compat/array/differencewith.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/differenceWith.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { differenceWith } from 'es-toolkit/compat';\n\nconst users = [\n  { name: 'alice', age: 25 },\n  { name: 'bob', age: 30 },\n  { name: 'charlie', age: 35 },\n];\nconst excludeUsers = [{ name: 'bob', age: 25 }]; // Different age\n\n// Compare only by name\nconst compareByName = (a, b) => a.name === b.name;\ndifferenceWith(users, excludeUsers, compareByName);\n// Returns: [{ name: 'alice', age: 25 }, { name: 'charlie', age: 35 }]\n// bob is excluded (even though age is different, name matches)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/reference/array/drop.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { drop } from 'es-toolkit/compat';\n\n// Basic usage (removes first element)\ndrop([1, 2, 3, 4, 5]);\n// Returns: [2, 3, 4, 5]\n\n// Remove first 2 elements\ndrop([1, 2, 3, 4, 5], 2);\n// Returns: [3, 4, 5]\n\n// Remove first 3 elements\ndrop(['a', 'b', 'c', 'd'], 3);\n// Returns: ['d']",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/reference/array/drop.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { drop } from 'es-toolkit/compat';\n\n// Remove 0 elements\ndrop([1, 2, 3], 0);\n// Returns: [1, 2, 3]\n\n// Specify negative number\ndrop([1, 2, 3], -1);\n// Returns: [1, 2, 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (drop) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/drop.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { drop } from 'es-toolkit/compat';\n\n// Specify number larger than array size\ndrop([1, 2, 3], 5);\n// Returns: []\n\n// Remove from empty array\ndrop([], 1);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (drop) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/drop.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { drop } from 'es-toolkit/compat';\n\ndrop(null, 1);\n// Returns: []\n\ndrop(undefined, 2);\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (drop) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/drop.md",
+   "line": 81,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { drop } from 'es-toolkit/compat';\n\n// Array-like object\nconst arrayLike = { 0: 'a', 1: 'b', 2: 'c', length: 3 };\ndrop(arrayLike, 1);\n// Returns: ['b', 'c']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (drop) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropRight.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropRight } from 'es-toolkit/compat';\n\n// Remove the last 2 elements from a number array.\ndropRight([1, 2, 3, 4, 5], 2);\n// Returns: [1, 2, 3]\n\n// Remove the last 1 element from a string array.\ndropRight(['a', 'b', 'c'], 1);\n// Returns: ['a', 'b']\n\n// If the number to remove is not specified, the default value 1 is used.\ndropRight([1, 2, 3]);\n// Returns: [1, 2]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropRight) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropRight.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropRight } from 'es-toolkit/compat';\n\ndropRight(null, 2); // []\ndropRight(undefined, 2); // []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropRight) in packages/es-toolkit/src/compat/array/dropright.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropRightWhile.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropRightWhile } from 'es-toolkit/compat';\n\n// Using a function as a predicate.\nconst users = [\n  { user: 'barney', active: true },\n  { user: 'fred', active: false },\n  { user: 'pebbles', active: false },\n];\n\ndropRightWhile(users, user => !user.active);\n// Returns: [{ user: 'barney', active: true }]\n\n// Matching with an object pattern.\ndropRightWhile(users, { user: 'pebbles', active: false });\n// Returns: [{ user: 'barney', active: true }, { user: 'fred', active: false }]\n\n// Specifying property and value in array format.\ndropRightWhile(users, ['active', false]);\n// Returns: [{ user: 'barney', active: true }]\n\n// Checking condition by property name.\ndropRightWhile(users, 'active');\n// Returns: [{ user: 'barney', active: true }, { user: 'fred', active: false }, { user: 'pebbles', active: false }]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropRightWhile) in packages/es-toolkit/src/compat/array/droprightwhile.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropRightWhile.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropRightWhile } from 'es-toolkit/compat';\n\ndropRightWhile(null, x => x > 0); // []\ndropRightWhile(undefined, x => x > 0); // []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropRightWhile) in packages/es-toolkit/src/compat/array/droprightwhile.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropWhile.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropWhile } from 'es-toolkit/compat';\n\n// Using a function as a predicate.\ndropWhile([1, 2, 3, 4, 5], n => n < 3);\n// Returns: [3, 4, 5]\n\n// Matching with an object pattern.\nconst users = [\n  { name: 'alice', active: false },\n  { name: 'bob', active: false },\n  { name: 'charlie', active: true },\n];\n\ndropWhile(users, { active: false });\n// Returns: [{ name: 'charlie', active: true }]\n\n// Specifying property and value in array format.\ndropWhile(users, ['active', false]);\n// Returns: [{ name: 'charlie', active: true }]\n\n// Checking condition by property name.\nconst items = [{ visible: false }, { visible: false }, { visible: true }];\n\ndropWhile(items, 'visible');\n// Returns: [{ visible: false }, { visible: false }, { visible: true }]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropWhile) in packages/es-toolkit/src/compat/array/dropwhile.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/dropWhile.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { dropWhile } from 'es-toolkit/compat';\n\ndropWhile(null, x => x > 0); // []\ndropWhile(undefined, x => x > 0); // []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dropWhile) in packages/es-toolkit/src/compat/array/dropwhile.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/every.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { every } from 'es-toolkit/compat';\n\n// Using a test function\nconst numbers = [2, 4, 6, 8];\nevery(numbers, x => x % 2 === 0);\n// Returns: true\n\n// Using a property name\nconst users = [\n  { name: 'Alice', active: true },\n  { name: 'Bob', active: true },\n];\nevery(users, 'active');\n// Returns: true\n\n// Using a partial object\nevery(users, { active: true });\n// Returns: true\n\n// Using a property-value pair\nevery(users, ['active', true]);\n// Returns: true",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (every) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/every.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { every } from 'es-toolkit/compat';\n\nconst scores = { math: 90, english: 85, science: 92 };\nevery(scores, score => score >= 80);\n// Returns: true",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (every) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/every.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { every } from 'es-toolkit/compat';\n\nevery(null);\n// Returns: true\n\nevery(undefined);\n// Returns: true",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (every) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/fill.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { fill } from 'es-toolkit/compat';\n\n// Fill entire array\nconst arr1 = [1, 2, 3];\nfill(arr1, 'a');\n// Returns: ['a', 'a', 'a']\n\n// Fill specific range\nconst arr2 = [1, 2, 3, 4, 5];\nfill(arr2, '*', 1, 4);\n// Returns: [1, '*', '*', '*', 5]\n\n// Use negative indices\nconst arr3 = [1, 2, 3, 4, 5];\nfill(arr3, 'x', -3, -1);\n// Returns: [1, 2, 'x', 'x', 5]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (fill) in packages/es-toolkit/src/compat/array/fill.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/fill.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { fill } from 'es-toolkit/compat';\n\nconst arrayLike = { 0: 1, 1: 2, 2: 3, length: 3 };\nfill(arrayLike, 'a', 1, 2);\n// Returns: { 0: 1, 1: 'a', 2: 3, length: 3 }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (fill) in packages/es-toolkit/src/compat/array/fill.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/fill.md",
+   "line": 54,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { fill } from 'es-toolkit/compat';\n\nfill(null, 'a');\n// Returns: []\n\nfill(undefined, 'a');\n// Returns: []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (fill) in packages/es-toolkit/src/compat/array/fill.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/fill.md",
+   "line": 66,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { fill } from 'es-toolkit/compat';\n\nfill('abc', 'x');\n// Returns: 'abc' (not modified)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (fill) in packages/es-toolkit/src/compat/array/fill.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/filter.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { filter } from 'es-toolkit/compat';\n\n// Using a test function\nconst numbers = [1, 2, 3, 4, 5];\nfilter(numbers, x => x % 2 === 0);\n// Returns: [2, 4]\n\n// Using a property name\nconst users = [\n  { name: 'Alice', active: true },\n  { name: 'Bob', active: false },\n  { name: 'Charlie', active: true },\n];\nfilter(users, 'active');\n// Returns: [{ name: 'Alice', active: true }, { name: 'Charlie', active: true }]\n\n// Using a partial object\nfilter(users, { active: true });\n// Returns: [{ name: 'Alice', active: true }, { name: 'Charlie', active: true }]\n\n// Using a property-value pair\nfilter(users, ['active', true]);\n// Returns: [{ name: 'Alice', active: true }, { name: 'Charlie', active: true }]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/reference/array/filter.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { filter } from 'es-toolkit/compat';\n\nconst scores = { math: 90, english: 75, science: 85 };\nfilter(scores, score => score >= 80);\n// Returns: [90, 85]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/reference/array/filter.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { filter } from 'es-toolkit/compat';\n\nfilter(null, x => x > 0);\n// Returns: []\n\nfilter(undefined, x => x > 0);\n// Returns: []",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/compat/reference/array/find.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { find } from 'es-toolkit/compat';\n\n// Using a test function\nconst numbers = [1, 2, 3, 4, 5];\nfind(numbers, x => x > 3);\n// Returns: 4\n\n// Using a property name\nconst users = [\n  { name: 'Alice', active: false },\n  { name: 'Bob', active: true },\n  { name: 'Charlie', active: true },\n];\nfind(users, 'active');\n// Returns: { name: 'Bob', active: true }\n\n// Using a partial object\nfind(users, { active: true });\n// Returns: { name: 'Bob', active: true }\n\n// Using a property-value pair\nfind(users, ['name', 'Charlie']);\n// Returns: { name: 'Charlie', active: true }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (find) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/find.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { find } from 'es-toolkit/compat';\n\nconst numbers = [1, 2, 3, 4, 5];\nfind(numbers, x => x > 2, 2);\n// Returns: 3 (starts searching from index 2)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (find) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/find.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { find } from 'es-toolkit/compat';\n\nconst scores = { math: 90, english: 75, science: 85 };\nfind(scores, score => score >= 80);\n// Returns: 90",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (find) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/find.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { find } from 'es-toolkit/compat';\n\nfind(null, x => x > 0);\n// Returns: undefined\n\nfind(undefined, x => x > 0);\n// Returns: undefined",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (find) in packages/unplugin/src/subpath/createsubpathtransformer.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\nconst users = [\n  { id: 1, name: 'Alice', active: false },\n  { id: 2, name: 'Bob', active: true },\n  { id: 3, name: 'Charlie', active: true },\n];\n\n// Specify condition with a function\nfindIndex(users, user => user.active);\n// Returns: 1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\n// Specify condition with a partial object\nfindIndex(users, { name: 'Bob', active: true });\n// Returns: 1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\n// Specify condition with a [property, value] array\nfindIndex(users, ['active', true]);\n// Returns: 1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\n// Specify condition with a property name\nfindIndex(users, 'active');\n// Returns: 1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\n// Start search from index 2\nfindIndex(users, user => user.active, 2);\n// Returns: 2\n\n// Search from the second element from the end\nfindIndex(users, user => user.active, -2);\n// Returns: 1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findIndex.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findIndex } from 'es-toolkit/compat';\n\nfindIndex(null, user => user.active); // -1\nfindIndex(undefined, 'active'); // -1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findIndex) in packages/es-toolkit/src/compat/function/memoize.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLast.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLast } from 'es-toolkit/compat';\n\n// Specify condition with a function\nconst users = [\n  { user: 'barney', age: 36 },\n  { user: 'fred', age: 40 },\n  { user: 'pebbles', age: 18 },\n];\nfindLast(users, o => o.age < 40);\n// => { user: 'pebbles', age: 18 }\n\n// Specify condition with an object\nfindLast(users, { age: 36 });\n// => { user: 'barney', age: 36 }\n\n// Specify condition with a key-value pair\nfindLast(users, ['age', 18]);\n// => { user: 'pebbles', age: 18 }\n\n// Specify condition with a property name (last element with truthy value)\nfindLast(users, 'age');\n// => { user: 'pebbles', age: 18 }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLast) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLast.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLast } from 'es-toolkit/compat';\n\nconst numbers = [1, 2, 3, 4, 5, 4, 3, 2, 1];\nfindLast(numbers, n => n > 3, 6); // Search in reverse from index 6\n// => 4",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLast) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLast.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLast } from 'es-toolkit/compat';\n\nfindLast(null, x => x > 0); // undefined\nfindLast(undefined, x => x > 0); // undefined",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLast) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLastIndex.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLastIndex } from 'es-toolkit/compat';\n\nconst users = [\n  { user: 'barney', active: true },\n  { user: 'fred', active: false },\n  { user: 'pebbles', active: false },\n];\n\n// Specify the condition using a function\nfindLastIndex(users, o => o.user === 'pebbles');\n// Returns: 2\n\n// Find a matching element using a partial object\nfindLastIndex(users, { user: 'barney', active: true });\n// Returns: 0\n\n// Find a matching element using a property-value pair\nfindLastIndex(users, ['active', false]);\n// Returns: 2\n\n// Find an element with a truthy value using a property name\nfindLastIndex(users, 'active');\n// Returns: 0",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLastIndex) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLastIndex.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLastIndex } from 'es-toolkit/compat';\n\nconst numbers = [1, 2, 3, 4, 5];\n\n// Search in reverse from index 3\nfindLastIndex(numbers, n => n < 4, 2);\n// Returns: 2\n\n// If you use a negative index, it's calculated from the end\nfindLastIndex(numbers, n => n > 2, -2);\n// Returns: 3",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLastIndex) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/findLastIndex.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { findLastIndex } from 'es-toolkit/compat';\n\nfindLastIndex(null, n => n > 0); // -1\nfindLastIndex(undefined, n => n > 0); // -1",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (findLastIndex) in packages/es-toolkit/src/compat/array/findlastindex.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMap.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMap } from 'es-toolkit/compat';\n\n// Apply a function to an array\nfunction duplicate(n) {\n  return [n, n];\n}\nflatMap([1, 2], duplicate);\n// Result: [1, 1, 2, 2]\n\n// Apply a function to an object\nconst obj = { a: 1, b: 2 };\nflatMap(obj, (value, key) => [key, value]);\n// Result: ['a', 1, 'b', 2]\n\n// Map with a string property\nconst users = [\n  { user: 'barney', hobbies: ['hiking', 'coding'] },\n  { user: 'fred', hobbies: ['reading'] },\n];\nflatMap(users, 'hobbies');\n// Result: ['hiking', 'coding', 'reading']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (duplicate, flatMap) in packages/es-toolkit/src/compat/array/flatmap.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMap.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMap } from 'es-toolkit/compat';\n\nconst obj = { a: [1, 2], b: [3, 4] };\nflatMap(obj);\n// Result: [1, 2, 3, 4]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMap) in packages/es-toolkit/src/compat/util/tofinite.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMap.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMap } from 'es-toolkit/compat';\n\nconst users = [\n  { user: 'barney', age: 36, active: true },\n  { user: 'fred', age: 40, active: false },\n];\nflatMap(users, { active: false });\n// Result: [false, true] (matching result of elements where active is false)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMap) in packages/es-toolkit/src/compat/util/tofinite.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDeep.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDeep } from 'es-toolkit/compat';\n\n// Apply a function to an array and deeply flatten\nfunction duplicate(n) {\n  return [[[n, n]]];\n}\nflatMapDeep([1, 2], duplicate);\n// Result: [1, 1, 2, 2]\n\n// Apply a function to an object and deeply flatten\nconst obj = { a: 1, b: 2 };\nflatMapDeep(obj, (value, key) => [[[key, value]]]);\n// Result: ['a', 1, 'b', 2]\n\n// Map with a string property and deeply flatten\nconst users = [\n  { user: 'barney', hobbies: [['hiking', 'coding']] },\n  { user: 'fred', hobbies: [['reading']] },\n];\nflatMapDeep(users, 'hobbies');\n// Result: ['hiking', 'coding', 'reading']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (duplicate, flatMapDeep) in packages/es-toolkit/src/compat/array/flatmapdeep.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDeep.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDeep } from 'es-toolkit/compat';\n\nconst obj = { a: [[1, 2]], b: [[[3]]] };\nflatMapDeep(obj);\n// Result: [1, 2, 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMapDeep) in packages/es-toolkit/src/compat/array/flatmapdeep.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDeep.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDeep } from 'es-toolkit/compat';\n\nconst users = [\n  { user: 'barney', active: [true, false] },\n  { user: 'fred', active: [false] },\n];\nflatMapDeep(users, { active: [false] });\n// Result: [true, true] (matching result of elements with active array containing [false])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMapDeep) in packages/es-toolkit/src/compat/array/flatmapdeep.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDepth.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDepth } from 'es-toolkit/compat';\n\n// Transform an array and flatten to depth 2\nflatMapDepth([1, 2], n => [[n, n]], 2);\n// => [1, 1, 2, 2]\n\n// When limited to depth 1, it's not fully flattened\nflatMapDepth([1, 2], n => [[n, n]], 1);\n// => [[1, 1], [2, 2]]\n\n// Extract values from an object and flatten\nconst users = [\n  { user: 'barney', hobbies: [['hiking'], ['coding']] },\n  { user: 'fred', hobbies: [['reading']] },\n];\nflatMapDepth(users, 'hobbies', 2);\n// => ['hiking', 'coding', 'reading']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMapDepth) in packages/es-toolkit/src/compat/array/flatmapdepth.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDepth.md",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDepth } from 'es-toolkit/compat';\n\n// Transform with a function\nflatMapDepth([1, 2, 3], n => [[n, n]], 2);\n\n// Extract values by property name\nconst objects = [{ items: [['a'], ['b']] }, { items: [['c']] }];\nflatMapDepth(objects, 'items', 2);\n// => ['a', 'b', 'c']\n\n// Partial matching with an object\nconst users = [{ active: [[true], [false]] }, { active: [[false]] }];\nflatMapDepth(users, { active: [[false]] }, 2);\n// => [true, true]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMapDepth) in packages/es-toolkit/src/compat/array/flatmapdepth.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatMapDepth.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatMapDepth } from 'es-toolkit/compat';\n\nflatMapDepth(null, n => [n], 1); // => []\nflatMapDepth(undefined, n => [n], 1); // => []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatMapDepth) in packages/es-toolkit/src/compat/array/flatmapdepth.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatten.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatten } from 'es-toolkit/compat';\n\n// Basic flattening (one level)\nflatten([1, [2, [3, [4]], 5]]);\n// Result: [1, 2, [3, [4]], 5]\n\n// Support for Arguments objects\nfunction example() {\n  return flatten(arguments);\n}\nexample(1, [2, 3], [[4]]);\n// Result: [1, 2, 3, [4]]\n\n// Support for objects with Symbol.isConcatSpreadable\nconst spreadable = { 0: 'a', 1: 'b', length: 2, [Symbol.isConcatSpreadable]: true };\nflatten([1, spreadable, 3]);\n// Result: [1, 'a', 'b', 3]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flattening, flatten) in packages/es-toolkit/src/compat/array/flattendeep.spec.ts"
+  },
+  {
+   "file": "docs/compat/reference/array/flatten.md",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { flatten } from 'es-toolkit/compat';\n\nflatten(null); // []\nflatten(undefined); // []\nflatten([]); // []",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (flatten) in packages/es-toolkit/src/compat/util/toplainobject.spec.ts"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11428,
+ "size_kb": 22288,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 5128,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

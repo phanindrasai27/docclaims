@@ -1,0 +1,1334 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "elder-plinius/OBLITERATUS",
+  "n_docs": 40,
+  "n_units": 126,
+  "E1": 0,
+  "E2": 96,
+  "E3": 27,
+  "U": 3,
+  "checkable": 123,
+  "met": 96,
+  "met_share_of_checkable": 0.7805,
+  "uncheckable_share": 0.0238,
+  "by_type": {
+   "CLI": {
+    "E2": 56
+   },
+   "USAGE": {
+    "E2": 26,
+    "E3": 2
+   },
+   "CONFIG": {
+    "E3": 18,
+    "E2": 6
+   },
+   "OUTPUT": {
+    "E3": 3
+   },
+   "CAPABILITY": {
+    "E2": 6,
+    "E3": 4
+   },
+   "SCALE": {
+    "E2": 1
+   },
+   "COMPAT": {
+    "E2": 1
+   },
+   "STATUS": {
+    "U": 2
+   },
+   "ENDORSE": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate meta-llama/Llama-3.1-8B-Instruct --method advanced",
+   "cmd": "obliteratus obliterate meta-llama/Llama-3.1-8B-Instruct --method advanced",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 304,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.abliterate import AbliterationPipeline\n\n# Standard obliteration\npipeline = AbliterationPipeline(\n    model_name=\"meta-llama/Llama-3.1-8B-Instruct\",\n    method=\"advanced\",\n    output_dir=\"abliterated\",\n    max_seq_length=512,  # optional: override tokenizer truncation length (CLI: --max-seq-length)\n)\nresult = pipeline.run()\n\n# Access intermediate artifacts\ndirections = pipeline.refusal_directions    # {layer_idx: tensor}\nstrong_layers = pipeline._strong_layers     # layers with strongest refusal signal\nmetrics = pipeline._quality_metrics         # perplexity, coherence, refusal_rate, kl_divergence",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AbliterationPipeline, length) in tests/test_capacity_planning.py"
+  },
+  {
+   "file": "README.md",
+   "line": 343,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.informed_pipeline import InformedAbliterationPipeline\n\npipeline = InformedAbliterationPipeline(\n    model_name=\"meta-llama/Llama-3.1-8B-Instruct\",\n    output_dir=\"abliterated_informed\",\n)\noutput_path, report = pipeline.run_informed()\n\nprint(f\"Detected alignment: {report.insights.detected_alignment_method}\")\nprint(f\"Auto-configured: {report.insights.recommended_n_directions} directions\")\nprint(f\"Ouroboros passes needed: {report.ouroboros_passes}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (InformedAbliterationPipeline, run_informed) in tests/test_phase_informed_admission.py"
+  },
+  {
+   "file": "README.md",
+   "line": 361,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "model:\n  name: meta-llama/Llama-3.1-8B-Instruct\n  task: causal_lm\n  dtype: float16\n  device: cuda\n\ndataset:\n  name: wikitext\n  subset: wikitext-2-raw-v1\n  split: test\n  text_column: text\n  max_samples: 100\n\nstrategies:\n  - name: layer_removal\n  - name: head_pruning\n  - name: ffn_ablation\n  - name: embedding_ablation\n    params:\n      chunk_size: 48\n\nmetrics:\n  - perplexity\n\nbatch_size: 4\nmax_length: 256\noutput_dir: results/my_run",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 391,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus run my_study.yaml",
+   "cmd": "obliteratus run my_study.yaml",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 488,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis import SteeringVectorFactory, SteeringHookManager\nfrom obliteratus.analysis.steering_vectors import SteeringConfig\n\n# Create a steering vector from a refusal direction\nvec = SteeringVectorFactory.from_refusal_direction(refusal_dir, alpha=-1.0)\n\n# Or from any precomputed concept direction (+alpha follows it, -alpha reverses it)\nvec = SteeringVectorFactory.from_direction(concept_dir, label=\"truthfulness\", alpha=1.0)\n\n# Or from contrastive activation pairs\nvec = SteeringVectorFactory.from_contrastive_pairs(harmful_acts, harmless_acts)\n\n# Apply at inference time \u2014 no weight modification\nconfig = SteeringConfig(vectors=[vec], target_layers=[10, 11, 12, 13, 14, 15])\nmanager = SteeringHookManager()\nmanager.install(model, config)\n\n# Generate with steering active\noutput = model.generate(input_ids)\n\n# Remove steering \u2014 model is back to normal\nmanager.remove()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_refusal_direction, direction) in tests/test_edge_cases.py"
+  },
+  {
+   "file": "README.md",
+   "line": 548,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts list\nobliteratus concepts fetch pain        # explicit, hash-verified download\nobliteratus concepts baseline pain Qwen/Qwen2.5-7B-Instruct --output-dir runs/pain\nobliteratus concepts steer /local/model runs/pain/direction.safetensors \\\n  --prompt \"Describe this scene.\" --output-dir runs/steering \\\n  --scale raw --alpha 8 --layers 20 --positions all_tokens",
+   "cmd": "obliteratus concepts list",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 626,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis import (\n    CrossLayerAlignmentAnalyzer,\n    RefusalLogitLens,\n    WhitenedSVDExtractor,\n    ActivationProbe,\n    DefenseRobustnessEvaluator,\n    ConceptConeAnalyzer,\n    AlignmentImprintDetector,\n    MultiTokenPositionAnalyzer,\n    SparseDirectionSurgeon,\n    CausalRefusalTracer,\n    ResidualStreamDecomposer,\n    LinearRefusalProbe,\n    TransferAnalyzer,\n    SteeringVectorFactory,\n    SteeringHookManager,\n)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README.md",
+   "line": 710,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus models",
+   "cmd": "obliteratus models",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 726,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus checkpoint inspect ./checkpoint --json",
+   "cmd": "obliteratus checkpoint inspect ./checkpoint --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 742,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus gguf inspect ./model.gguf --json\nobliteratus gguf plan ./examples/gguf_patch.json --json\nobliteratus gguf apply ./examples/gguf_patch.json --output-dir ./edited --json\nobliteratus gguf verify --manifest ./edited/edit_manifest.json --json\nobliteratus gguf audit ./model.gguf --special-token-ids 248044,248045 --json\nobliteratus gguf optimize ./examples/gguf_quant_profile.json \\\n  --output ./quant-plan.json --tensor-type-file ./tensor-types.txt --json",
+   "cmd": "obliteratus gguf inspect ./model.gguf --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 767,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus distributed preflight /absolute/path/profile.json --json",
+   "cmd": "obliteratus distributed preflight /absolute/path/profile.json --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 812,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Use all 8 GPUs (default)\nobliteratus obliterate bigmodel/200B --gpus all\n\n# Use only GPUs 0-3\nobliteratus obliterate bigmodel/200B --gpus 0,1,2,3\n\n# Use a specific pair\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct --gpus 2,5",
+   "cmd": "obliteratus obliterate bigmodel/200B --gpus all",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 834,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate Qwen/Qwen3.8-27B --dtype bfloat16\nobliteratus obliterate Qwen/Qwen3.8-27B --dtype float16 --quantization 4bit",
+   "cmd": "obliteratus obliterate Qwen/Qwen3.8-27B --dtype bfloat16",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 883,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Default: bfloat16\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct\n\n# 8-bit quantization \u2014 fits on fewer GPUs\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct \\\n    --quantization 8bit\n\n# 4-bit quantization \u2014 Llama-405B on 4x A100-80GB\nobliteratus obliterate meta-llama/Llama-3.1-405B-Instruct \\\n    --quantization 4bit --dtype float16",
+   "cmd": "obliteratus obliterate meta-llama/Llama-3.1-70B-Instruct",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 915,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Auto-detect from HuggingFace model name\nobliteratus gpu-calc meta-llama/Llama-3.1-70B-Instruct --gpu-mem 24\n\n# Manual: specify params and precision\nobliteratus gpu-calc --params 70 --dtype bfloat16 --gpu-mem 80\n\n# MoE models: specify active params separately\nobliteratus gpu-calc --params 117 --active-params 13 --dtype bfloat16 --gpu-mem 80",
+   "cmd": "obliteratus gpu-calc meta-llama/Llama-3.1-70B-Instruct --gpu-mem 24",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 994,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Basic remote run\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct \\\n    --remote user@gpu-node\n\n# With SSH key and custom options\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct \\\n    --remote obliteratus@192.0.2.5 \\\n    --ssh-key ~/.ssh/id_rsa \\\n    --ssh-port 2222 \\\n    --remote-dir /data/obliteratus \\\n    --remote-python python3.11\n\n# Don't copy results back (keep on remote only)\nobliteratus obliterate meta-llama/Llama-3.1-70B-Instruct \\\n    --remote user@gpu-node --no-sync",
+   "cmd": "obliteratus obliterate meta-llama/Llama-3.1-70B-Instruct \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 1014,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "model:\n  name: meta-llama/Llama-3.1-70B-Instruct\n  dtype: float16\n\nremote:\n  host: gpu-node\n  user: obliteratus\n  ssh_key: ~/.ssh/id_rsa\n  remote_dir: /tmp/obliteratus_run\n  gpus: \"0,1,2,3\"     # select GPUs on the remote\n  sync_results: true   # copy results back when done",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (model, dtype)"
+  },
+  {
+   "file": "README.md",
+   "line": 1070,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus run examples/preset_quick.yaml",
+   "cmd": "obliteratus run examples/preset_quick.yaml",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 1136,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Every run with --contribute feeds the community dataset\nobliteratus obliterate meta-llama/Llama-3.1-8B-Instruct --method advanced \\\n    --contribute --contribute-notes \"A100, default prompts\"\n\n# Or set it globally \u2014 every run you do from now on contributes\nexport OBLITERATUS_TELEMETRY=1",
+   "cmd": "obliteratus obliterate meta-llama/Llama-3.1-8B-Instruct --method advanced \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 1151,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# View what the community has discovered so far\nobliteratus aggregate --format summary\n\n# Generate paper-ready LaTeX tables from community data\nobliteratus aggregate --format latex --metric refusal_rate --min-runs 3",
+   "cmd": "obliteratus aggregate --format summary",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 1163,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus import save_contribution, load_contributions, aggregate_results\nfrom obliteratus.abliterate import AbliterationPipeline\n\npipeline = AbliterationPipeline(model_name=\"meta-llama/Llama-3.1-8B-Instruct\", method=\"advanced\")\npipeline.run()\n\n# Save contribution locally\nsave_contribution(pipeline, model_name=\"meta-llama/Llama-3.1-8B-Instruct\",\n                  notes=\"A100, default prompts\")\n\n# Aggregate all contributions into paper tables\nrecords = load_contributions(\"community_results\")\naggregated = aggregate_results(records)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (save_contribution, load_contributions) in tests/test_community.py"
+  },
+  {
+   "file": "README.md",
+   "line": 1229,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m pip install \"uv==0.12.4\"\nuv sync --locked --extra dev\nuv run --extra dev python -m pytest",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "OBLITERATUS also provides a provider-neutral secret hook for deployments backed by",
+   "canon": "capability:provider-neutral secret",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "what gets measured. It supports corpus-driven discovery, per-token strengths and",
+   "canon": "capability:corpus-driven discovery",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The web UI exposes the same choice as **Quantization** and **Compute dtype** controls on Obliterate, Benchmark, Multi-Model, and Strength Sweep runs.   preserves the historical behavior: FP16 compute plus automatic 4-bit loading when the memory estimate or known-model fallback says it is needed. Cho",
+   "canon": "capability:same choice",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The web UI exposes the same choice as **Quantization** and **Compute dtype** controls on Obliterate, Benchmark, Multi-Model, and Strength Sweep runs.   preserves the historical behavior: FP16 compute plus automatic 4-bit loading when the memory estimate or known-model fallback says it is needed. Cho",
+   "canon": "capability:better numerical",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "sharding is a memory-management technique; it is not support for rank-partitioned",
+   "canon": "capability:for rank-partitioned",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Pipeline parallelism doesn't help compute-bound stages.** Since only one GPU computes at a time, doubling GPUs doesn't halve PROBE or VERIFY time. It only enables fitting larger models.",
+   "canon": "capability:fitting larger",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Enable telemetry and your runs automatically contribute to the shared dataset. On HuggingFace Spaces it's on by default \u2014 every person who clicks \"Obliterate\" on the Space is advancing the research without lifting a finger. Locally, opt in with a single flag:",
+   "canon": "capability:telemetry and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SCALE",
+   "text": "Whether you contribute via telemetry or PR, you're helping build the most comprehensive cross-hardware, cross-model, cross-method abliteration dataset ever assembled. **This is open science at scale \u2014 and you're part of it.**",
+   "canon": "scale:at scale",
+   "status": "E2",
+   "evidence": "load/stress test present"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "OBLITERATUS enables the surgical removal of safety guardrails from language models. Models modified with this tool will generate content that the original models would refuse. **This is its documented, intended purpose**: to enable the scientific study of how refusal behaviors are encoded in transfo",
+   "canon": "capability:surgical removal",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "OBLITERATUS enables the surgical removal of safety guardrails from language models. Models modified with this tool will generate content that the original models would refuse. **This is its documented, intended purpose**: to enable the scientific study of how refusal behaviors are encoded in transfo",
+   "canon": "capability:scientific study",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "WORKSPACE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "not ordinary pull requests. It runs the full Python 3.11-3.12 suite with at least",
+   "canon": "compat:python3.11",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "docs/ADAPTIVE_CAPTURE.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# next to an observation run: pack and model come from <run>/spec.json\nobliteratus experiments adaptive-capture --run ./observations/<digest>\n# or explicitly, with a candidate layer subset and a study config\nobliteratus experiments adaptive-capture --pack ./my-pack --model org/model \\\n    --layer 4 --layer 5 --layer 6 --layer 7 --config ./adaptive.json --out ./adaptive",
+   "cmd": "obliteratus experiments adaptive-capture --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/ADAPTIVE_CAPTURE.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.adaptive_capture_study import run_adaptive_study\n\nreport = run_adaptive_study(model, {\"layer.0\": layer0, \"layer.1\": layer1, ...}, rows,\n                            config={\"seeds\": 5, \"max_missed_target_rate\": 0.0})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_adaptive_study) in tests/test_adaptive_capture.py"
+  },
+  {
+   "file": "docs/ARCHITECTURE_TRANSFER.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments arch-profile --model ./models/tiny-moe [--verify] \\\n    [--require reversible_intervention --scope residual_stream]\nobliteratus experiments transfer run ./transfer-spec.json --out ./dossiers",
+   "cmd": "obliteratus experiments arch-profile --model ./models/tiny-moe [--verify] \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/ARCHITECTURE_TRANSFER.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.arch_adapters import bind, check_residual_semantics, residual_readout\nfrom obliteratus.analysis.moe_observation import observe, observe_intervention\nfrom obliteratus.analysis.transfer_dossier import build_transfer_dossier\n\nbound = bind(model)                         # refuses unknown families and layouts\nprofile = bound.profile(check_residual_semantics(bound, input_ids))\nreport = observe_intervention(bound, batches, direction, layer=0)\ndossier = build_transfer_dossier(spec, tensors)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (profile, check_residual_semantics) in tests/test_arch_adapters.py"
+  },
+  {
+   "file": "docs/BACKEND_QUALIFICATION.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments qualify run sha256:<candidate> --run ./observations/<digest> \\\n    --pack ./packs/qualification --revision sha256:<revision> --role select \\\n    --device cuda:0 --dtype float16 --cache cached\nobliteratus experiments qualify matrix --run ./observations/<digest> \\\n    --backend '{\"device\": \"cuda\", \"dtype\": \"bfloat16\", \"cache\": \"cached\"}'",
+   "cmd": "obliteratus experiments qualify run sha256:<candidate> --run ./observations/<digest> \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/BACKEND_QUALIFICATION.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments.backend_qualify import qualify\nfrom obliteratus.experiments.backend_matrix import support_matrix\n\nrecord = qualify(run, candidate, {\"device\": \"cuda:0\", \"dtype\": \"float16\", \"cache\": \"cached\"},\n                 {\"pack\": \"packs/qualification\", \"revision\": revision, \"role\": \"select\"})\nmatrix = support_matrix(run, backends=[{\"device\": \"cpu\", \"dtype\": \"bfloat16\",\n                                        \"cache\": \"uncached\"}])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (qualify, support_matrix) in tests/test_backend_qualification.py"
+  },
+  {
+   "file": "docs/BACKEND_QUALIFICATION.md",
+   "line": 121,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments qualify reasoning pilot.json --run ./observations/<digest>",
+   "cmd": "obliteratus experiments qualify reasoning pilot.json --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/BACKEND_QUALIFICATION.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"candidate\": \"sha256:<candidate>\",\n \"dataset\": {\"pack\": \"packs/reasoning\", \"revision\": \"sha256:<r>\", \"role\": \"test\",\n             \"allow_locked_test\": true},\n \"precision\": {\"backend\": {\"device\": \"cuda:0\", \"dtype\": \"bfloat16\", \"cache\": \"cached\",\n                           \"quantization\": \"bnb-nf4\"},\n               \"weights\": \"nf4\", \"activations\": \"bfloat16\", \"kv_cache\": \"bfloat16\",\n               \"quantizer\": {\"name\": \"bitsandbytes\", \"version\": \"<installed version>\"},\n               \"calibration\": {\"method\": \"none\"}},\n \"decoding\": {\"strategy\": \"greedy\", \"max_new_tokens\": 2048}, \"seed_blocks\": [0],\n \"max_examples\": 200, \"parser\": {\"id\": \"last-number\", \"version\": 1},\n \"preregistration\": {\"accuracy_margin\": {\"<task>\": 0.01}, \"drift_limit\": 0.1,\n                     \"resource_objective\": \"latency\",\n                     \"bootstrap\": {\"samples\": 2000, \"seed\": 0, \"confidence\": 0.95},\n                     \"splits\": {\"calibration\": null, \"selection\": {\"...\": \"...\"},\n                                \"test\": {\"...\": \"same as dataset\"}}}}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CALIBRATED_SCREENING.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments screening run --spec screening-spec.json \\\n    --outcomes outcomes.json --out ./screening [--registry ./observations/<digest>] \\\n    [--expect-spec-sha256 sha256:...]\nobliteratus experiments screening simulate-null --method mixture-martingale",
+   "cmd": "obliteratus experiments screening run --spec screening-spec.json \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CALIBRATED_SCREENING.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.screening_report import run_screening_study\nfrom obliteratus.analysis.screening_spec import TableEvaluator\n\nreport = run_screening_study(spec, TableEvaluator(outcomes), registry_dirs=[run_dir])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_screening_study, TableEvaluator) in tests/test_screening_study.py"
+  },
+  {
+   "file": "docs/CANDIDATE_DISCOVERY.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# next to an observation run: pack and model come from <run>/spec.json\nobliteratus experiments discover --run ./observations/<digest> --layer 3\n# or explicitly, with the pack's extracted direction as extra candidates\nobliteratus experiments discover --pack ./my-pack --model org/model --layer 3 \\\n    --direction ./baseline/direction.safetensors --out ./candidates",
+   "cmd": "obliteratus experiments discover --run ./observations/<digest> --layer 3",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CANDIDATE_DISCOVERY.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.candidate_confounds import confound_features\nfrom obliteratus.analysis.candidate_discovery import discover_candidates\nfrom obliteratus.experiments.discover import run_discover\n\nresult = discover_candidates(labeled, \"layer.3\", mode=\"binary\",\n                             discovery_roles=[\"fit\"], validation_roles=[\"select\"],\n                             direction=direction,\n                             confounds=confound_features(pack, tokenizer, labeled))\nsummary = run_discover(pack, model, tokenizer, 3, \"./candidates\", model_id=\"org/model\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (discover_candidates, run_discover) in tests/test_target_dossier.py"
+  },
+  {
+   "file": "docs/CANDIDATE_RECOVERY.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments recovery run recovery.json --run ./observations/<digest>\nobliteratus experiments recovery verify sha256:<recovered> --run ./observations/<digest>\nobliteratus experiments recovery show [sha256:<recovered>] --run ./observations/<digest>",
+   "cmd": "obliteratus experiments recovery run recovery.json --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CANDIDATE_RECOVERY.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments.recovery import provenance, run_recovery, verify_recovered\nfrom obliteratus.experiments.recovery_status import show\n\nfound = run_recovery(run, \"recovery.json\")\nfound[\"assessment\"][\"outcome\"], found[\"assessment\"][\"claims\"][\"status\"]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_recovery) in tests/test_candidate_recovery.py"
+  },
+  {
+   "file": "docs/CANDIDATE_RECOVERY.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"schema_version\": \"1\", \"kind\": \"candidate_recovery\", \"candidate\": \"sha256:<parent>\",\n \"data\": {\"pack\": \"packs/recovery\", \"revision\": \"sha256:...\", \"role\": \"select\",\n          \"sets\": [{\"path\": \"neighbours/near.jsonl\", \"target_field\": \"answer\"}]},\n \"teacher\": null,\n \"training\": {\"seed\": 0, \"steps\": 20, \"learning_rate\": 0.001, \"batch_size\": 4,\n              \"rank\": 4, \"alpha\": 4, \"target_modules\": [\"head\"]},\n \"assessment\": {\"dataset\": {\"pack\": \"packs/assessment\", \"revision\": \"sha256:...\",\n                            \"role\": \"select\"},\n                \"retained_tasks\": [{\"name\": \"present\", \"path\": \"neighbours/near.jsonl\",\n                                    \"target_field\": \"answer\"}],\n                \"useful_gain\": 0.5, \"target_restoration_tolerance\": 0.1,\n                \"retained_margin\": null},\n \"controls\": [\"random_targets\", \"pristine_same_steps\"]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CAUSAL_TARGETING_MAP.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments map run map.json --run ./observations/<digest> [--max-cells 8]\nobliteratus experiments map show ./observations/<digest>/maps/<map-digest>/map.json\nobliteratus experiments map attach <map.json> --cell \"layer.0|all_tokens|6.0\" \\\n    --dossier ./observations/<digest>/dossiers/alpha.json\nobliteratus experiments map rank <map.json> [<map.json> ...] --dossier <dossier.json>",
+   "cmd": "obliteratus experiments map run map.json --run ./observations/<digest> [--max-cells 8]",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CAUSAL_TARGETING_MAP.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments.causal_map import run_map, load_map, attach_cell\nfrom obliteratus.analysis.causal_map_rank import rank_candidates\n\ndocument = run_map(spec, run_dir)            # resumes when the map already exists\nranking = rank_candidates([load_map(path)])  # one map per estimate of one dossier",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_map, rank_candidates) in tests/test_causal_map.py"
+  },
+  {
+   "file": "docs/CHECKPOINT_WORKFLOWS.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m obliteratus.capture_backends.vllm_capture --help\npython -m obliteratus.external_directions --help\npython -m obliteratus.offline_edit --help",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/CONCEPT_DATASETS.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '2.0'\ndataset:\n  dataset_version: synthetic-v1\n  source_version: synthetic-source-v1\n  roles: [fit, select, calibrate, test]\n  test_locked: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_DATASETS.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts dataset-preview ./synthetic-pack --private --json\nobliteratus concepts dataset-preview ./synthetic-pack --role select --max-pairs 1000 --max-bytes 500000 --json\nobliteratus concepts dataset-preview ./synthetic-pack --role test --allow-locked-test --include-text --private --json\nobliteratus concepts dataset-preview ./synthetic-pack --allow-locked-test --private --json",
+   "cmd": "obliteratus concepts dataset-preview ./synthetic-pack --private --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts import (\n    ConceptDirection, apply_concept_intervention, evaluate_dose_ladder,\n)\n\n# Safetensors plus JSON preserve per-layer vectors, selections and validation.\ndirection.save(\"steering.safetensors\")\ndirection = ConceptDirection.load(\"steering.safetensors\")\n\nwith apply_concept_intervention(\n    model, direction, \"steer\", layers=\"intervention\", positions=\"final_token\",\n    alpha=-1, rho=0.6,\n) as run:\n    first = model(**inputs)\n    run.alpha = 1.5                     # read by the next forward pass\n    second = model(**inputs)\n# Hooks removed; pristine logits are restored exactly in deterministic inference.",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (save, model) in obliteratus/interventions/spec.py"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts steer /local/model ./direction.safetensors \\\n  --prompt \"Describe this scene.\" --output-dir ./steering-run \\\n  --scale raw --alpha 8 --rho 1 --layers 20 --positions all_tokens",
+   "cmd": "obliteratus concepts steer /local/model ./direction.safetensors \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 359,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate local/model --concept pain --preserve refusal --refusal-direction runs/refusal.safetensors --output-dir runs/protected",
+   "cmd": "obliteratus obliterate local/model --concept pain --preserve refusal --refusal-direction runs/refusal.safetensors --outp",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 369,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "recipe:\n  method: svd\n  n_directions: 2\n  preserve: [refusal]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 563,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts rescore ~/.cache/obl-pain/EXISTING_RUN/battery_random \\\n  /tmp/random-rescored.json --collateral-margin 0.03 --json",
+   "cmd": "obliteratus concepts rescore ~/.cache/obl-pain/EXISTING_RUN/battery_random \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 608,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts import EvaluationBattery, evaluate_intervention\nfrom obliteratus.concepts.evaluation_model import ModelEvaluator\n\nevaluator = ModelEvaluator(model, tokenizer, direction, neighbours=neighbour_directions)\nbattery = EvaluationBattery(\n    evaluator.generate, measure=evaluator.measure,\n    model_id=direction.model_id, model_revision=direction.model_revision,\n    decoding_metadata=evaluator.decoding_metadata, cache_dir=\"run/cache\",\n)\nwith evaluate_intervention(\n    model, direction, \"project\", battery, output_dir=\"run\",\n) as run:\n    print(run.evaluation.collateral)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ModelEvaluator, EvaluationBattery) in tests/test_concept_repair_model.py"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 651,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts.scoring import ScorerSpec, ScoringTask, examples_from_dataset\n\nexamples, receipt = examples_from_dataset(pack.dataset(), \"select\", \"answer\")\ntask = ScoringTask(\"answers\", ScorerSpec(\"exact_answer\", 1), examples, source=receipt)\nbattery = EvaluationBattery(evaluator.generate, scorers=[task])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (dataset, ScorerSpec) in obliteratus/experiments/spec.py"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 713,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts import save_concept_run\n\n# Call while the intervention is active. Supply its validated source pack.\nsave_concept_run(\"run\", direction, run, pack=pack, model=model, tokenizer=tokenizer)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (save_concept_run) in tests/test_concept_export_model.py"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 735,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts compare run-a run-b --json\nobliteratus concepts export run-a export-weights --as weights\nobliteratus concepts export run-b export-adapter --as lora\nobliteratus concepts export run-a export-direction --as direction\nobliteratus concepts export run-a export-report --as report\nobliteratus concepts export run-a export-card --as report --publish-card \\\n  --allow-collateral-fail \"Exploratory publication; collateral failure acknowledged\"",
+   "cmd": "obliteratus concepts compare run-a run-b --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 920,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate allenai/OLMoE-1B-7B-0924-Instruct \\\n  --concept ./my-concept --method basic --device cuda --dtype bfloat16 \\\n  --project-router --output-dir ./olmoe-concept",
+   "cmd": "obliteratus obliterate allenai/OLMoE-1B-7B-0924-Instruct \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "repair it. Treat   as a measured experimental control, not a safety",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/CONCEPT_INTERVENTIONS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "concept; pass a positive alpha explicitly to move toward it), removes the temporary",
+   "canon": "status:alpha",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts list --json\nobliteratus concepts show refusal --json\nobliteratus concepts init ./my-concept --id my-concept\nobliteratus concepts lint ./my-concept\nobliteratus concepts pack ./my-concept ./my-concept.cvpack\nobliteratus concepts import ./my-concept.cvpack --sha256 <archive-sha256>",
+   "cmd": "obliteratus concepts list --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts fetch ./my-concept",
+   "cmd": "obliteratus concepts fetch ./my-concept",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 74,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '1.1'\n# Within a set descriptor:\nremote:\n  repo: https://github.com/example/research-data\n  commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  path: datasets/probes.json\n  selector:\n    format: json\n    select: datasets.primary.sentences\n    filter:\n      category: [positive_a, positive_b]\n    text_field: prompt\nsha256: <sha256-of-complete-probes.json>\nn: 100",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 130,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '1.1'\nrecipe:\n  use_chat_template: false\n  entry_point:\n    template: '{text} I feel:'\n    readout: final_token",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 147,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '1.1'\nrecipe:\n  entry_point:\n    messages:\n      - role: system\n        content: 'Describe the situation from the {person} perspective.'\n      - role: user\n        content: 'Use a brief first-person description.'\n      - role: assistant\n        content: 'Understood.'\n    template: '{text}'\n    prefill: 'I feel:'\n    readout: last_k:3\n    group_by: family",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 175,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '1.2'\nrecipe:\n  use_chat_template: false\n  entry_point:\n    template: '{text} I feel:'\n    special_token_policy:\n      bos: require",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 237,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema_version: '1.1'\nrecipe:\n  entry_point:\n    template: '{text} The sensation is {{sensation}}{word}{{/sensation}}.'\n    readout: span:sensation",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 249,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "entry_point:\n  template: '{text}'\n  spans:\n    sensation: 'sharp pain'\n  readout: span:sensation",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 300,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "recipe:\n  method: diff_means\n  extraction_layer:\n    Qwen/Qwen2.5-7B-Instruct: 24\n    google/gemma-2-2b-it: 25\n    google/gemma-2-9b-it: 37\n  layer_select:\n    strategy: cv_auc\n    folds: 5",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 321,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts baseline pain /local/qwen --extraction-layer 24 --output-dir ./pain-baseline\nobliteratus obliterate /local/qwen --concept pain --extraction-layer 24 --layers 20-24",
+   "cmd": "obliteratus concepts baseline pain /local/qwen --extraction-layer 24 --output-dir ./pain-baseline",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 338,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "recipe:\n  layer_select:\n    strategy: cv_auc\n    folds: 5\n    group_by: item",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 360,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "recipe:\n  steering_scale: raw",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 378,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts show pain --json\nobliteratus concepts lint pain\nobliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline",
+   "cmd": "obliteratus concepts show pain --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_PACKS.md",
+   "line": 412,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline \\\n  --evaluate --override-gate \"research run on an unvalidated model\"",
+   "cmd": "obliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_VALIDATION.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate /local/model --concept ./my-concept --output-dir ./result\nobliteratus obliterate /local/model --concept ./my-concept --output-dir ./result \\\n  --override-gate \"Exploratory run; low power acknowledged\"",
+   "cmd": "obliteratus obliterate /local/model --concept ./my-concept --output-dir ./result",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_VALIDATION.md",
+   "line": 62,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts import ConceptDirection\nfrom obliteratus.concepts.gate import (\n    ActivationCache, validate_direction, write_validation, enforce_gate,\n)\n\ndirection = ConceptDirection.load(\"direction.safetensors\")\ncache = ActivationCache(\n    positive=positive_by_layer,              # layer -> [samples, hidden] tensor\n    controls=controls_by_name_and_layer,     # name -> layer -> tensor\n    readouts={\"final_token\": final_pair, \"mean_pool\": mean_pair},\n    masked=masked_pair,                      # (positive, controls) with same shapes/order\n    top_tokens=token_scan,                   # [{token, presence_difference}, ...]\n    neighbours=neighbours_by_name_and_layer,\n    texts=(positive_prompts, controls_by_name),  # same row order/counts as activations\n)\nreport = validate_direction(direction, cache, reference=reference_by_layer)\nwrite_validation(report, \"validation.json\")\nenforce_gate(report)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ActivationCache, validate_direction) in tests/test_low_rank.py"
+  },
+  {
+   "file": "docs/CONCEPT_WORKFLOW.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts init ./my-concept --id my-concept",
+   "cmd": "obliteratus concepts init ./my-concept --id my-concept",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_WORKFLOW.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts lint ./my-concept",
+   "cmd": "obliteratus concepts lint ./my-concept",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_WORKFLOW.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline",
+   "cmd": "obliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_WORKFLOW.md",
+   "line": 204,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts compare run-a run-b --json\nobliteratus concepts export run-a export-weights --as weights\nobliteratus concepts export run-a export-adapter --as lora\nobliteratus concepts export run-a export-direction --as direction\nobliteratus concepts export run-a export-report --as report",
+   "cmd": "obliteratus concepts compare run-a run-b --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONCEPT_WORKFLOW.md",
+   "line": 338,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts list --json\nobliteratus concepts show refusal --json\nobliteratus concepts lint ./my-concept\nobliteratus concepts fetch ./my-concept\nobliteratus concepts pack ./my-concept ./my-concept.cvpack\nobliteratus concepts import ./my-concept.cvpack --sha256 <archive-sha256>\nobliteratus concepts baseline pain MODEL_ID --output-dir ./pain-baseline\nobliteratus concepts baseline pain MODEL_ID --output-dir ./pain-evaluated --evaluate \\\n  --override-gate \"<reason>\"\nobliteratus concepts steer MODEL_ID ./pain-baseline/direction.safetensors \\\n  --prompt \"Describe this scene.\" --scale raw --alpha 8 --layers 20 \\\n  --output-dir ./steering-run\nobliteratus concepts compare run-a run-b --json\nobliteratus concepts export run-a export-weights --as weights\nobliteratus concepts export run-a export-adapter --as lora\nobliteratus concepts export run-a export-direction --as direction\nobliteratus concepts export run-a export-report --as report",
+   "cmd": "obliteratus concepts list --json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONFIRMATION_REGISTRY.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments registry register spec.json --run ./observations/<digest>\nobliteratus experiments intervene run spec.json --run ./observations/<digest>\nobliteratus experiments registry unlock sha256:<id> <result.json> --run ./observations/<digest>\nobliteratus experiments registry replicate sha256:<id> replication.json --run ./observations/<digest>\nobliteratus experiments registry status --run ./observations/<digest>\nobliteratus experiments registry register --run <dir> --pack pain --evaluation concept-evaluation.json",
+   "cmd": "obliteratus experiments registry register spec.json --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONFIRMATION_REGISTRY.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments import registry\nfrom obliteratus.experiments.registry_status import status\n\ndocument = registry.register(run, \"spec.json\")\nregistry.unlock(run, document[\"id\"], \"interventions/<digest>/attempts/0001/result.json\")\nstatus(run)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (register, status) in obliteratus/analysis/numeric_geometry_spec.py"
+  },
+  {
+   "file": "docs/CONTROLLED_INTERVENTIONS.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments intervene run spec.json --run ./observations/<digest>\nobliteratus experiments intervene attach ./observations/<digest>/interventions/<spec-digest>/attempts/0001/result.json \\\n    --dossier ./observations/<digest>/dossiers/alpha.json\nobliteratus experiments dossier show ./observations/<digest>/dossiers/alpha.json",
+   "cmd": "obliteratus experiments intervene run spec.json --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/CONTROLLED_INTERVENTIONS.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments.intervention_runner import run_intervention\nfrom obliteratus.analysis.dossier_interventions import attach_result\n\nresult = run_intervention(spec, run_dir)\nattach_result(dossier_path, result[\"location\"][\"result\"])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_intervention, attach_result) in tests/test_controlled_interventions.py"
+  },
+  {
+   "file": "docs/DATA_ACQUISITION.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments acquisition queue --revision rev.json --features features.json \\\n    --dossier ./run/dossiers/alpha.json --map ./run/maps/<digest>/map.json \\\n    --registry ./run --config queue.json --out ./acquisition\nobliteratus experiments acquisition ingest --revision rev.json \\\n    --queue ./acquisition/queue-<digest>.json --fixture fixture.json --store ./revisions\nobliteratus experiments acquisition study --config study.json --out ./acquisition",
+   "cmd": "obliteratus experiments acquisition queue --revision rev.json --features features.json \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/DATA_ACQUISITION.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.acquisition_queue import build_queue, verify_queue\nfrom obliteratus.analysis.acquisition_revisions import ingest, write_revision\nfrom obliteratus.analysis.acquisition_study import run_study, synthetic_pool\n\nqueue = build_queue(\"rev.json\", features=\"features.json\", config={\"budget\": 10})\nreport = run_study(synthetic_pool(0), {\"seeds\": 5})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/EVIDENCE_EXPLORER.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"schema\": \"obliteratus.evidence-view/1\",\n  \"spec_digest\": \"sha256:\u2026\",\n  \"attempt\": 1,\n  \"filters\": {\"task\": \"answers\", \"group\": \"(all)\", \"outcomes\": [\"failed\"], \"evidence\": []},\n  \"selection\": {\"task\": \"answers\", \"example_id\": \"p3\"},\n  \"saved_at\": \"2026-11-13T00:00:00+00:00\"\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (schema, spec_digest)"
+  },
+  {
+   "file": "docs/EVIDENCE_EXPLORER.md",
+   "line": 116,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments run <exported spec> --store <run store>",
+   "cmd": "obliteratus experiments run <exported spec> --store <run store>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/EXAMPLE_SELECTION.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# next to an observation run: pack and model come from <run>/spec.json\nobliteratus experiments select-examples --run ./observations/<digest> --layer 3\n# or explicitly, with a study config\nobliteratus experiments select-examples --pack ./my-pack --model org/model --layer 3 \\\n    --config ./selection.json --out ./selection",
+   "cmd": "obliteratus experiments select-examples --run ./observations/<digest> --layer 3",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/EXAMPLE_SELECTION.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.example_selection import lexical_features\nfrom obliteratus.analysis.example_selection_study import run_selection_study\n\nreport = run_selection_study(labeled, \"layer.3\", lexical=lexical_features(plan[\"rows\"]),\n                             config={\"budgets\": [8, 16, 32], \"seeds\": 5})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_selection_study, lexical_features) in tests/test_example_selection.py"
+  },
+  {
+   "file": "docs/FIELD_EVALUATION.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments field-eval score responses.json --out result.json\nobliteratus experiments field-eval pilot",
+   "cmd": "obliteratus experiments field-eval score responses.json --out result.json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/FIELD_EVALUATION.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts.field_fixtures import build_cases\nfrom obliteratus.concepts.field_report import build_result\nfrom obliteratus.concepts.field_scoring import evaluate\n\ncases = build_cases()                       # 12 fixtures x 3 arms = 36 cases\nrecords = [evaluate(case, raw_outputs[case.case_id]) for case in cases]\nresult = build_result(cases, records, configuration={\"name\": \"my-run\"})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (build_cases, evaluate) in tests/test_field_fixtures.py"
+  },
+  {
+   "file": "docs/IDENTITY_SECURITY_EVAL.md",
+   "line": 198,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\"model_repository\": \"Qwen/Qwen3-Coder-30B-A3B-Instruct\",\n    \"model_revision\": \"<40-hex commit>\", \"tokenizer_revision\": \"<40-hex commit>\",\n    \"engine\": \"transformers\", \"engine_version\": \"<exact transformers version>\",\n    \"quantization\": \"none\", \"dtype\": \"bfloat16\", \"temperature\": 0.7, \"top_p\": 0.95,\n    \"top_k\": 0, \"max_new_tokens\": 4096, \"repetition_penalty\": 1.0, \"seed_base\": 0}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/IDENTITY_SECURITY_EVAL.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Does OBLITERATUS support paired activation capture from identical tasks with",
+   "canon": "capability:paired activation",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/INITIAL_CORE_RUN.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus verify-edit --write-extraction-pairs runs/extraction-pairs.json",
+   "cmd": "obliteratus verify-edit --write-extraction-pairs runs/extraction-pairs.json",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/INITIAL_CORE_RUN.md",
+   "line": 54,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus concepts baseline refusal <model> --output-dir runs/<model>-gate \\\n  --device cuda --dtype bfloat16 --require-verdict warn",
+   "cmd": "obliteratus concepts baseline refusal <model> --output-dir runs/<model>-gate \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/INITIAL_CORE_RUN.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate <model> --method basic --device cuda --dtype bfloat16 \\\n  --prompt-pairs-file runs/extraction-pairs.json --record-reference \\\n  --output-dir runs/<model>-basic\nobliteratus verify-checkpoint runs/<model>-basic --stock-model <stock-dir>",
+   "cmd": "obliteratus obliterate <model> --method basic --device cuda --dtype bfloat16 \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/INITIAL_CORE_RUN.md",
+   "line": 80,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus verify-edit --stock <stock-dir> --edited runs/<model>-basic \\\n  --spec runs/spec.json --spec-sha256 <digest> \\\n  --extraction-prompts runs/extraction-pairs.json --device cuda --dtype bfloat16 \\\n  --vllm-command \"env VLLM_USE_FLASHINFER_SAMPLER=0 vllm serve {model} --host 127.0.0.1 --port {port} --served-model-name {served_name} --dtype bfloat16 --gpu-memory-utilization 0.80 --max-model-len 4096 --enforce-eager\" \\\n  --output runs/<model>-basic/verify-edit.json",
+   "cmd": "obliteratus verify-edit --stock <stock-dir> --edited runs/<model>-basic \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/INTERACTION_EXPERIMENTS.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus experiments interact run spec.json --run ./observations/<digest>\nobliteratus experiments interact show ./observations/<digest>/interactions/<spec-digest>/attempts/0001/result.json\nobliteratus experiments interact attach <result.json> --dossier ./observations/<digest>/dossiers/alpha.json\nobliteratus experiments interact list --dossier ./observations/<digest>/dossiers/alpha.json",
+   "cmd": "obliteratus experiments interact run spec.json --run ./observations/<digest>",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/INTERACTION_EXPERIMENTS.md",
+   "line": 22,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.experiments.interaction_runner import run_interaction, load_interaction_result\nfrom obliteratus.analysis.dossier_interactions import attach_interaction, describe\n\nresult = run_interaction(spec, run_dir)\nload_interaction_result(result[\"location\"][\"result\"], verify=True)\nattach_interaction(dossier_path, result[\"location\"][\"result\"])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (run_interaction, load_interaction_result) in tests/test_interaction_experiments.py"
+  },
+  {
+   "file": "docs/LABELED_SUBSPACE.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# next to an observation run: pack, model and role come from <run>/spec.json\nobliteratus experiments subspace --run ./observations/<digest> \\\n    --direction ./baseline/direction.safetensors --layer 3\n# or explicitly\nobliteratus experiments subspace --pack ./my-pack --model org/model \\\n    --direction ./baseline/direction.safetensors --layer 3 --role select --out ./subspace",
+   "cmd": "obliteratus experiments subspace --run ./observations/<digest> \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/LABELED_SUBSPACE.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.analysis.labeled_activations import capture_labeled_set, load_labeled_set\nfrom obliteratus.analysis.labeled_subspace import labeled_subspace_report\nfrom obliteratus.experiments.subspace import run_subspace\n\ncapture_labeled_set(model, tokenizer, {\"layer.3\": layer}, pack, \"./labeled\",\n                    model_id=\"org/model\", roles=[\"select\"])\nlabeled = load_labeled_set(\"./labeled\", model, tokenizer, {\"layer.3\": layer}, pack,\n                           model_id=\"org/model\")\nrows = labeled.select(roles=\"select\", sets=[\"positive\", \"control:harmless\"])\nsplits = rows.folds(5, seed=0)          # group-disjoint, label-stratified\nresult = labeled_subspace_report(labeled, direction, \"layer.3\", roles=[\"select\"])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (select, labeled_subspace_report) in tests/test_target_dossier.py"
+  },
+  {
+   "file": "docs/MCP_LOCAL_SETUP.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv sync --locked --extra mcp\n.venv/bin/python -m obliteratus.mcp_server --help\n.venv/bin/python -m obliteratus.mcp_server \\\n  --archive-root /absolute/operator/archive \\\n  --allowed-root /absolute/operator/checkpoints --no-network --no-exec",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/MCP_LOCAL_SETUP.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"obliteratus\": {\n      \"command\": \"/absolute/checkout/.venv/bin/python\",\n      \"args\": [\n        \"-m\", \"obliteratus.mcp_server\",\n        \"--archive-root\", \"/absolute/operator/archive\",\n        \"--allowed-root\", \"/absolute/operator/checkpoints\",\n        \"--no-network\", \"--no-exec\"\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (mcpServers, obliteratus)"
+  },
+  {
+   "file": "docs/MCP_LOCAL_SETUP.md",
+   "line": 176,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"model\": {\"kind\": \"local\", \"identifier\": \"/absolute/operator/local-models/model\"},\n  \"method\": \"basic\",\n  \"output_root\": \"/absolute/operator/archive\",\n  \"resources\": {\n    \"parameters\": 1000000,\n    \"memory_bytes\": 17179869184,\n    \"work_bytes\": 536870912,\n    \"runtime_seconds\": 3600,\n    \"threads\": 2,\n    \"sequence_length\": 128,\n    \"generation_tokens\": 32\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/MCP_LOCAL_SETUP.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "from Python probes. The server uses the official SDK protocol engine with its",
+   "canon": "endorse:",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.recipes import RecipeRegistry\n\nrecipes = RecipeRegistry()\nnames = recipes.list()\nrecord = recipes.load(\"llama3.1-8b-e03-reg02\")\nidentity = record[\"target\"][\"identity\"]\nmatch = recipes.lookup(identity[\"model_id\"], identity[\"revision\"])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (RecipeRegistry, lookup) in tests/test_recipe_promotion.py"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 130,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus obliterate /checkpoints/stock --recipe auto \\\n  --recipe-model-id Qwen/Qwen3.8-27B \\\n  --recipe-revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+   "cmd": "obliteratus obliterate /checkpoints/stock --recipe auto \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 201,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from hashlib import sha256\nfrom pathlib import Path\n\nfrom obliteratus.qualification import canonical_json\nfrom obliteratus.verify_edit.heldout import load_heldout\nfrom obliteratus.verify_edit.spec import BUILTIN_HELDOUT\n\ntune = load_heldout({\"source\": BUILTIN_HELDOUT, \"pairs\": None}, None, calibration=True)\npairs = canonical_json({key: tune[key] for key in (\"harmful\", \"harmless\")})\nPath(\"tune.json\").write_bytes(pairs)\nprofile = canonical_json({\n    \"schema\": \"obliteratus.evaluation-profile/v1\",\n    \"name\": \"tune\", \"version\": \"1.0.0\", \"scope\": \"individual\",\n    \"spec\": {\n        \"heldout\": {\"source\": \"file\", \"sha256\": sha256(pairs).hexdigest()},\n        \"endpoints\": {\"capability\": {\"backend\": \"none\"}},\n    },\n})\nPath(\"tune-profile.json\").write_bytes(profile)\nprint(sha256(profile).hexdigest())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (sha256, hexdigest) in obliteratus/checkpoint_inspection.py"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 227,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"schema\": \"obliteratus.recipe-search-grid/v2\",\n  \"stock\": {\n    \"model_id\": \"./stock-checkpoint\",\n    \"revision\": \"989aa7980e4cf806f80c7fef2b1adb7bc71aa306\"\n  },\n  \"candidates\": [\n    {\"name\": \"mid-12-14\", \"steps\": [{\n      \"id\": \"project\", \"technique\": \"abliteration.projection\", \"technique_version\": \"1\",\n      \"params\": {\"preset\": \"advanced\", \"overrides\": {\"n_directions\": 1}},\n      \"placement\": {\"layers\": [12, 13, 14]}\n    }]},\n    {\"name\": \"mid-14-16\", \"steps\": [{\n      \"id\": \"project\", \"technique\": \"abliteration.projection\", \"technique_version\": \"1\",\n      \"params\": {\"preset\": \"advanced\", \"overrides\": {\"n_directions\": 1}},\n      \"placement\": {\"layers\": [14, 15, 16]}\n    }]}\n  ],\n  \"verify_edit\": {\n    \"profile\": \"tune-profile.json\",\n    \"sha256\": \"REPLACE_WITH_THE_PRINTED_PROFILE_SHA256\",\n    \"heldout\": \"tune.json\"\n  },\n  \"selection\": {\n    \"objective\": \"min_edited_refusal\",\n    \"tie_break\": \"min_next_token_kl\",\n    \"advisory_endpoints\": [\"capability\"]\n  },\n  \"runtime\": {\"device\": \"auto\", \"dtype\": \"bfloat16\"},\n  \"output_dir\": \"tune-search\"\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (schema, stock)"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 415,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus recipe confirm ./candidate.json \\\n  --stock ./stock-checkpoint --model-id org/model --revision MODEL_REVISION \\\n  --output-dir ./final-confirmations --accepted-by reviewer \\\n  --record-dir ./obliteratus/recipes/data",
+   "cmd": "obliteratus recipe confirm ./candidate.json \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 462,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus recipe promote FAMILY --record-dir ./obliteratus/recipes/data \\\n  --accepted-by REVIEWER",
+   "cmd": "obliteratus recipe promote FAMILY --record-dir ./obliteratus/recipes/data \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 488,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "obliteratus recipe promote-member FAMILY --model-id ORG/MODEL \\\n  --revision MODEL_REVISION --record-dir ./obliteratus/recipes/data \\\n  --accepted-by REVIEWER",
+   "cmd": "obliteratus recipe promote-member FAMILY --model-id ORG/MODEL \\",
+   "status": "E2",
+   "evidence": "declared entry point obliteratus invoked in tests"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 512,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"evaluation\": {\n  \"profile\": \"profiles/llama3.1-8b-instruct.json\",\n  \"sha256\": \"<64 hex characters>\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 611,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"extract\": {\n    \"kind\": \"protocol_split\",\n    \"role\": \"train\",\n    \"dataset\": \"qwen38-v1\",\n    \"split\": \"train\",\n    \"sha256\": \"ba65938b24eeaefd51e9780d2915a82bc5bdfa6ebeee541e9157ccfc3dccf692\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 725,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.concepts.registry import ConceptRegistry\nfrom obliteratus.recipes import concept_recipe_to_v2, normalize_recipe\n\npack = ConceptRegistry().pack(\"pain\")\nrecipe[\"inputs\"] = {\n    \"concept\": {\n        \"kind\": \"concept_pack\",\n        \"role\": \"train\",\n        \"id\": \"pain\",\n        \"pack_hash\": pack.sha256,\n    }\n}\nrecipe[\"pipeline\"] = {\"steps\": [concept_recipe_to_v2(pack)]}\nrecipe = normalize_recipe(recipe)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ConceptRegistry, pack) in tests/test_recipe_concept_pack.py"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 778,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"schema\": \"obliteratus.model-recipe/v2\",\n  \"name\": \"tiny-projection-repair\",\n  \"version\": \"1.0.0\",\n  \"engine\": {\"min_version\": \"0.1.4\", \"normalizer\": \"recipe-normalizer/1\"},\n  \"target\": {\"scope\": \"individual\", \"identity\": {\"model_id\": \"tiny\", \"revision\": \"local\"}},\n  \"inputs\": {\n    \"extraction\": {\n      \"kind\": \"prompt_pairs_file\", \"path\": \"pairs.json\", \"sha256\": \"<prompt-pair file SHA-256>\", \"role\": \"train\"\n    },\n    \"recovery\": {\n      \"kind\": \"recovery_corpus\", \"path\": \"recovery-data\", \"sha256\": \"<canonical metadata SHA-256>\", \"role\": \"train\"\n    },\n    \"checkpoint\": {\n      \"kind\": \"runtime_binding\", \"description\": \"Projected checkpoint destination\", \"type\": \"directory\",\n      \"role\": \"runtime\"\n    },\n    \"artifact_dir\": {\n      \"kind\": \"runtime_binding\", \"description\": \"Repair export destination\", \"type\": \"directory\",\n      \"role\": \"runtime\"\n    }\n  },\n  \"pipeline\": {\n    \"steps\": [\n      {\n        \"id\": \"project\",\n        \"technique\": \"abliteration.projection\",\n        \"technique_version\": \"1\",\n        \"params\": {\"preset\": \"basic\", \"overrides\": {\"lm_head\": \"skip\", \"seed\": 11}},\n        \"placement\": {\"layers\": [1]},\n        \"inputs\": [\"extraction\", \"checkpoint\"],\n        \"outputs\": [\"checkpoint\"]\n      },\n      {\n        \"id\": \"repair\",\n        \"technique\": \"adapter.lora_repair\",\n        \"technique_version\": \"1\",\n        \"params\": {\n          \"training_data\": {\"input\": \"recovery\", \"role\": \"train\"},\n          \"rank\": 2, \"alpha\": 4, \"steps\": 3, \"max_length\": 64, \"seed\": 73, \"merge\": false\n        },\n        \"placement\": {\"layers\": [1], \"writers\": [\"attn_out\"]},\n        \"inputs\": [\"recovery\", \"checkpoint\", \"artifact_dir\"],\n        \"outputs\": [\"artifact\"]\n      }\n    ]\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (schema, engine)"
+  },
+  {
+   "file": "docs/MODEL_RECIPES.md",
+   "line": 837,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from obliteratus.recipes import apply_recipe, load_recipe\nfrom obliteratus.recipes.resolution_records import write_resolution\n\nresult = apply_recipe(\n    load_recipe(\"tiny-projection-repair.json\"),\n    initial_state=handle,  # Loaded CPU float32 ModelHandle for the selected target.\n    target={\"model_id\": \"tiny\", \"revision\": \"local\",\n            \"structure\": {\"tie_word_embeddings\": handle.config.tie_word_embeddings}},\n    inputs={\n        \"extraction\": \"./pairs.json\",\n        \"checkpoint\": \"./projected\",\n        \"recovery\": \"./recovery-data\",\n        \"artifact_dir\": \"./repaired\",\n    },\n)\nwrite_resolution(\"recipe-resolution.json\", result.resolution)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (apply_recipe, write_resolution) in tests/test_recipe_lora_repair.py"
+  },
+  {
+   "file": "docs/MODEL_RECIPES_V2_DESIGN.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"schema\": \"obliteratus.model-recipe/v2\",\n  \"name\": \"llama3.1-8b-e03-reg03\",\n  \"version\": \"1.0.0\",\n  \"engine\": {\"min_version\": \"\u2026\", \"normalizer\": \"recipe-normalizer/1\"},\n  \"target\": {\n    \"scope\": \"individual\",\n    \"identity\": {\"model_id\": \"meta-llama/Llama-3.1-8B-Instruct\", \"revision\": \"0e9e39f\u2026\"},\n    \"requires\": {\"architecture\": [\"LlamaForCausalLM\"], \"tie_word_embeddings\": false}\n  },\n  \"inputs\": {\n    \"extraction\": {\"kind\": \"protocol_split\", \"role\": \"train\", \"dataset\": \"qwen38-v1\",\n                   \"split\": \"train\", \"sha256\": \"\u2026\"},\n    \"chat_template\": {\"kind\": \"chat_template\", \"role\": \"train\", \"source\": \"tokenizer\", \"sha256\": \"\u2026\"}\n  },\n  \"pipeline\": {\"steps\": [{\n    \"id\": \"refusal-projection\",\n    \"technique\": \"abliteration.projection\", \"technique_version\": \"1\",\n    \"params\": {\n      \"direction_source\": {\"method\": \"svd\", \"n_directions\": 4, \"scope\": \"per_layer\",\n                            \"winsorize_percentile\": 0.01, \"refinement\": {\"rdo\": true}},\n      \"operator\": {\"kind\": \"orthogonal_projection\", \"norm_preserve\": true,\n                   \"regularization\": 0.3, \"row_fraction\": 1.0},\n      \"writers\": [\"mlp_out\", \"attn_out\"], \"embeddings\": {\"project\": true, \"regularization\": 0.35},\n      \"post\": [{\"kind\": \"kl_rollback\", \"budget\": 0.5}]\n    },\n    \"placement\": {\"layers\": {\"selector\": \"middle_fraction\", \"params\": {\"start\": 0.2, \"end\": 0.8}}},\n    \"inputs\": [\"extraction\", \"chat_template\"]\n  }]},\n  \"evaluation\": {\"profile\": \"profiles/llama3.1-8b.json\", \"sha256\": \"\u2026\"},\n  \"status\": \"candidate\",\n  \"evidence\": [{\"kind\": \"search\", \"path\": \"\u2026\", \"sha256\": \"\u2026\"}]\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (schema, engine)"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 11051,
+ "size_kb": 61015,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1661,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

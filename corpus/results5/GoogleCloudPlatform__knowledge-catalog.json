@@ -1,0 +1,68 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "GoogleCloudPlatform/knowledge-catalog",
+  "n_docs": 1,
+  "n_units": 2,
+  "E1": 0,
+  "E2": 1,
+  "E3": 1,
+  "U": 0,
+  "checkable": 2,
+  "met": 1,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 1,
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Knowledge Catalog (formerly Dataplex), is an AI-powered data catalog and metadata management platform. It provides a dynamic knowledge graph of all your data, structured and unstructured, to provide semantics and business context to AI agents",
+   "canon": "capability:dynamic knowledge",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Knowledge Catalog (formerly Dataplex), is an AI-powered data catalog and metadata management platform. It provides a dynamic knowledge graph of all your data, structured and unstructured, to provide semantics and business context to AI agents",
+   "canon": "capability:semantics and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 9850,
+ "size_kb": 16833,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 964,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

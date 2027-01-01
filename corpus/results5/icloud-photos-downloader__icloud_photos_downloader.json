@@ -1,0 +1,346 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "icloud-photos-downloader/icloud_photos_downloader",
+  "n_docs": 20,
+  "n_units": 28,
+  "E1": 0,
+  "E2": 19,
+  "E3": 7,
+  "U": 2,
+  "checkable": 26,
+  "met": 19,
+  "met_share_of_checkable": 0.7308,
+  "uncheckable_share": 0.0714,
+  "by_type": {
+   "CLI": {
+    "E2": 16
+   },
+   "CAPABILITY": {
+    "E2": 3,
+    "E3": 1
+   },
+   "INSTALL": {
+    "E3": 4
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "CONFIG": {
+    "E3": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": true,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --directory /data --username my@email.address --watch-with-interval 3600",
+   "cmd": "icloudpd --directory /data --username my@email.address --watch-with-interval 3600",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --directory /data/shared --username my@email.address \\\n  --library 'SharedSync-YOUR-LIBRARY-ID' --prune-orphans",
+   "cmd": "icloudpd --directory /data/shared --username my@email.address \\",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 86,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --username my@email.address --auth-only",
+   "cmd": "icloudpd --username my@email.address --auth-only",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "README_AUR.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --help",
+   "cmd": "icloudpd --help",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "README_DOCKER.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "-   is needed to type the password and 2FA code in the console. Without a terminal, use the web UI ( ) and publish its port with  . The web UI has no login, so do not expose the port to the internet.",
+   "canon": "capability:the port",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README_PYPI.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install icloudpd",
+   "cmd": "pip install icloudpd (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README_PYPI.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install icloudpd --user",
+   "cmd": "pip install icloudpd (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README_PYPI.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip3 install icloudpd",
+   "cmd": "pip3 install icloudpd (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "EXPERIMENTAL.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Opt-in support for accounts with Advanced Data Protection (ADP). After signing in, icloudpd replays the consent sequence icloud.com uses to unlock protected photos. See ADP for setup.",
+   "canon": "capability:for accounts",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 149,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ icloud --username jappleseed@apple.com\nEnter iCloud password for jappleseed@apple.com:\nSave password in keyring? [y/N]",
+   "cmd": "icloud --username jappleseed@apple.com",
+   "status": "E2",
+   "evidence": "declared entry point icloud invoked in tests"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 158,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloud --username jappleseed@apple.com --delete-from-keyring",
+   "cmd": "icloud --username jappleseed@apple.com --delete-from-keyring",
+   "status": "E2",
+   "evidence": "declared entry point icloud invoked in tests"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ icloudpd --use-os-locale --cookie-directory ./cookies --username alice@apple.com --directory ./alice --username bob@apple.com --directory ./bob",
+   "cmd": "icloudpd --use-os-locale --cookie-directory ./cookies --username alice@apple.com --directory ./alice --username bob@appl",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 207,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ icloudpd --cookie-directory ./cookies --username alice@apple.com --directory ./photos --skip-videos --username alice@apple.com --directory ./videos --skip-photos --use-os-locale",
+   "cmd": "icloudpd --cookie-directory ./cookies --username alice@apple.com --directory ./photos --skip-videos --username alice@app",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "When the iCloud session is missing or has expired,   signs in again using the password from the password providers, and Apple immediately sends a sign-in request to your trusted devices. When   runs unattended, e.g., with  , that request arrives at an arbitrary moment, and you cannot tell whether it",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/authentication.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "As a result, a sign-in request from Apple only arrives right after you press *Start*. With   no second notification is sent when Apple then asks for the MFA code, since you are already at the Web UI; when the code is asked for in the terminal, you are notified again. One *Start* allows one sign-in: ",
+   "canon": "capability:one sign-in",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 157,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    user: \"1026:100\"\n    environment:\n      - HOME=/config",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 191,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "\non Windows with pip:\n\n``` sh\npip install icloudpd --user\n```\n\nAlso add `C:\\Users\\<YourUserAccountHere>\\AppData\\Roaming\\Python\\Python<YourPythonVersionHere>\\Scripts` to PATH. The exact path will be given at the end of the `icloudpd` installation.",
+   "cmd": "pip install icloudpd (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "The musl variant needs musl 1.2.5 or newer, which is Alpine 3.20 and newer. On older Alpine releases it fails to start (  or a segmentation fault). The same applies to the musl wheels on PyPI ( ), which contain the same binary.",
+   "canon": "compat:musl1.2.5",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/mode.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --directory /data/photos --username my@email.address",
+   "cmd": "icloudpd --directory /data/photos --username my@email.address",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/mode.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --directory /data/photos --username my@email.address --auto-delete",
+   "cmd": "icloudpd --directory /data/photos --username my@email.address --auto-delete",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/mode.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --directory /data/photos --username my@email.address --keep-icloud-recent-days 30",
+   "cmd": "icloudpd --directory /data/photos --username my@email.address --keep-icloud-recent-days 30",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/reference.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    icloudpd --username user@icloud.com --library 'SharedSync-YOUR-LIBRARY-ID' \\\n      --directory ./shared-library --folder-structure none --size original \\\n      --prune-orphans --prune-orphans-adopt-existing --dry-run",
+   "cmd": "icloudpd --username user@icloud.com --library 'SharedSync-YOUR-LIBRARY-ID' \\",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/reference.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The pattern is matched against the asset's filename, with   applied, and a match skips the whole asset, including its Live Photo video and RAW file. Files icloudpd derives from the asset aren't matched on their own:   doesn't skip the video of a Live Photo, size suffixes like   are never matched, an",
+   "canon": "capability:for the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/reference.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "active-library scans. A local file becomes eligible only after its stable iCloud",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/selecting.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --username my@email.address --list-libraries\nicloudpd --username my@email.address --directory /photos/shared --library 'SharedSync-YOUR-LIBRARY-ID'",
+   "cmd": "icloudpd --username my@email.address --list-libraries",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/selecting.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --username my@email.address --list-albums\nicloudpd --username my@email.address --directory /photos --album \"Favorites\" --album \"Trips/2024/Italy\"",
+   "cmd": "icloudpd --username my@email.address --list-albums",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/selecting.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --username my@email.address --directory /photos --skip-created-before 2025-04-01 --skip-created-after 2025-10-01",
+   "cmd": "icloudpd --username my@email.address --directory /photos --skip-created-before 2025-04-01 --skip-created-after 2025-10-0",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  },
+  {
+   "file": "docs/webui.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "icloudpd --username jappleseed@apple.com --directory ./photos --mfa-provider webui --password-provider webui",
+   "cmd": "icloudpd --username jappleseed@apple.com --directory ./photos --mfa-provider webui --password-provider webui",
+   "status": "E2",
+   "evidence": "declared entry point icloudpd invoked in tests"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 12681,
+ "size_kb": 46370,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 318,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

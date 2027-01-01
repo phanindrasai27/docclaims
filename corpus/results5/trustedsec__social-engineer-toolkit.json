@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "trustedsec/social-engineer-toolkit",
+  "n_docs": 3,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 0,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m pip install -e .\npython -m pip install pytest\npython -m compileall -q .\npytest -q",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 15598,
+ "size_kb": 179929,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 232,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,562 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "bottlepy/bottle",
+  "n_docs": 17,
+  "n_units": 48,
+  "E1": 0,
+  "E2": 8,
+  "E3": 36,
+  "U": 4,
+  "checkable": 44,
+  "met": 8,
+  "met_share_of_checkable": 0.1818,
+  "uncheckable_share": 0.0833,
+  "by_type": {
+   "USAGE": {
+    "E2": 6,
+    "E3": 3
+   },
+   "DEPS": {
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 2
+   },
+   "SCALE": {
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 1
+   },
+   "OUTPUT": {
+    "E3": 11
+   },
+   "CAPABILITY": {
+    "E3": 10,
+    "E2": 2
+   },
+   "COMPAT": {
+    "E3": 4
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "INSTALL": {
+    "E3": 3
+   },
+   "CLI": {
+    "E3": 2
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.rst",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from bottle import route, run, template\n\n@route('/hello/<name>')\ndef index(name):\n    return template('<b>Hello {{name}}</b>!', name=name)\n\nrun(host='localhost', port=8080)\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (index, template) in test/test_stpl.py"
+  },
+  {
+   "file": "README.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS",
+   "text": "Bottle is a fast, simple and lightweight WSGI_ micro web-framework for Python_. It is distributed as a single file module and has no dependencies other than the  _.",
+   "canon": "deps:none",
+   "status": "E3",
+   "evidence": "no test asserts the dependency property"
+  },
+  {
+   "file": "README.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Install the latest stable release with  pip install bottle  or download  __ (unstable) into your project directory. There are no hard dependencies other than the Python standard library.",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/async.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "SCALE",
+   "text": "If you run this script and point your browser to  http://localhost:8080/stream , you should see  ,  , and   show up one by one (rather than waiting 8 seconds to see them all at once). It works exactly as with normal threads, but now your server can handle thousands of concurrent requests without any",
+   "canon": "scale:handle thousands",
+   "status": "E3",
+   "evidence": "no load test"
+  },
+  {
+   "file": "docs/configuration.rst",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[sqlite]\ndb = /tmp/test.db\ncommit = auto\n\n[myapp]\nadmin_user = defnull\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/configuration.rst",
+   "line": 96,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> c = ConfigDict()\n>>> c.load_module('config')\n{'debug': True, 'sqlite.db': 'memory'}\n>>> c.load_module(\"config\", squash=False)\n{'debug': True, 'sqlite': {'db': 'memory'}}\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/development.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "As soon as the main branch is (almost) ready for a new release, it is branched into a new release branch. This \"release candidate\" is feature-frozen but may receive bug-fixes and last-minute changes until it is considered production ready and officially released. From that point on it is called a \"m",
+   "canon": "status:production ready",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bottle is first and foremost a *micro* framework. It is small, fast, easy to learn, stays out of your way and provides just enough functionality to get you started. This is perfect for prototyping, weekend projects, small applications, REST APIs or micro services, but you'll have to get your hands d",
+   "canon": "capability:just enough",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "There is no built-in support for sessions because there is no *right* way to do it (in a micro framework). Depending on requirements and environment you could use beaker_ middleware with a fitting backend or implement it yourself. Here is an example for beaker sessions with a file-based backend::",
+   "canon": "capability:for sessions",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A common feature request is for Bottle to support Gzip compression, which speeds up sites by compressing static resources (like CSS and JS files) during a request.",
+   "canon": "capability:gzip compression",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Because of these requirements, it is the recommendation of the Bottle project that Gzip compression is best handled by the WSGI server Bottle runs on top of. WSGI servers and reverse proxies often provide built-in features that allow transparent compression without changing the application itself.",
+   "canon": "capability:features that",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Because of these requirements, it is the recommendation of the Bottle project that Gzip compression is best handled by the WSGI server Bottle runs on top of. WSGI servers and reverse proxies often provide built-in features that allow transparent compression without changing the application itself.",
+   "canon": "capability:transparent compression",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": ".. [2] Bottle often still works with recently discontinued Python 3.x versions. We will not intentionally break compatibility, but also no longer test against those versions. Use at your own risk.",
+   "canon": "compat:python3",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/plugins/dev.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This plugin provides an sqlite3 database connection handle as an additional keyword argument to wrapped callbacks, but only if the callback expects it. If not, the route is ignored and no overhead is added. The wrapper does not affect the return value, but handles plugin-related exceptions properly.",
+   "canon": "capability:sqlite3 database",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/routing.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Bottle uses a powerful routing engine to find the right callback for each request. The :ref:  shows you the basics. This document covers advanced techniques and rule mechanics in detail.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 11,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> from bottle import SimpleTemplate\n>>> tpl = SimpleTemplate('Hello {{name}}!')\n>>> tpl.render(name='World')\nu'Hello World!'\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 18,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> from bottle import template\n>>> template('Hello {{name}}!', name='World')\nu'Hello World!'\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 24,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> from bottle import template\n>>> my_dict={'number': '123', 'street': 'Fake St.', 'city': 'Fakeville'}\n>>> template('I live at {{number}} {{street}}, {{city}}', **my_dict)\nu'I live at 123 Fake St., Fakeville'\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 45,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> template('Hello {{name}}!', name='World')\nu'Hello World!'\n>>> template('Hello {{name.title() if name else \"stranger\"}}!', name=None)\nu'Hello stranger!'\n>>> template('Hello {{name.title() if name else \"stranger\"}}!', name='mArC')\nu'Hello Marc!'\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 54,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> template('Hello {{name}}!', name='<b>World</b>')\nu'Hello &lt;b&gt;World&lt;/b&gt;!'\n>>> template('Hello {{!name}}!', name='<b>World</b>')\nu'Hello <b>World</b>!'\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 68,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "% name = \"Bob\"  # a line of python code\n<p>Some plain text in between</p>\n<%\n  # A block of python code\n  name = name.title().strip()\n%>\n<p>More plain text</p>\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 144,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "% include('header.tpl', title='Page Title')\nPage Content\n% include('footer.tpl')\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 152,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "% rebase('base.tpl', title='Page Title')\n<p>Page Content ...</p>\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/stpl.rst",
+   "line": 192,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "% setdefault('text', 'No Text')\n<h1>{{get('title', 'No Title')}}</h1>\n<p> {{ text }} </p>\n% if defined('author'):\n  <p>By {{ author }}</p>\n% end\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 24,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "$ pip install --user bottle            # better use a venv, see below\n$ sudo apt-get install python-bottle   # works for debian, ubuntu, ...\n",
+   "cmd": "pip install --user bottle (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 31,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "$ python3 -m venv venv         # Create virtual environment\n$ source venv/bin/activate     # Change default python to virtual one\n(venv)$ pip install -U bottle  # Install bottle to virtual environment\n\n\n",
+   "cmd": "pip install -U bottle (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 139,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bottle --help\npython3 -m bottle --help\n./path/to/bottle.py --help\n",
+   "cmd": "bottle --help",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 147,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ bottle --debug --reload mymodule\nBottle v0.13-dev server starting up (using WSGIRefServer())...\nListening on http://localhost:8080/\nHit Ctrl-C to quit.\n",
+   "cmd": "bottle --debug --reload mymodule",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In this mode, Bottle is much more verbose and provides helpful debugging information whenever an error occurs. It also disables some optimisations that might get in your way and adds some checks that warn you about possible misconfiguration. Here is an incomplete list of things that change in debug ",
+   "canon": "capability:helpful debugging",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "As mentioned above, cookies are easily forged by malicious clients. Bottle can cryptographically sign your cookies to prevent this kind of manipulation. All you have to do is to provide a signature key via the   keyword argument whenever you read or set a cookie and keep that key a secret. As a resu",
+   "canon": "capability:signature key",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Unicode characters in the request path, query parameters or cookies are a bit tricky. HTTP is a very old byte-based protocol that predates unicode and lacks explicit encoding information. This is why WSGI servers have to fall back on   (aka  , a reversible input encoding) for those estrings. Modern ",
+   "canon": "capability:full range",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/tutorial.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bottle comes with a fast and powerful built-in template engine called :doc: . To render a template you can use the :func:  function or the :func:  decorator. All you have to do is to provide the name of the template and the variables you want to pass to the template as keyword arguments. Here\u2019s a si",
+   "canon": "capability:the name",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 73,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "python -m venv bottle_venv\ncd bottle_venv\n#for Linux & MacOS\nsource bin/activate\n#for Windows\n.\\Scripts\\activate\npip3 install bottle\n\n",
+   "cmd": "pip3 install bottle (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 120,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from bottle import Bottle\n\n\napp = Bottle()\n\n@app.route('/')\ndef index():\n    return 'Hello from Bottle'\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=8080)\n\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Bottle, route) in test/test_plugins.py"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 157,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import sqlite3\nfrom bottle import Bottle\n\n\napp = Bottle()\n\n@app.route('/todo')\ndef todo_list():\n    with sqlite3.connect('todo.db') as connection:\n        cursor = connection.cursor()\n        cursor.execute(\"SELECT id, task, status FROM todo WHERE status LIKE '1'\")\n        result = cursor.fetchall()\n        return str(result)\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=8080)\n\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Bottle, route) in test/test_plugins.py"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 207,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from bottle import Bottle\n...\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=8080, debug=True)\n\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 244,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from bottle import Bottle, template\n...\n    result = cursor.fetchall()\noutput = template('show_tasks', rows=result)\nreturn output\n...\n\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (template) in test/test_stpl.py"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 309,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "% rebase('base.tpl')\n...\n\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 326,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "...\nfrom bottle import request\n...\n@app.get('/todo')\ndef todo_list():\n    show  = request.query.show or 'open'\n    match show:\n        case 'open':\n            db_query = \"SELECT id, task FROM todo WHERE status LIKE '1'\"\n        case 'closed':\n            db_query = \"SELECT id, task FROM todo WHERE status LIKE '0'\"\n        case 'all':\n            db_query = \"SELECT id, task FROM todo\"\n        case _:\n            return template('message.tpl',\n                message = 'Wrong query parameter: show must be either open, closed or all.')\n    with sqlite3.connect('todo.db') as connection:\n        cursor = connection.cursor()\n        cursor.execute(db_query)\n        result = cursor.fetchall()\n    output = template('show_tasks.tpl', rows=result)\n    return output\n...\n\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 527,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from bottle import static_file\n\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 581,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "...\nfrom bottle import redirect\n...\n\n@app.route('/')\ndef index():\n    redirect('/todo')\n\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (route, redirect) in test/test_environ.py"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 681,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import sqlite3\nfrom pathlib import Path\nfrom bottle import Bottle, template, request, redirect\n\n\nABSOLUTE_APPLICATION_PATH = Path(__file__).parents[0]\napp = Bottle()\n\n@app.route('/')\ndef index():\n    redirect('/todo')\n\n\n@app.get('/todo')\ndef todo_list():\n    show  = request.query.show or 'open'\n    match show:\n        case 'open':\n            db_query = \"SELECT id, task, status FROM todo WHERE status LIKE '1'\"\n        case 'closed':\n            db_query = \"SELECT id, task, status FROM todo WHERE status LIKE '0'\"\n        case 'all':\n            db_query = \"SELECT id, task, status FROM todo\"\n        case _:\n            return template('message.tpl',\n                message = 'Wrong query parameter: show must be either open, closed or all.')\n    with sqlite3.connect('todo.db') as connection:\n        cursor = connection.cursor()\n        cursor.execute(db_query)\n        result = cursor.fetchall()\n    output = template('show_tasks.tpl', rows=result)\n    return output\n\n\n@app.route('/new', method=['GET', 'POST'])\ndef new_task():\n    if request.POST:\n        new_task = request.forms.task.strip()\n        with sqlite3.connect('todo.db') as connection:\n            cursor = connection.cursor()\n            cursor.execute(\"INSERT INTO todo (task,status) VALUES (?,?)\", (new_task, 1))\n            new_id = cursor.lastrowid\n        return template('message.tpl',\n            message=f'The new task was inserted into the database, the ID is {new_id}')\n    else:\n        return template('new_task.tpl')\n\n\n@app.route('/edit/<number:int>', method=['GET', 'POST'])\ndef edit_task(number):\n    if request.POST:\n        new_data = request.forms.task.strip()\n        status = request.forms.status.strip()\n        if status == 'open':\n            status = 1\n        else:\n            status = 0\n        with sqlite3.connect('todo.db') as connection:\n            cursor = connection.cursor()\n            cursor.execute(\"UPDATE todo SET task = ?, status = ? WHERE id LIKE ?\", (new_data, status, number))\n     ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Bottle, route) in test/test_plugins.py"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Bottle supports a wide range of Python version. Bottle 0.13 supports Python 3.8 and newer as well as Python 2 starting with 2.7.3, although Python 2 support will be dropped with Bottle 0.14. As Python 2 support was dropped by the Python core developers on Jan 1st 2020 already, it is highly encourage",
+   "canon": "compat:python3.8",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Bottle supports a wide range of Python version. Bottle 0.13 supports Python 3.8 and newer as well as Python 2 starting with 2.7.3, although Python 2 support will be dropped with Bottle 0.14. As Python 2 support was dropped by the Python core developers on Jan 1st 2020 already, it is highly encourage",
+   "canon": "compat:python2",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bottle supports a wide range of Python version. Bottle 0.13 supports Python 3.8 and newer as well as Python 2 starting with 2.7.3, although Python 2 support will be dropped with Bottle 0.14. As Python 2 support was dropped by the Python core developers on Jan 1st 2020 already, it is highly encourage",
+   "canon": "capability:wide range",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bottle supports a wide range of Python version. Bottle 0.13 supports Python 3.8 and newer as well as Python 2 starting with 2.7.3, although Python 2 support will be dropped with Bottle 0.14. As Python 2 support was dropped by the Python core developers on Jan 1st 2020 already, it is highly encourage",
+   "canon": "capability:was dropped",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "And, finally,  python  will be used in this tutorial to run Python 3.10 and newer. On some platforms it may be necessary to type  python3  instead to run the installed Python 3 interpreter.",
+   "canon": "compat:python3.10",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/tutorial_app.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "As said above, the build-in server is perfectly suitable for local development, personal use or a very small group of people within an internal network. For everything else, the development server may become a bottleneck, as it is single-threaded, thus it can only serve one request at a time. Plus, ",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8803,
+ "size_kb": 6668,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 222,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

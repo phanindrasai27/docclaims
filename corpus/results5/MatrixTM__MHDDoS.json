@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "MatrixTM/MHDDoS",
+  "n_docs": 2,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 0,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- unsafe defaults that expose the panel or its tokens.",
+   "canon": "capability:the panel",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 17229,
+ "size_kb": 2516,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 63,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

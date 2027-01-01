@@ -1,0 +1,42 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "dotansimha/graphql-code-generator",
+  "n_docs": 2,
+  "n_units": 0,
+  "E1": 0,
+  "E2": 0,
+  "E3": 0,
+  "U": 0,
+  "checkable": 0,
+  "met": 0,
+  "met_share_of_checkable": null,
+  "uncheckable_share": null,
+  "by_type": {},
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [],
+ "stratum": "TypeScript",
+ "stars": 11271,
+ "size_kb": 98683,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 1164,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

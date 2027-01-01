@@ -1,0 +1,80 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "firerpa/lamda",
+  "n_docs": 3,
+  "n_units": 3,
+  "E1": 0,
+  "E2": 0,
+  "E3": 2,
+  "U": 1,
+  "checkable": 2,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.3333,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 2
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "FIRERPA provides a full selector-based automation system: text, resourceId, description, scrollable, and other common matchers, plus **child / sibling** chaining for duplicate elements, deep hierarchies, or controls without distinctive attributes. At the element level: screenshots, wait for appear/d",
+   "canon": "capability:full selector-based",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Architecturally, FIRERPA uses a client/server model\u2014better for **centralized scheduling, versioning, and fleet control** than on-device script runners like AutoJS; lighter than Appium; **more stable than uiautomator2 in multi-device scenarios**. The docs position it as a **functional superset** of c",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Deploy via **one-click APP** (root or Shizuku), **Magisk module autostart**, manual extract, or **ROM integration**\u2014designed for **24/7** operation. The APP can **auto-generate service certificates**; Magisk zips can ship properties, lamda.pem, and adb_keys. **INI service configuration** centralizes",
+   "canon": "capability:visual editing",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8857,
+ "size_kb": 34284,
+ "verify": {
+  "method": "tarball",
+  "branch": "10",
+  "files": 107,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

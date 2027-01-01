@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+corpus/repos/
+corpus/results/
+corpus/results2/
+corpus/results3/
+corpus/results4/
+corpus/pages_*.json

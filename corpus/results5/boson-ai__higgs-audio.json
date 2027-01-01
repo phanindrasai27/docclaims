@@ -1,0 +1,133 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "boson-ai/higgs-audio",
+  "n_docs": 3,
+  "n_units": 8,
+  "E1": 0,
+  "E2": 0,
+  "E3": 7,
+  "U": 1,
+  "checkable": 7,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.125,
+  "by_type": {
+   "USAGE": {
+    "E3": 1
+   },
+   "OUTPUT": {
+    "E3": 6
+   },
+   "QUALITY": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README_V2.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from boson_multimodal.serve.serve_engine import HiggsAudioServeEngine, HiggsAudioResponse\nfrom boson_multimodal.data_types import ChatMLSample, Message, AudioContent\n\nimport torch\nimport torchaudio\nimport time\nimport click\n\nMODEL_PATH = \"bosonai/higgs-audio-v2-generation-3B-base\"\nAUDIO_TOKENIZER_PATH = \"bosonai/higgs-audio-v2-tokenizer\"\n\nsystem_prompt = (\n    \"Generate audio following instruction.\\n\\n<|scene_desc_start|>\\nAudio is recorded from a quiet room.\\n<|scene_desc_end|>\"\n)\n\nmessages = [\n    Message(\n        role=\"system\",\n        content=system_prompt,\n    ),\n    Message(\n        role=\"user\",\n        content=\"The sun rises in the east and sets in the west. This simple fact has been observed by humans for thousands of years.\",\n    ),\n]\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\nserve_engine = HiggsAudioServeEngine(MODEL_PATH, AUDIO_TOKENIZER_PATH, device=device)\n\noutput: HiggsAudioResponse = serve_engine.generate(\n    chat_ml_sample=ChatMLSample(messages=messages),\n    max_new_tokens=1024,\n    temperature=0.3,\n    top_p=0.95,\n    top_k=50,\n    stop_strings=[\"<|end_of_text|>\", \"<|eot_id|>\"],\n)\ntorchaudio.save(f\"output.wav\", torch.from_numpy(output.audio)[None, :], output.sampling_rate)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 173,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript \"The sun rises in the east and sets in the west. This simple fact has been observed by humans for thousands of years.\" \\\n--ref_audio belinda \\\n--temperature 0.3 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 183,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript \"The sun rises in the east and sets in the west. This simple fact has been observed by humans for thousands of years.\" \\\n--ref_audio belinda \\\n--temperature 0.3 \\\n--device_id 0 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript \"The sun rises in the east and sets in the west. This simple fact has been observed by humans for thousands of years.\" \\\n--ref_audio broom_salesman \\\n--temperature 0.3 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 205,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript \"The sun rises in the east and sets in the west. This simple fact has been observed by humans for thousands of years.\" \\\n--temperature 0.3 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 216,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript examples/transcript/multi_speaker/en_argument.txt \\\n--seed 12345 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 227,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 examples/generation.py \\\n--transcript examples/transcript/multi_speaker/en_argument.txt \\\n--ref_audio belinda,broom_salesman \\\n--ref_audio_in_system_message \\\n--chunk_method speaker \\\n--seed 12345 \\\n--out_path generation.wav",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README_V2.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "We are open-sourcing Higgs Audio v2, a powerful audio foundation model pretrained on over 10 million hours of audio data and a diverse set of text data. Despite having no post-training or fine-tuning, Higgs Audio v2 excels in expressive audio generation, thanks to its deep language and acoustic unde",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8428,
+ "size_kb": 15609,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 105,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

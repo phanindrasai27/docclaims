@@ -1,0 +1,267 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "bluewave-labs/Checkmate",
+  "n_docs": 30,
+  "n_units": 21,
+  "E1": 0,
+  "E2": 5,
+  "E3": 13,
+  "U": 3,
+  "checkable": 18,
+  "met": 5,
+  "met_share_of_checkable": 0.2778,
+  "uncheckable_share": 0.1429,
+  "by_type": {
+   "CONFIG": {
+    "E2": 5,
+    "E3": 11
+   },
+   "QUALITY": {
+    "U": 2
+   },
+   "CAPABILITY": {
+    "E3": 2
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 225,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  checkmate:\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    group_add:\n      - \"989\"   # the gid printed by stat",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, checkmate)"
+  },
+  {
+   "file": "README.md",
+   "line": 283,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"hosts\": [\"unix:///var/run/docker.sock\", \"tcp://0.0.0.0:2376\"],\n  \"tls\": true,\n  \"tlsverify\": true,\n  \"tlscacert\": \"/etc/docker/certs/ca.pem\",\n  \"tlscert\": \"/etc/docker/certs/server-cert.pem\",\n  \"tlskey\": \"/etc/docker/certs/server-key.pem\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 300,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[Service]\nExecStart=\nExecStart=/usr/bin/dockerd",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "This repository contains both the frontend and the backend of Checkmate, an open-source, self-hosted monitoring tool for tracking server hardware, uptime, response times, and incidents in real-time with beautiful visualizations. Checkmate regularly checks whether a server/website is accessible and p",
+   "canon": "quality:beautiful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Checkmate also has an agent, called Capture, to retrieve data from remote servers. While Capture is not required to run Checkmate, it provides additional insights about your servers' CPU, RAM, disk, and temperature status. Capture can run on Linux, Windows, Mac, Raspberry Pi, or any device that can ",
+   "canon": "capability:additional insights",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Checkmate Connect is an optional cloud service for self-hosted Checkmate, available from v4.0.0. It adds remote access to your installation without opening inbound ports, encrypted cloud backups with restore, and a watchdog that emails you when your server stops reporting. Checkmate runs fully witho",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "CLIENT_HOST=\"http://localhost:5173\"\nJWT_SECRET=\"my_secret_key_change_this\"\nDB_CONNECTION_STRING=\"mongodb://localhost:27017/uptime_db\"\nTOKEN_TTL=\"99d\"\nORIGIN=\"localhost\"\nLOG_LEVEL=\"debug\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "VITE_APP_API_BASE_URL=\"http://localhost:52345/api/v1\"\nVITE_APP_LOG_LEVEL=\"debug\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Checkmate is an open-source uptime and infrastructure monitoring application. It monitors server hardware, uptime, response times, and incidents with real-time alerts. The companion agent Capture provides infrastructure metrics (CPU, RAM, disk, temperature).",
+   "canon": "capability:infrastructure metrics",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n\t\"success\": true,\n\t\"msg\": \"Monitor status retrieved successfully\",\n\t\"data\": []\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 111,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n\t\"success\": true,\n\t\"msg\": \"API key retrieved successfully\",\n\t\"data\": {\n\t\t\"version\": \"4.1.0\",\n\t\t\"teamId\": \"65f1c2a4d8b9e01234567890\",\n\t\t\"name\": \"Home Assistant\",\n\t\t\"role\": \"user\",\n\t\t\"scopes\": [\"*:read\"]\n\t}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n\t\"success\": true,\n\t\"msg\": \"Monitor status retrieved successfully\",\n\t\"data\": [\n\t\t{\n\t\t\t\"id\": \"65f1c2a4d8b9e01234567891\",\n\t\t\t\"name\": \"API\",\n\t\t\t\"type\": \"http\",\n\t\t\t\"status\": \"up\",\n\t\t\t\"uptimePercentage\": 0.9987,\n\t\t\t\"avgResponseTime\": 154.34,\n\t\t\t\"lastResponseTime\": 242,\n\t\t\t\"lastCheckTimestamp\": 1796333992428\n\t\t}\n\t]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 169,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "checkmate_authorization: \"Bearer ckm_your_key\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 175,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rest:\n  - resource: https://checkmate.example.com/api/v1/monitors/team/status\n    scan_interval: 60\n    headers:\n      Authorization: !secret checkmate_authorization\n    sensor:\n      - name: \"Checkmate API status\"\n        value_template: >-\n          {{ (value_json.data | selectattr('name', 'eq', 'API') | first).status }}\n      - name: \"Checkmate API response time\"\n        unit_of_measurement: \"ms\"\n        value_template: >-\n          {{ (value_json.data | selectattr('name', 'eq', 'API') | first).lastResponseTime }}\n      - name: \"Checkmate API uptime\"\n        unit_of_measurement: \"%\"\n        value_template: >-\n          {{ ((value_json.data | selectattr('name', 'eq', 'API') | first).uptimePercentage * 100) | round(2) }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (headers, Authorization)"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 205,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: \"Checkmate alert\"\ntriggers:\n  - trigger: webhook\n    webhook_id: \"a-long-random-id\"\n    allowed_methods:\n      - POST\n    local_only: true\nactions:\n  - action: notify.send_message\n    target:\n      entity_id: notify.my_device\n    data:\n      message: \"{{ trigger.json.monitor.name }} is {{ trigger.json.monitor.status }}\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, triggers)"
+  },
+  {
+   "file": "docs/api-keys.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "- A key is as powerful as its access level. Store it the way you store a password, and keep it out of source control.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/custom-ca-quick-reference.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   services:\n     server:\n       environment:\n         NODE_EXTRA_CA_CERTS: /certs/custom-ca.pem\n       volumes:\n         - ./certs:/certs:ro",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/custom-ca-trust.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  checkmate:\n    image: ghcr.io/bluewave-labs/checkmate:latest\n    restart: always\n    ports:\n      - \"52345:52345\"\n    env_file:\n      - server.env\n    environment:\n      NODE_EXTRA_CA_CERTS: /certs/custom-ca.pem\n    volumes:\n      - ./certs:/certs:ro\n    depends_on:\n      - mongodb",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, checkmate)"
+  },
+  {
+   "file": "docs/custom-ca-trust.md",
+   "line": 81,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  checkmate:\n    build:\n      context: .\n      dockerfile: checkmate-custom-ca.Dockerfile\n    restart: always\n    ports:\n      - \"52345:52345\"\n    env_file:\n      - server.env\n    depends_on:\n      - mongodb",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, checkmate)"
+  },
+  {
+   "file": "docs/custom-ca-trust.md",
+   "line": 185,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   services:\n     server:\n       environment:\n         NODE_EXTRA_CA_CERTS: /certs/smallstep-root-ca.pem\n       volumes:\n         - ./certs:/certs:ro",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/mcp.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[mcp_servers.checkmate]\nurl = \"https://checkmate.example.com/api/v1/mcp\"\nhttp_headers = { \"Authorization\" = \"Bearer ckm_your_key\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11209,
+ "size_kb": 39635,
+ "verify": {
+  "method": "tarball",
+  "branch": "develop",
+  "files": 1165,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

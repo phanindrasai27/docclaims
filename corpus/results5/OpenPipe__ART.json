@@ -1,0 +1,694 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "OpenPipe/ART",
+  "n_docs": 27,
+  "n_units": 62,
+  "E1": 0,
+  "E2": 45,
+  "E3": 11,
+  "U": 6,
+  "checkable": 56,
+  "met": 45,
+  "met_share_of_checkable": 0.8036,
+  "uncheckable_share": 0.0968,
+  "by_type": {
+   "USAGE": {
+    "E2": 33,
+    "E3": 1
+   },
+   "INSTALL": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E3": 6,
+    "E2": 8
+   },
+   "STATUS": {
+    "U": 3
+   },
+   "PERF_EVAL": {
+    "U": 2
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "CONFIG": {
+    "E3": 2,
+    "E2": 2
+   },
+   "CLI": {
+    "E2": 2
+   },
+   "OUTPUT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": true,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 35,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Before: Hours of GPU setup and infra management\n# RuntimeError: CUDA error: out of memory \ud83d\ude22\n\n# After: Serverless RL with instant feedback\nfrom art.serverless.backend import ServerlessBackend\n\nmodel = art.TrainableModel(\n  project=\"voice-agent\",\n  name=\"agent-001\",\n  run_name=\"agent-001\",\n  base_model=\"Qwen/Qwen3.8-27B\"\n)\n\nbackend = ServerlessBackend(\n    api_key=\"your_wandb_api_key\"\n)\nmodel.register(backend)\n# Edit and iterate in minutes, not hours!",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "README.md",
+   "line": 105,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install openpipe-art",
+   "cmd": "pip install openpipe-art (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ART is an open-source RL framework that improves agent reliability by allowing LLMs to **learn from experience**. ART provides an ergonomic harness for integrating GRPO into any python application. For a quick hands-on introduction, run one of the notebooks below. When you're ready to learn more, ch",
+   "canon": "capability:ergonomic harness",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- ART provides convenient wrappers for introducing RL training into **existing applications**. We abstract the training server into a modular service that your code doesn't need to interface with.",
+   "canon": "capability:convenient wrappers",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/experimental/gspo.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "GSPO is an experimental feature. The API and behavior may change in future releases.",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/features/additional-histories.mdx",
+   "line": 40,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.trajectories import LegacyHistory, Trajectory\n\n# Instead of a single multi-turn conversation that loses <think> tokens\n# Train as separate histories to preserve them\ntrajectory = Trajectory(\n    messages_and_choices=[\n        # First turn with thinking\n        {\"role\": \"user\", \"content\": \"What is 2+2?\"},\n        {\"role\": \"assistant\", \"content\": \"<think>I need to add 2 and 2</think>4\"}\n    ],\n    additional_histories=[\n        LegacyHistory(\n            messages_and_choices=[\n                # The Qwen 3 chat template removes <think> tokens from previous turns\n                {\"role\": \"user\", \"content\": \"What is 2+2?\"},\n                {\"role\": \"assistant\", \"content\": \"4\"},\n                {\"role\": \"user\", \"content\": \"What is 3+3?\"},\n                {\"role\": \"assistant\", \"content\": \"<think>I need to add 3 and 3</think>6\"}\n            ]\n        )\n    ]\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Trajectory, LegacyHistory) in tests/integration/megatron/model_support/chat_template_rollout.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/additional-histories.mdx",
+   "line": 188,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.trajectories import LegacyHistory, Trajectory\n\n# Create the main conversation\nmain_messages = [\n    {\"role\": \"system\", \"content\": \"You are a helpful assistant\"},\n    {\"role\": \"user\", \"content\": \"Help me with a complex task\"},\n    {\"role\": \"assistant\", \"content\": \"I'll help you with that\"}\n]\n\n# Create additional histories\nhistory1 = LegacyHistory(\n    messages_and_choices=[\n        {\"role\": \"user\", \"content\": \"First subtask\"},\n        {\"role\": \"assistant\", \"content\": \"Completing first subtask...\"}\n    ]\n)\n\nhistory2 = LegacyHistory(\n    messages_and_choices=[\n        {\"role\": \"user\", \"content\": \"Second subtask\"},\n        {\"role\": \"assistant\", \"content\": \"Completing second subtask...\"}\n    ]\n)\n\n# Combine into a trajectory\ntrajectory = Trajectory(\n    messages_and_choices=main_messages,\n    additional_histories=[history1, history2],\n    reward=0.8,\n    metrics={\"task_completed\": True}\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LegacyHistory, Trajectory) in tests/integration/megatron/model_support/chat_template_rollout.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/additional-histories.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "it will raise an error. Support for this feature in RULER is planned for a",
+   "canon": "capability:for this",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/features/checkpoint-deletion.mdx",
+   "line": 14,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\n# also works with LocalBackend\nfrom art.serverless.backend import ServerlessBackend\n\nmodel = art.TrainableModel(\n    name=\"agent-001\",\n    run_name=\"agent-001\",\n    project=\"checkpoint-deletion-demo\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\nbackend = ServerlessBackend()\n# in order for the model to know where to look for its existing checkpoints,\n# we have to point it to the correct backend\nawait model.register(backend)\n\n# deletes all but the most recent checkpoint\n# and the checkpoint with the highest val/reward\nawait model.delete_checkpoints()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/checkpoint-deletion.mdx",
+   "line": 48,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "\nimport art\nfrom art.serverless.backend import ServerlessBackend\n\nfrom .rollout import rollout\nfrom .scenarios import load_train_scenarios\n\nTRAINING_STEPS = 50\n\nmodel = art.TrainableModel(\n    name=\"agent-001\",\n    run_name=\"agent-001\",\n    project=\"checkpoint-deletion-demo\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\nbackend = ServerlessBackend()\nawait model.register(backend)\n\n\ntrain_scenarios = load_train_scenarios()\n\n# training loop\nfor step in range(await model.get_step(), TRAINING_STEPS):\n    train_groups = await art.gather_trajectory_groups(\n        (\n            art.TrajectoryGroup(rollout(model, scenario, step) for _ in range(8))\n            for scenario in train_scenarios\n        ),\n        pbar_desc=f\"gather(train:{step})\",\n    )\n    # trains model and persists each LoRA as a W&B Artifact\n    # ~200MB per step\n    result = await backend.train(model, train_groups, learning_rate=5e-5)\n    await model.log(train_groups, metrics=result.metrics, step=result.step, split=\"train\")\n\n# ~10GB of storage used by checkpoints",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/checkpoint-forking.mdx",
+   "line": 31,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\nfrom art.local import LocalBackend\n\nasync def train():\n    async with LocalBackend() as backend:\n        # Create a new model that will fork from an existing checkpoint\n        model = art.TrainableModel(\n            name=\"my-model-v2\",\n            project=\"my-project\",\n            base_model=\"Qwen/Qwen3.8-27B\",\n        )\n\n        # Copy the checkpoint from another model\n        await backend._experimental_fork_checkpoint(\n            model,\n            from_model=\"my-model-v1\",\n            not_after_step=500,  # Use checkpoint at or before step 500\n            verbose=True,\n        )\n\n        # Register and continue training\n        await model.register(backend)\n        # ... rest of training code",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (train, LocalBackend) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/mcp-rl.mdx",
+   "line": 32,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Generate diverse training scenarios automatically\nfrom art.mcp import generate_scenarios\n\nscenario_collection = await generate_scenarios(\n    tools=tools_list,\n    num_scenarios=24,\n    show_preview=True,\n    generator_model=\"openai/gpt-4.1-mini\",\n    generator_api_key=\"your_openrouter_key\",\n    generator_base_url=\"https://openrouter.ai/api/v1\",\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (generate_scenarios) in examples/mcp-rl/test_scenario_generation.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/mcp-rl.mdx",
+   "line": 50,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.rewards import ruler_score_group\n\n# RULER evaluates responses without labeled data\nscored_group = await ruler_score_group(\n    group,\n    judge_model=\"openai/o4-mini\",\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ruler_score_group) in tests/unit/trajectories/test_history.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/mcp-rl.mdx",
+   "line": 100,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\nfrom art.mcp import generate_scenarios\nfrom art.rewards import ruler_score_group\nfrom art import gather_trajectory_groups\nfrom art.serverless import ServerlessBackend\n\n# Initialize the model\nmodel = art.TrainableModel(\n    name=\"mcp-agent-qwen38\",\n    run_name=\"mcp-agent-qwen38\",\n    project=\"mcp-rl\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\nbackend = ServerlessBackend()  # Uses WANDB_API_KEY\nawait model.register(backend)\n\n# Generate training scenarios automatically\nscenario_collection = await generate_scenarios(\n    tools=tools_list,\n    resources=resources_list,\n    num_scenarios=100,\n    show_preview=False,\n    generator_model=\"openai/gpt-4o-mini\",  # Uses OPENROUTER_API_KEY\n)\n\n# Gather trajectory groups\ngroups = await gather_trajectory_groups(\n    (\n        art.TrajectoryGroup(\n            rollout(model, scenario, False)\n            for _ in range(4)  # rollouts per group\n        )\n        for scenario in scenario_collection.scenarios\n    ),\n    pbar_desc=\"train gather step\",\n)\n\n# Score groups using RULER\nscored_groups = [\n    await ruler_score_group(\n        group,\n        judge_model=\"openrouter/openai/gpt-4o-mini\",\n        debug=True,\n    )\n    for group in groups\n]\n\n# Train the model\nresult = await backend.train(model, scored_groups, learning_rate=1e-5)\nawait model.log(scored_groups, metrics=result.metrics, step=result.step, split=\"train\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/features/tracking-metrics.mdx",
+   "line": 114,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.metrics import track_api_cost\n\n@track_api_cost(\n    source=\"llm_judge/correctness\",\n    provider=\"openai\",\n    model_name=\"openai/gpt-4.1\",\n)\nasync def run_judge(client, messages):\n    return await client.chat.completions.create(\n        model=\"gpt-4.1\",\n        messages=messages,\n    )\n\nwith model.metrics_builder(\"train\").activate_context():\n    await run_judge(judge_client, train_messages)\n\nwith model.metrics_builder(\"eval\").activate_context():\n    await run_judge(judge_client, eval_messages)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (metrics_builder, activate_context) in tests/unit/test_model_openai_client_costs.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-backend.mdx",
+   "line": 48,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.serverless.backend import ServerlessBackend\n\nbackend = ServerlessBackend(\n  api_key=\"my-api-key\",\n  # or set WANDB_API_KEY in the environment\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ServerlessBackend) in tests/integration/test_push_and_fork.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-backend.mdx",
+   "line": 65,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.local import LocalBackend\n\nbackend = LocalBackend(\n    # set to True if you want your backend to shut down automatically\n    # when your client process ends\n    in_process: False,\n    # local path where the backend will store trajectory logs and model weights\n    path: './.art',\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-backend.mdx",
+   "line": 79,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art import TrainableModel\nfrom art.dev import InternalModelConfig\nfrom art.local import LocalBackend\n\nbackend = LocalBackend(path=\"./.art\")\nmodel = TrainableModel(\n    name=\"pipeline-localbackend\",\n    project=\"my-project\",\n    base_model=\"Qwen/Qwen3-0.6B\",\n    _internal_config=InternalModelConfig(\n        trainer_gpu_ids=[0],\n        inference_gpu_ids=[1],\n    ),\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend, TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-backend.mdx",
+   "line": 105,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "BACKEND_TYPE = \"serverless\"\n\nif BACKEND_TYPE == \"serverless\":\n    from art.serverless.backend import ServerlessBackend\n    backend = await ServerlessBackend()\nelse:\n    from art.local import LocalBackend\n    backend = LocalBackend()\n\nmodel = art.TrainableModel(...)\n\nawait model.register(backend)\n\n# ...training code...",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend, TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-backend.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ART provides two backend classes:",
+   "canon": "capability:two backend",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 37,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\n\nmodel = art.TrainableModel(\n    # inference-serving name\n    name=\"agent-001\",\n    # durable training run and checkpoint name\n    run_name=\"agent-001\",\n    # keep your project name constant between all the models you train\n    # for a given task to consistently group metrics\n    project=\"my-agentic-task\",\n    # the model that you want to train from\n    base_model=\"Qwen/Qwen3.8-27B\",\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.serverless import ServerlessBackend\n\nbackend = ServerlessBackend()  # Uses WANDB_API_KEY\n\nawait model.register(backend)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ServerlessBackend, register) in tests/integration/test_push_and_fork.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 72,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\n\nmodel = art.TrainableModel(\n    name=\"agent-001\",\n    project=\"my-agentic-task\",\n    # Point to the local SFT LoRA adapter directory\n    # (e.g., contains adapter_config.json and adapter_model.bin/safetensors)\n    base_model=\"/path/to/my_sft_lora_adapter\",\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "One of ART's primary goals is to minimize the amount of setup necessary to begin benefitting from RL within an existing codebase. The ART client is a lightweight object that allows you to run inference and train models against either local or remote backends. That means that you can run your agent a",
+   "canon": "perf:lightweight",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "One of ART's primary goals is to minimize the amount of setup necessary to begin benefitting from RL within an existing codebase. The ART client is a lightweight object that allows you to run inference and train models against either local or remote backends. That means that you can run your agent a",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/art-client.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Before training your model, you need to provide a few scenarios that your agent should learn from. While completing these scenarios, its weights will update to avoid past mistakes and reproduce successes. It's best to provide at least 10 scenarios that adequately represent the real scenarios your ag",
+   "canon": "capability:few scenarios",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/ruler.mdx",
+   "line": 44,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\nfrom art.rewards import ruler_score_group\n\n# Create a TrajectoryGroup from your trajectories\ngroup = art.TrajectoryGroup([...])  # List of art.Trajectory objects\n\n# Use RULER to score them\njudged_group = await ruler_score_group(\n    group,\n    \"openai/o3\",\n    debug=True  # Shows the judge's reasoning\n)\n\n# Access the scores\nif judged_group:  # Check if judging succeeded\n    for traj in judged_group.trajectories:\n        print(f\"Reward: {traj.reward}\")\n        print(f\"RULER explanation: {traj.logs[-1]}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrajectoryGroup, ruler_score_group) in tests/unit/trajectories/test_history.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/ruler.mdx",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport art\nfrom art.rewards import ruler_score_group\nfrom openai.types.chat.chat_completion import Choice\nfrom openai.types.chat import ChatCompletionMessage\n\nasync def main():\n    # Initial messages shared by all trajectories\n    initial_messages = [\n        {\"role\": \"system\", \"content\": \"You are a comedy writer. Generate funny jokes based on the given topic.\"},\n        {\"role\": \"user\", \"content\": \"Tell me a funny joke about computers\"}\n    ]\n\n    # Create three trajectories with different quality responses\n    good_trajectory = art.Trajectory(\n        messages_and_choices=[\n            *initial_messages,\n            Choice(finish_reason=\"stop\", index=0, message=ChatCompletionMessage(\n                role=\"assistant\",\n                content=\"Why don't computers ever get invited to parties?\\n\\nBecause they always crash! \ud83e\udd41\\n\\nBut seriously, have you tried turning them off and on again?\"\n            ))\n        ],\n        reward=0.0\n    )\n\n    mediocre_trajectory = art.Trajectory(\n        messages_and_choices=[\n            *initial_messages,\n            Choice(finish_reason=\"stop\", index=0, message=ChatCompletionMessage(\n                role=\"assistant\",\n                content=\"What do you call a computer that doesn't work?\\n\\nBroken.\"\n            ))\n        ],\n        reward=0.0\n    )\n\n    off_topic_trajectory = art.Trajectory(\n        messages_and_choices=[\n            *initial_messages,\n            Choice(finish_reason=\"stop\", index=0, message=ChatCompletionMessage(\n                role=\"assistant\",\n                content=\"I don't really know jokes about computers, but here's a fact: The sky is blue because of Rayleigh scattering.\"\n            ))\n        ],\n        reward=0.0\n    )\n\n    # Create a TrajectoryGroup and use RULER to score\n    group = art.TrajectoryGroup([good_trajectory, mediocre_trajectory, off_topic_trajectory])\n    judged_group = await ruler_score_group(group, \"openai/o3\", debug=True)\n\n    # Display rankings\n    if judged_group:\n  ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Trajectory, Choice) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/ruler.mdx",
+   "line": 223,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.rewards import ruler\n\n# Each message list is a list of ChatCompletionMessageParam dicts\nmessage_lists = [\n    [\n        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n        {\"role\": \"user\", \"content\": \"What is 2+2?\"},\n        {\"role\": \"assistant\", \"content\": \"2+2 equals 4.\"}\n    ],\n    # ... more trajectories\n]\n\nscores = await ruler(\n    message_lists,\n    \"openai/o3\"\n)\n\nfor score in scores:\n    print(f\"Trajectory {score.trajectory_id}: {score.score} - {score.explanation}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ruler) in tests/integration/megatron/trainability/test_live_length_trainability.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/ruler.mdx",
+   "line": 259,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\nfrom art.rewards import ruler_score_group\n\n# In your training loop\ngroups = await art.gather_trajectory_groups(\n    (\n        art.TrajectoryGroup(\n            rollout(model, scenario) for _ in range(4)  # 4 trajectories per group\n        )\n        for scenario in batch_scenarios\n    ),\n    after_each=lambda group: ruler_score_group(\n        group,\n        \"openai/o3\",\n        swallow_exceptions=True  # Return None on error, filtering out the group\n    )\n)\n\n# Train on the judged groups\nresult = await backend.train(model, groups)\nawait model.log(groups, metrics=result.metrics, step=result.step, split=\"train\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (rollout, train) in src/art/distributed/specs.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 16,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    { \"role\": \"system\", \"content\": \"You are a helpful assistant\" },\n    { \"role\": \"user\", \"content\": \"What is the capital of Tasmania?\" },\n    { \"role\": \"assistant\", \"content\": \"Hobart\" }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 28,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    { \"role\": \"system\", \"content\": \"You are a helpful assistant\" },\n    { \"role\": \"user\", \"content\": \"What's the weather in Hobart?\" },\n    {\n      \"role\": \"assistant\",\n      \"content\": null,\n      \"tool_calls\": [\n        {\n          \"id\": \"call_1\",\n          \"type\": \"function\",\n          \"function\": {\n            \"name\": \"get_weather\",\n            \"arguments\": \"{\\\"location\\\": \\\"Hobart\\\"}\"\n          }\n        }\n      ]\n    },\n    {\n      \"role\": \"tool\",\n      \"tool_call_id\": \"call_1\",\n      \"content\": \"15\u00b0C, partly cloudy\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"It's currently 15\u00b0C and partly cloudy in Hobart.\"\n    }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get current weather\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": { \"location\": { \"type\": \"string\" } }\n        }\n      }\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (messages, content)"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 90,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport art\nfrom art.local import LocalBackend\n# from art.serverless.backend import ServerlessBackend\nfrom art.utils.sft import train_sft_from_file\n\nasync def main():\n    backend = LocalBackend()\n    # backend = ServerlessBackend()  # or use serverless for managed GPUs\n    model = art.TrainableModel(\n        name=\"my-sft-model\",\n        project=\"sft-project\",\n        base_model=\"Qwen/Qwen3.6-35B-A3B\",\n    )\n    await model.register(backend)\n\n    await train_sft_from_file(\n        model=model,\n        file_path=\"data/train.jsonl\",\n        epochs=3,\n        batch_size=2,\n        peak_lr=2e-4,\n        schedule_type=\"cosine\",\n        warmup_ratio=0.1,\n        assistant_turns=\"last\",\n        verbose=True,\n    )\n\nasyncio.run(main())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend, TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 174,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nfrom openai import AsyncOpenAI\nimport art\nfrom art.local import LocalBackend\n# from art.serverless.backend import ServerlessBackend\nfrom art.utils.sft import create_sft_dataset_iterator\n\nTEACHER_MODEL = \"z-ai/glm-5\"\n\nasync def main():\n    teacher_client = AsyncOpenAI(\n        api_key=\"your-api-key\",\n        base_url=\"https://openrouter.ai/api/v1\",\n    )\n    # Small models often produce malformed JSON or miss fields.\n    # Distilling from a larger model teaches consistent structured extraction.\n    system_prompt = \"Extract {name, role, company} as JSON from the text. Return only valid JSON.\"\n    inputs = [\n        \"Hi, I'm Sarah Chen, VP of Engineering at Acme Corp.\",\n        \"David Park here \u2014 senior data scientist at Globex.\",\n        \"I'm Maria Lopez. I lead product at Initech.\",\n        \"Hey, this is James Wu from Umbrella Corp, working as a DevOps engineer.\",\n        \"My name is Aisha Patel and I'm a research lead at DeepMind.\",\n        # ... more inputs\n    ]\n\n    trajectories = []\n    for text in inputs:\n        messages = [\n            {\"role\": \"system\", \"content\": system_prompt},\n            {\"role\": \"user\", \"content\": text},\n        ]\n        completion = await teacher_client.chat.completions.create(\n            model=TEACHER_MODEL,\n            messages=messages,\n        )\n        trajectories.append(art.Trajectory(\n            messages_and_choices=[\n                *messages,\n                {\"role\": \"assistant\", \"content\": completion.choices[0].message.content},\n            ],\n        ))\n\n    # Train student model on teacher outputs\n    backend = LocalBackend()\n    # backend = ServerlessBackend()  # or use serverless for managed GPUs\n    student = art.TrainableModel(\n        name=\"distillation-001\",\n        project=\"sft-distillation\",\n        base_model=\"Qwen/Qwen3.6-35B-A3B\",\n    )\n    await student.register(backend)\n\n    # create_sft_dataset_iterator computes the LR schedule (warmup + decay) over\n    # the full dataset, then slices it cor",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Trajectory, LocalBackend) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 242,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\nfrom art.local import LocalBackend\n# from art.serverless.backend import ServerlessBackend\nfrom art.utils.sft import train_sft_from_file\n\nasync def main():\n    backend = LocalBackend()\n    # backend = ServerlessBackend()  # or use serverless for managed GPUs\n    model = art.TrainableModel(\n        name=\"warmup-then-rl\",\n        project=\"my-project\",\n        base_model=\"Qwen/Qwen3.6-35B-A3B\",\n    )\n    await model.register(backend)\n\n    # Phase 1: SFT warmup from a dataset\n    await train_sft_from_file(\n        model=model,\n        file_path=\"data/train.jsonl\",\n        epochs=3,\n    )\n\n    # Phase 2: RL training picks up from the SFT checkpoint\n    from my_project import rollout, scenarios\n    for step in range(await model.get_step(), 50):\n        train_groups = await art.gather_trajectory_groups(\n            [\n                art.TrajectoryGroup(rollout(model, scenario) for _ in range(8))\n                for scenario in scenarios\n            ]\n        )\n        result = await backend.train(model, train_groups)\n        await model.log(train_groups, metrics=result.metrics, step=result.step, split=\"train\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend, TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 293,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Serverless \u2014 same API, training runs remotely\nfrom art.serverless.backend import ServerlessBackend\n\nbackend = ServerlessBackend()  # uses WANDB_API_KEY env var\nmodel = art.TrainableModel(\n    name=\"my-sft-model\",\n    run_name=\"my-sft-model\",\n    project=\"sft-project\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\nawait model.register(backend)\n\nawait model.train_sft(trajectories, config=art.TrainSFTConfig(learning_rate=5e-5))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/fundamentals/sft-training.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A common pattern is to run SFT first to give the model a head start, then switch to RL for further improvement. ART supports switching between SFT and RL training seamlessly within the same run:",
+   "canon": "capability:switching between",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/about.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**ART** (Agent Reinforcement Trainer) is an open-source training framework for teaching agentic LLMs to improve **performance and reliability** through **experience**. ART provides a convenient wrapper around reinforcement learning techniques like **GRPO** (Group Relative Policy Optimization) to dra",
+   "canon": "capability:convenient wrapper",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/about.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "- Build a lightning fast voice agent that always follows its script.",
+   "canon": "perf:lightning fast",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/faq.mdx",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import art\n\nmodel = art.TrainableModel(\n    name=\"agent-001\",\n    project=\"my-agentic-task\",\n    base_model=\"/path/to/my_sft_lora_adapter\",  # HF-style adapter dir\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/faq.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- Your agent can be run many times without affecting the real world. ART currently builds on GRPO, an RL algorithm that involves running many agents in parallel and then using the difference in the rewards they achieve as a stable training signal. This means that you need to be able to run the model",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/installation-setup.mdx",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art import TrainableModel, gather_trajectory_groups\nfrom art.local.backend import LocalBackend\n\nbackend = LocalBackend()\n\nmodel = TrainableModel(\n    name=\"agent-001\",\n    project=\"my-agentic-task\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\n\nawait model.register(backend)\n\n... the rest of your code ...",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend, TrainableModel) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/installation-setup.mdx",
+   "line": 61,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "art runtime prepare\nart runtime status",
+   "cmd": "art runtime prepare",
+   "status": "E2",
+   "evidence": "declared entry point art invoked in tests"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/installation-setup.mdx",
+   "line": 95,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art import TrainableModel, gather_trajectory_groups\nfrom art.serverless.backend import ServerlessBackend\n\nbackend = ServerlessBackend()\n\nmodel = TrainableModel(\n    name=\"agent-001\",\n    run_name=\"agent-001\",\n    project=\"my-agentic-task\",\n    base_model=\"Qwen/Qwen3.8-27B\",\n)\n\nawait model.register(backend)\n\n# ... the rest of your code ...",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrainableModel, register) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/installation-setup.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "cross-host training it must also provide the NCCL network transport, MOFED/RDMA",
+   "canon": "capability:nccl network",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/multi-node.mdx",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport os\nimport socket\n\nimport art\nfrom art.distributed import (\n    ArtLaunchContext,\n    ArtRuntime,\n    InstalledAsyncCallable,\n    compile_topology,\n)\n\nREWARDS = {\"yes\": 0.5, \"no\": 0.75, \"maybe\": 1.0}\n\n\nasync def rollout(\n    _model: art.TrainableModel, answer: str, _config: None\n) -> art.Trajectory:\n    messages: art.MessagesAndChoices = [\n        {\"role\": \"user\", \"content\": f\"Respond with {answer}.\"},\n        {\"role\": \"assistant\", \"content\": answer},\n    ]\n    return art.Trajectory(\n        messages_and_choices=messages,\n        reward=REWARDS[answer],\n        metadata={\n            \"answer\": answer,\n            \"hostname\": socket.gethostname(),\n            \"process_id\": os.getpid(),\n        },\n    )\n\n\nasync def main(launch: ArtLaunchContext) -> None:\n    host_count = launch.host_count\n    runtime = await ArtRuntime.start(\n        launch.host_mesh,\n        compile_topology(\n            cluster=launch.homogeneous_cluster(\n                cpu_slots=1,\n                startup_timeout_s=90,\n                rpc_timeout_s=30,\n            )\n        ),\n    )\n    try:\n        workers = tuple(range(host_count))\n        executor = runtime.rollout_executor(\n            InstalledAsyncCallable.from_callable(rollout),\n            target_workers=host_count,\n        )\n        executor.set_workers(workers)\n        model = art.TrainableModel(\n            name=\"multinode-smoke\",\n            project=\"art\",\n            base_model=\"not-loaded\",\n            run_name=\"multinode-smoke\",\n        )\n        trajectories = []\n        for answer in REWARDS:\n            trajectories.extend(\n                await asyncio.gather(\n                    *(\n                        executor.run(worker, rollout, model, answer, None)\n                        for worker in workers\n                    )\n                )\n            )\n        answers = [\n            str(trajectory.metadata[\"answer\"]) for trajectory in trajectories\n        ]\n        expected = [answer for answer in REWARDS",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (rollout, Trajectory) in src/art/distributed/specs.py"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/multi-node.mdx",
+   "line": 119,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.local import LocalBackend\n\nbackend = LocalBackend()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (LocalBackend) in src/art/test/test_step_skipping.py"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/multi-node.mdx",
+   "line": 134,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "resources:\n  accelerators: H200:8\n\nsetup: |\n  set -euo pipefail\n  INSTALL_MULTINODE=true bash scripts/setup.sh\n\nrun: |\n  set -euo pipefail\n  export NCCL_NET=IB\n  exec .venv/bin/art-monarch skypilot \\\n    --program train.py:main",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (resources, setup)"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/multi-node.mdx",
+   "line": 186,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "setup: |\n  set -euo pipefail\n  uv venv --python 3.12 --seed .venv\n  .venv/bin/pip install \\\n    --extra-index-url https://download.pytorch.org/whl/cu128 \\\n    \"openpipe-art[megatron]==VERSION\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/src/content/docs/getting-started/multi-node.mdx",
+   "line": 212,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "art runtime prepare --hybrid-ep --multinode\nart runtime status --hybrid-ep --multinode",
+   "cmd": "art runtime prepare --hybrid-ep --multinode",
+   "status": "E2",
+   "evidence": "declared entry point art invoked in tests"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 16,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv pip install -U \\\n  --extra-index-url https://download.pytorch.org/whl/cu128 \\\n  \"openpipe-art[backend,langgraph]>=0.4.9\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import uuid\nimport weave\nfrom langchain_core.messages import HumanMessage, SystemMessage\nfrom langchain_core.tools import tool\nfrom langgraph.prebuilt import create_react_agent\nfrom art.langgraph import init_chat_model\nimport art\n\n# Initialize Weave tracking (optional)\nif os.getenv(\"WANDB_API_KEY\", \"\"):\n    weave.init(model.project, settings={\"print_call_link\": False})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 149,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from art.langgraph import wrap_rollout\n\n# Training configuration\ntraining_config = {\n    \"groups_per_step\": 2,\n    \"num_epochs\": 20,\n    \"rollouts_per_group\": 4,\n    \"learning_rate\": 1e-5,\n    \"max_steps\": 20,\n}\n\n# Create trajectory groups for training\nfor batch in training_iterator:\n    groups = []\n    for scenario in batch.items:\n        groups.append(\n            art.TrajectoryGroup(\n                (\n                    wrap_rollout(model, rollout)(\n                        model, EmailScenario(step=batch.step, scenario=scenario)\n                    )\n                    for _ in range(training_config[\"rollouts_per_group\"])\n                )\n            )\n        )\n\n    # Gather trajectory groups\n    finished_groups = await art.gather_trajectory_groups(\n        groups,\n        pbar_desc=\"gather\",\n        max_exceptions=training_config[\"rollouts_per_group\"] * len(batch.items),\n    )\n\n    # Apply RULER scoring\n    judged_groups = []\n    for group in finished_groups:\n        judged_group = await ruler_score_group(group, \"openai/o4-mini\")\n        judged_groups.append(judged_group)\n\n    # Train the model\n    result = await backend.train(\n        model,\n        judged_groups,\n        learning_rate=training_config[\"learning_rate\"],\n        logprob_calculation_chunk_size=8,\n    )\n    await model.log(judged_groups, metrics=result.metrics, step=result.step, split=\"train\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TrajectoryGroup, gather_trajectory_groups) in tests/test_backend_train_api.py"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 252,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport uuid\nfrom dataclasses import asdict\nfrom textwrap import dedent\nfrom typing import List\n\nimport art\nimport weave\nfrom langchain_core.messages import HumanMessage, SystemMessage\nfrom langchain_core.tools import tool\nfrom langgraph.prebuilt import create_react_agent\nfrom litellm import acompletion\nfrom pydantic import BaseModel, Field\nfrom tenacity import retry, stop_after_attempt\n\nfrom art.langgraph import init_chat_model, wrap_rollout\nfrom art.local import LocalBackend\nfrom art.utils import iterate_dataset\n\n# Initialize model and backend\nmodel = art.Model(name=\"Qwen/Qwen2.5-7B-Instruct\")\nbackend = LocalBackend()\n\n# Data models\nclass EmailResult(BaseModel):\n    message_id: str\n    subject: str\n    from_address: str\n    date: str\n    snippet: str\n\nclass FinalAnswer(BaseModel):\n    answer: str\n    source_ids: List[str]\n\nclass Scenario(BaseModel):\n    id: str\n    question: str\n    answer: str\n    inbox_address: str\n    query_date: str\n\nclass EmailScenario(BaseModel):\n    step: int\n    scenario: Scenario\n\nclass ProjectTrajectory(art.Trajectory):\n    final_answer: FinalAnswer | None = None\n\nclass CorrectnessJudgeResponse(BaseModel):\n    reasoning: str = Field(description=\"Explanation of the reasoning process.\")\n    accept: bool = Field(description=\"Whether the AI answer should be accepted.\")\n\n# Mock email functions (replace with real implementation)\ndef search_emails(inbox: str, keywords: List[str], sent_before: str) -> List[EmailResult]:\n    \"\"\"Mock email search function - replace with real implementation\"\"\"\n    return [\n        EmailResult(\n            message_id=\"msg_123\",\n            subject=f\"Subject matching {keywords[0]}\",\n            from_address=\"sender@example.com\",\n            date=\"2024-01-15\",\n            snippet=f\"Email snippet containing {keywords[0]}\"\n        )\n    ]\n\ndef read_email(message_id: str) -> EmailResult | None:\n    \"\"\"Mock email read function - replace with real implementation\"\"\"\n    return EmailResult(\n        message_id=m",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Model, Field) in src/art/distributed/specs.py"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LangGraph provides an excellent framework for building various types of agents - from ReAct-style reasoning agents to complex multi-agent workflows with supervisor patterns and parallel execution. However, getting these agents to perform optimally often requires extensive prompt engineering and manu",
+   "canon": "capability:excellent framework",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/langgraph-integration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "The ART-LangGraph integration makes it straightforward to build and train sophisticated AI agents that improve their performance over time, turning your prototype agents into production-ready intelligent systems.",
+   "canon": "status:production-ready",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/openenv-integration.mdx",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nfrom datetime import datetime\n\nimport art\nfrom art.serverless.backend import ServerlessBackend\nfrom dotenv import load_dotenv\nfrom envs.echo_env import EchoAction, EchoEnv\nimport weave\n\nPROMPT = \"Use at most 100 tokens; maximize the total character length of the output.\"\nNUM_STEPS = 50\nROLLOUTS_PER_GROUP = 4\n\n\n# The rollout function defines how your agent interacts with the environment\nasync def rollout(model: art.TrainableModel, env_client: EchoEnv) -> art.Trajectory:\n    # Reset the environment to get initial state\n    await asyncio.to_thread(env_client.reset)\n\n    # Create a trajectory to store interactions and rewards\n    traj = art.Trajectory(\n        messages_and_choices=[{\"role\": \"system\", \"content\": PROMPT}],\n        reward=0.0\n    )\n\n    # Use the model to generate an action\n    choice = (\n        await model.openai_client().chat.completions.create(\n            model=model.get_inference_name(await model.get_step()),\n            messages=traj.messages(),\n            max_completion_tokens=100,\n            timeout=30,\n        )\n    ).choices[0]\n    reply = (choice.message.content or \"\").strip()\n\n    # Send the action to the environment and get observation/reward\n    result = await asyncio.to_thread(\n        env_client.step,\n        EchoAction(message=reply)\n    )\n\n    # Record the model's output and reward\n    traj.messages_and_choices.append(choice)\n    traj.reward = result.reward\n\n    return traj.finish()\n\n\nasync def main() -> None:\n    load_dotenv()\n    weave.init(\"openenv-demo\")\n\n    # Set up the training backend\n    backend = ServerlessBackend()\n\n    # Define the model to train\n    run_name = f\"openenv-echo-{datetime.now().strftime('%Y-%m-%d-%H%M%S')}\"\n    model = art.TrainableModel(\n        name=run_name,\n        run_name=run_name,\n        project=\"openenv-demo\",\n        base_model=\"Qwen/Qwen3.8-27B\",\n    )\n    await model.register(backend)\n\n    # Create a pool of environment clients for efficient training\n    env_pool = [\n        EchoEnv.",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (rollout, Trajectory) in src/art/distributed/specs.py"
+  },
+  {
+   "file": "docs/src/content/docs/integrations/openenv-integration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "OpenEnv provides a standard for interacting with agentic execution environments via simple Gymnasium-style APIs, making it easy to create reproducible training scenarios for code generation, tool usage, and other complex tasks. Because ART is unopinionated about the shape of your environment and rol",
+   "canon": "capability:standard for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/proposals/backend-first-training-api.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Replace the current   API with a backend-first   API. This provides stronger type safety, eliminates the need for a generic config object, and allows each backend to define its own semantically meaningful parameters.",
+   "canon": "capability:stronger type",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/proposals/backend-first-training-api.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Replace the current   API with a backend-first   API. This provides stronger type safety, eliminates the need for a generic config object, and allows each backend to define its own semantically meaningful parameters.",
+   "canon": "capability:each backend",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/resources/models.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ART has wide support for models supported by vLLM. However, not all models support all features. For instance, if a model's chat template does not include tool call support, you won't be able to use tools with it natively. And if a model's architecture doesn't have support for LoRA layers, it won't ",
+   "canon": "capability:for models",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/src/content/docs/resources/models.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ART has wide support for models supported by vLLM. However, not all models support all features. For instance, if a model's chat template does not include tool call support, you won't be able to use tools with it natively. And if a model's architecture doesn't have support for LoRA layers, it won't ",
+   "canon": "capability:for lora",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 10986,
+ "size_kb": 110187,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1278,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

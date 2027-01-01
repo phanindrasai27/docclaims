@@ -1,0 +1,603 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "gunthercox/ChatterBot",
+  "n_docs": 40,
+  "n_units": 53,
+  "E1": 17,
+  "E2": 13,
+  "E3": 21,
+  "U": 2,
+  "checkable": 51,
+  "met": 30,
+  "met_share_of_checkable": 0.5882,
+  "uncheckable_share": 0.0377,
+  "by_type": {
+   "INSTALL": {
+    "E3": 7
+   },
+   "USAGE": {
+    "E2": 2,
+    "E1": 15
+   },
+   "LICENSE": {
+    "E2": 1
+   },
+   "CAPABILITY": {
+    "E2": 10,
+    "E3": 7
+   },
+   "OUTPUT": {
+    "E1": 2
+   },
+   "CLI": {
+    "E3": 1
+   },
+   "QUALITY": {
+    "U": 2
+   },
+   "CONFIG": {
+    "E3": 5
+   },
+   "COMPAT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": true,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 37,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\nfrom chatterbot.trainers import ChatterBotCorpusTrainer\n\nchatbot = ChatBot('Ron Obvious')\n\n# Create a new trainer for the chatbot\ntrainer = ChatterBotCorpusTrainer(chatbot)\n\n# Train the chatbot based on the english corpus\ntrainer.train(\"chatterbot.corpus.english\")\n\n# Get a response to an input statement\nchatbot.get_response(\"Hello, how are you today?\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ChatBot, get_response) in examples/specific_response_example.py"
+  },
+  {
+   "file": "README.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot.trainers import ChatterBotCorpusTrainer\n\n# Create a new trainer for the chatbot\ntrainer = ChatterBotCorpusTrainer(chatbot)\n\n# Train based on the english corpus\ntrainer.train(\"chatterbot.corpus.english\")\n\n# Train based on english greetings corpus\ntrainer.train(\"chatterbot.corpus.english.greetings\")\n\n# Train based on the english conversations corpus\ntrainer.train(\"chatterbot.corpus.english.conversations\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ChatterBotCorpusTrainer, train) in tests/test_benchmarks.py"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "LICENSE",
+   "text": "ChatterBot is licensed under the BSD 3-clause license.",
+   "canon": "license:bsd 3-clause",
+   "status": "E2",
+   "evidence": "LICENSE file matches claim (BSD)"
+  },
+  {
+   "file": "docs/chatterbot.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "1. Storage adapters - Provide an interface for ChatterBot to connect to various storage systems such as  _ or local file storage.",
+   "canon": "capability:interface for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/comparisons.rst",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\nfrom chatterbot.comparisons import LevenshteinDistance\n\nchatbot = ChatBot(\n    # ...\n    statement_comparison_function=LevenshteinDistance\n)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/conversations.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot supports the ability to have multiple concurrent conversations.",
+   "canon": "capability:the ability",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/corpus.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot's training module provides methods that allow you to export the",
+   "canon": "capability:methods that",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 29,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot.ext.django_chatterbot.abstract_models import (\n    AbstractBaseStatement,\n    AbstractBaseTag\n)\nfrom django.db import models\nfrom django.contrib.auth import get_user_model\n\nUser = get_user_model()\n\n\nclass CustomStatement(AbstractBaseStatement):\n    \"\"\"\n    Custom Statement model with user feedback tracking.\n    \"\"\"\n\n    # Add your custom fields\n    upvotes = models.IntegerField(default=0)\n    downvotes = models.IntegerField(default=0)\n    sentiment_score = models.FloatField(null=True, blank=True)\n    metadata = models.JSONField(default=dict, blank=True)\n\n    # Track which users interacted\n    upvoted_by = models.ManyToManyField(\n        User,\n        related_name='upvoted_statements',\n        blank=True\n    )\n\n    # Required: ManyToMany relationship to a Tag model\n    # (Can be a custom Tag model or the default)\n    tags = models.ManyToManyField(\n        'CustomTag',\n        related_name='statements',\n        blank=True\n    )\n\n    class Meta:\n        swappable = 'CHATTERBOT_STATEMENT_MODEL'\n        indexes = [\n            models.Index(fields=['upvotes']),\n            models.Index(fields=['sentiment_score']),\n        ]\n\n    # Custom properties and methods\n    @property\n    def score(self):\n        \"\"\"\n        Calculate net score.\n        \"\"\"\n        return self.upvotes - self.downvotes\n\n    def upvote(self, user):\n        \"\"\"\n        Record an upvote from a user.\n        \"\"\"\n        if not self.upvoted_by.filter(pk=user.pk).exists():\n            self.upvoted_by.add(user)\n            self.upvotes += 1\n            self.save()\n\n\nclass CustomTag(AbstractBaseTag):\n    \"\"\"\n    Custom Tag model with categorization.\n    \"\"\"\n\n    # Add your custom fields\n    category = models.CharField(max_length=64, blank=True)\n    is_active = models.BooleanField(default=True)\n    priority = models.IntegerField(default=0)\n\n    class Meta:\n        swappable = 'CHATTERBOT_TAG_MODEL'\n        ordering = ['-priority', 'name']\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 140,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Create migrations for your custom models\npython manage.py makemigrations myapp\n\n# Apply migrations\npython manage.py migrate\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 192,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\n# Bot with custom models\ncustom_bot = ChatBot(\n    'Custom Bot',\n    storage_adapter='chatterbot.storage.DjangoStorageAdapter',\n    statement_model='myapp.CustomStatement',\n    tag_model='myapp.CustomTag'\n)\n\n# Bot with default models\ndefault_bot = ChatBot(\n    'Default Bot',\n    storage_adapter='chatterbot.storage.DjangoStorageAdapter'\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 249,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot.ext.django_chatterbot.abstract_models import AbstractBaseStatement\nfrom django.db import models\nfrom django.contrib.auth import get_user_model\n\nUser = get_user_model()\n\nclass FeedbackStatement(AbstractBaseStatement):\n    \"\"\"\n    Statement with user feedback.\n    \"\"\"\n\n    helpful_count = models.IntegerField(default=0)\n    not_helpful_count = models.IntegerField(default=0)\n\n    rated_by = models.ManyToManyField(\n        User,\n        through='StatementRating',\n        related_name='rated_statements'\n    )\n\n    tags = models.ManyToManyField(\n        'Tag',\n        related_name='statements'\n    )\n\n    class Meta:\n        swappable = 'CHATTERBOT_STATEMENT_MODEL'\n\nclass StatementRating(models.Model):\n    \"\"\"\n    Track individual user ratings.\n    \"\"\"\n    user = models.ForeignKey(User, on_delete=models.CASCADE)\n    statement = models.ForeignKey(FeedbackStatement, on_delete=models.CASCADE)\n    is_helpful = models.BooleanField()\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    class Meta:\n        unique_together = ('user', 'statement')\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 436,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "ChatterBot automatically detects which Tag model to use by introspecting your Statement \nmodel's ``tags`` field. This means ``add_tags()`` will work correctly even when you \nspecify custom models via storage adapter kwargs instead of Django settings.\n",
+   "cmd": "ChatterBot automatically detects which Tag model to use by introspecting your Statement",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot provides abstract base classes that define the required fields and methods.",
+   "canon": "capability:abstract base",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/django/custom-models.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "2. **Set swappable in Meta** - Add  swappable = 'CHATTERBOT_STATEMENT_MODEL'  to enable model swapping.",
+   "canon": "capability:model swapping.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/django/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot has direct support for integration with Django's ORM.",
+   "canon": "capability:for integration",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/django/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "It is relatively easy to use ChatterBot within your Django application",
+   "canon": "quality:easy to use",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/django/settings.rst",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nbot = ChatBot(\n    'My Bot',\n    storage_adapter='chatterbot.storage.DjangoStorageAdapter',\n    statement_model='myapp.CustomStatement',\n    tag_model='myapp.CustomTag'\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/django/tutorial/django-rest-framework-tutorial/index.rst",
+   "line": 116,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n    \"count\": 1,\n    \"next\": null,\n    \"previous\": null,\n    \"results\": [\n        {\n            \"title\": \"Introduction\",\n            \"number\": 1\n        }\n    ]\n}\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/django/tutorial/django-rest-framework-tutorial/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "This is the second portion of ChatterBot's Django tutorial. These tutorial are intended to briefly introduce beginners to the basics of Django, Django REST Framework, and other related libraries that provide a powerful foundation of knowledge for developing Python applications. For a more comprehens",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/django/tutorial/writing-tests.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- We use Django REST framework's  APITestCase  class to write the test cases. This is preferred for API tests over Django's built-in  TestCase  classes because it provides additional features that are useful for testing APIs.",
+   "canon": "capability:additional features",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/django/views.rst",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"text\": \"My input statement\"}\n\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/encoding.rst",
+   "line": 69,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": ">>> print u'\\u0420\\u043e\\u0441\\u0441\\u0438\\u044f'\n\u0420\u043e\u0441\u0441\u0438\u044f\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/encoding.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "This test passes Python 3. It also verifies that",
+   "canon": "compat:python3",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/examples.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Support for large language models (LLMs) is in ChatterBot is still experimental",
+   "canon": "capability:for large",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Additionally, the machine-learning nature of ChatterBot allows an agent instance to improve",
+   "canon": "capability:agent instance",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 110,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nbot = ChatBot(\n    'My Bot',\n    logic_adapters=[\n        {\n            'import_path': 'chatterbot.logic.OllamaLogicAdapter',\n            'model': 'llama3.1',\n            'host': 'http://localhost:11434'\n        }\n    ]\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 198,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n\n # NOTE: This setup is for AMD GPUs\n ollama:\n     image: ollama/ollama:rocm\n     ports:\n     - \"11434:11434\"\n     volumes:\n     - ./.database/ollama:/root/.ollama\n     devices:\n     - /dev/kfd\n     - /dev/dri\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 236,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[dev]\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 251,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[dev] python-dotenv\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LLM integration, and to make it easy to add support for new LLMs as they",
+   "canon": "capability:for new",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* \u2610 Streaming response support across features in ChatterBot.",
+   "canon": "capability:across features",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/large-language-models.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot's experimental support for using Ollama LLMs can be tested using the following setup:",
+   "canon": "capability:for using",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/logic/create-a-logic-adapter.rst",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot.logic import LogicAdapter\n\n\nclass MyLogicAdapter(LogicAdapter):\n    def __init__(self, chatbot, **kwargs):\n        super().__init__(chatbot, **kwargs)\n\n    def can_process(self, statement):\n        return True\n\n    def process(self, input_statement, additional_response_selection_parameters):\n        import random\n\n        # Randomly select a confidence between 0 and 1\n        confidence = random.uniform(0, 1)\n\n        # For this example, we will just return the input as output\n        selected_statement = input_statement\n        selected_statement.confidence = confidence\n\n        return selected_statement\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/logic/create-a-logic-adapter.rst",
+   "line": 89,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "def can_process(self, statement):\n    \"\"\"\n    Return true if the input statement contains\n    'what' and 'is' and 'temperature'.\n    \"\"\"\n    words = ['what', 'is', 'temperature']\n    if all(x in statement.text.split() for x in words):\n        return True\n    else:\n        return False\n\ndef process(self, input_statement, additional_response_selection_parameters):\n    from chatterbot.conversation import Statement\n    import requests\n\n    # Make a request to the temperature API\n    response = requests.get('https://temperature.example.com/current?units=celsius')\n    data = response.json()\n\n    # Let's base the confidence value on if the request was successful\n    if response.status_code == 200:\n        confidence = 1\n    else:\n        confidence = 0\n\n    temperature = data.get('temperature', 'unavailable')\n\n    response_statement = Statement(text='The current temperature is {}'.format(temperature))\n    response_statement.confidence = confidence\n\n    return response_statement\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/logic/response-selection.rst",
+   "line": 49,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\nfrom chatterbot.response_selection import get_most_frequent_response\n\nchatbot = ChatBot(\n    # ...\n    response_selection_method=get_most_frequent_response\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/quickstart.rst",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\nchatbot = ChatBot(\"Ron Obvious\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/quickstart.rst",
+   "line": 39,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot.trainers import ListTrainer\n\nconversation = [\n    \"Hello\",\n    \"Hi there!\",\n    \"How are you doing?\",\n    \"I'm doing great.\",\n    \"That is good to hear\",\n    \"Thank you.\",\n    \"You're welcome.\"\n]\n\ntrainer = ListTrainer(chatbot)\n\ntrainer.train(conversation)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/setup.rst",
+   "line": 29,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[test]\n\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/setup.rst",
+   "line": 34,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[dev,test]\n\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/setup.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot offers two collections of optional dependencies:  dev  and  test . Neither of these are required for all ChatterBot use cases, but both provide full support for additional features. The  dev  collection includes dependencies such as  pymongo , and  pint  (which are useful for working on v",
+   "canon": "capability:two collections",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/setup.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ChatterBot offers two collections of optional dependencies:  dev  and  test . Neither of these are required for all ChatterBot use cases, but both provide full support for additional features. The  dev  collection includes dependencies such as  pymongo , and  pint  (which are useful for working on v",
+   "canon": "capability:support for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/storage/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Storage adapters provide an interface that allows ChatterBot",
+   "canon": "capability:interface that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/storage/mongodb.rst",
+   "line": 15,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[mongodb]\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/storage/mongodb.rst",
+   "line": 21,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  mongo:\n    # Use the latest stable version of the mongo image\n    image: mongo:8.0\n    # Expose the default MongoDB port\n    ports:\n      - \"27017:27017\"\n    # Persist the MongoDB data\n    volumes:\n      - ./.database/mongodb/db:/data/db\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/storage/mongodb.rst",
+   "line": 63,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nbot = ChatBot(\n    'MyBot',\n    storage_adapter='chatterbot.storage.MongoDatabaseAdapter',\n    database_uri='mongodb://USERNAME:PASSWORD@my-cluster.us-east-1.docdb.amazonaws.com:27017/?ssl=true&replicaSet=rs0&readPreference=secondaryPreferred',\n    mongodb_client_kwargs={\n        'tlsCAFile': 'global-bundle.pem'  # Path to your certificate file\n    }\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/storage/mongodb.rst",
+   "line": 81,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nbot = ChatBot(\n    'MyBot',\n    storage_adapter='chatterbot.storage.MongoDatabaseAdapter',\n    database_uri='mongodb+srv://USERNAME:PASSWORD@cluster.mongodb.net/?retryWrites=true&w=majority',\n    mongodb_client_kwargs={\n        'tls': True,\n        'tlsAllowInvalidCertificates': False  # Use True only for testing\n    }\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/storage/mongodb.rst",
+   "line": 100,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nbot = ChatBot(\n    'MyBot',\n    storage_adapter='chatterbot.storage.MongoDatabaseAdapter',\n    database_uri='mongodb://localhost:27017/chatterbot-database?ssl=true',\n    mongodb_client_kwargs={\n        'tlsCAFile': '/path/to/ca.pem',\n        'tlsCertificateKeyFile': '/path/to/client.pem',\n        'tlsAllowInvalidCertificates': False\n    }\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/storage/redis.rst",
+   "line": 63,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install chatterbot[redis]\n",
+   "cmd": "pip install chatterbot (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/storage/redis.rst",
+   "line": 70,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  redis:\n    # Use the latest version of the redis-stack image\n    image: redis/redis-stack-server:latest\n    # Expose the default Redis port\n    ports:\n      - \"6379:6379\"\n    # Persist the Redis data\n    volumes:\n      - ./.database/redis/:/data\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/storage/redis.rst",
+   "line": 97,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from chatterbot import ChatBot\n\nchatbot = ChatBot(\n      'Redis Bot',\n      storage_adapter='chatterbot.storage.RedisVectorStorageAdapter',\n      # Optional: Override the default Redis URI\n      # database_uri='redis://localhost:6379/0'\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/storage/redis.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The  RedisVectorStorageAdapter  enables semantic similarity search for ChatterBot using Redis\u00ae as a :term: .",
+   "canon": "capability:semantic similarity",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/storage/redis.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To use the  RedisVectorStorageAdapter  you will need to provide the following argument when configuring your ChatterBot instance:",
+   "canon": "capability:the following",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 14533,
+ "size_kb": 8645,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 267,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

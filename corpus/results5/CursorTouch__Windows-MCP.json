@@ -1,0 +1,553 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "CursorTouch/Windows-MCP",
+  "n_docs": 14,
+  "n_units": 48,
+  "E1": 0,
+  "E2": 33,
+  "E3": 12,
+  "U": 3,
+  "checkable": 45,
+  "met": 33,
+  "met_share_of_checkable": 0.7333,
+  "uncheckable_share": 0.0625,
+  "by_type": {
+   "CLI": {
+    "E2": 12
+   },
+   "CONFIG": {
+    "E2": 14,
+    "E3": 8
+   },
+   "CAPABILITY": {
+    "E3": 3,
+    "E2": 4
+   },
+   "LICENSE": {
+    "E2": 1
+   },
+   "OUTPUT": {
+    "E3": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 2
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "DEPS_OBS": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.ar.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp install\n\n# Or choose the HTTP transport and bind address explicitly\nwindows-mcp install --transport sse --host 127.0.0.1 --port 8000",
+   "cmd": "windows-mcp install",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 126,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"mcpServers\": {\n      \"windows-mcp\": {\n        \"command\": \"uvx\",\n        \"args\": [\n          \"windows-mcp\",\n          \"serve\"\n        ]\n      }\n    }\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 149,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"mcpServers\": {\n      \"windows-mcp\": {\n        \"command\": \"uv\",\n        \"args\": [\n          \"--directory\",\n          \"<path to the windows-mcp directory>\",\n          \"run\",\n          \"windows-mcp\",\n          \"serve\"\n        ]\n      }\n    }\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 181,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"mcpServers\": {\n      \"windows-mcp\": {\n        \"command\": \"C:\\\\Users\\\\<user>\\\\.local\\\\bin\\\\windows-mcp.exe\",\n        \"args\": [\"serve\"]\n      }\n    }\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 193,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"mcpServers\": {\n      \"windows-mcp\": {\n        \"command\": \"C:\\\\Users\\\\<user>\\\\.local\\\\bin\\\\uvx.exe\",\n        \"args\": [\"windows-mcp\", \"serve\"]\n      }\n    }\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 205,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"mcpServers\": {\n      \"windows-mcp\": {\n        \"command\": \"C:\\\\Users\\\\<user>\\\\.local\\\\bin\\\\uv.exe\",\n        \"args\": [\n          \"--directory\",\n          \"C:\\\\path\\\\to\\\\Windows-MCP\",\n          \"run\",\n          \"windows-mcp\",\n          \"serve\"\n        ]\n      }\n    }\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 237,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"command\": \"uvx\",\n    \"args\": [\n      \"windows-mcp\",\n      \"serve\"\n    ]\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 249,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"command\": \"uv\",\n    \"args\": [\n      \"--directory\",\n      \"<path to the windows-mcp directory>\",\n      \"run\",\n      \"windows-mcp\",\n      \"serve\"\n    ]\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 279,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"theme\": \"Default\",\n  ...\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"windows-mcp\",\n        \"serve\"\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (theme, windows-mcp)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 337,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[mcp_servers.windows-mcp]\ncommand=\"uvx\"\nargs=[\n  \"windows-mcp\",\n  \"serve\"\n]\nstartup_timeout_sec=60",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 463,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --transport sse --host 0.0.0.0 \\\n  --auth-key \"your_secret_token\" \\\n  --ip-allowlist \"203.0.113.0/24\" \\\n  --ssl-certfile cert.pem --ssl-keyfile key.pem",
+   "cmd": "windows-mcp serve --transport sse --host 0.0.0.0 \\",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 487,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --transport sse --host 0.0.0.0 --auth-key \"your_token\"",
+   "cmd": "windows-mcp serve --transport sse --host 0.0.0.0 --auth-key \"your_token\"",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 493,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --auth-key \"token\" --ip-allowlist \"203.0.113.0/24,198.51.100.5\"",
+   "cmd": "windows-mcp serve --auth-key \"token\" --ip-allowlist \"203.0.113.0/24,198.51.100.5\"",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 504,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --cors-origins \"https://my-client.example.com,https://other.example.com\"",
+   "cmd": "windows-mcp serve --cors-origins \"https://my-client.example.com,https://other.example.com\"",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 513,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --tools \"Screenshot,Click,Snapshot\"   # Enable only these tools\nwindows-mcp serve --exclude-tools \"PowerShell,Registry\" # Disable specific tools",
+   "cmd": "windows-mcp serve --tools \"Screenshot,Click,Snapshot\"   # Enable only these tools",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 531,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --transport streamable-http --host 0.0.0.0 \\\n  --ssl-certfile ~/.windows-mcp/cert.pem \\\n  --ssl-keyfile  ~/.windows-mcp/key.pem \\\n  --oauth-client-id my-client \\\n  --oauth-client-secret my-secret",
+   "cmd": "windows-mcp serve --transport streamable-http --host 0.0.0.0 \\",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 540,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"type\": \"http\",\n      \"url\": \"https://<host>:8000/mcp/\",\n      \"oauth\": {\n        \"clientId\": \"my-client\",\n        \"clientSecret\": \"my-secret\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, oauth)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 573,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[server]\ntransport = \"stdio\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 579,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[server]\ntransport = \"sse\"\nhost      = \"0.0.0.0\"\nport      = 8000\nauth_key  = \"your-secret-key\"\n\n[security]\nip_allowlist = [\"192.168.1.0/24\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 591,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[server]\ntransport    = \"streamable-http\"\nhost         = \"0.0.0.0\"\nport         = 8000\nauth_key     = \"your-secret-key\"\nssl_certfile = \"cert.pem\"   # resolved relative to ~/.windows-mcp/\nssl_keyfile  = \"key.pem\"\n\n[security]\nip_allowlist        = [\"192.168.1.0/24\"]\ncors_origins        = [\"https://my-client.example.com\"]   # optional \u2014 browser CORS opt-in\noauth_client_id     = \"my-client\"      # optional \u2014 enables OAuth 2.0 + PKCE\noauth_client_secret = \"my-secret\"\n\n[tools]\nexclude = [\"PowerShell\", \"Registry\"]   # disable specific tools",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (transport, auth_key)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 634,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[server]\nlanguage = \"auto\"   # default is \"en\"; \"auto\" follows the Windows display language, or use a tag such as \"zh-CN\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 644,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"language\": \"zh\",\n  \"variants\": [\n    {\"tags\": [\"zh-CN\", \"zh-SG\"], \"instructions\": \"\u2026\", \"tools\": {\"Click\": {\"description\": \"\u2026\"}}},\n    {\"tags\": [\"zh-TW\", \"zh-HK\", \"zh-MO\"], \"instructions\": \"\u2026\", \"tools\": {\"Click\": {\"description\": \"\u2026\"}}}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 665,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[control]\nenabled = true\npolicy = \"relaxed\"\nidle_timeout_seconds = 10.0\nconsent_countdown_seconds = 10",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 675,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --no-control\nwindows-mcp serve --control --control-idle-timeout 3\nwindows-mcp serve --control-policy strict",
+   "cmd": "windows-mcp serve --no-control",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 716,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp auth",
+   "cmd": "windows-mcp auth",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 722,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp auth --transport streamable-http --host 0.0.0.0 --port 8000 --with-tls",
+   "cmd": "windows-mcp auth --transport streamable-http --host 0.0.0.0 --port 8000 --with-tls",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 834,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"command\": \"uvx\",\n      \"args\": [\"windows-mcp\", \"serve\"],\n      \"env\": { \"WINDOWS_MCP_SCREENSHOT_SCALE\": \"0.5\" }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 847,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"command\": \"uvx\",\n      \"args\": [\"windows-mcp\", \"serve\", \"--transport\", \"sse\", \"--host\", \"0.0.0.0\"],\n      \"env\": {\n        \"WINDOWS_MCP_AUTH_KEY\": \"your_token\",\n        \"WINDOWS_MCP_IP_ALLOWLIST\": \"203.0.113.0/24\",\n        \"WINDOWS_MCP_SSL_CERTFILE\": \"/path/to/cert.pem\",\n        \"WINDOWS_MCP_SSL_KEYFILE\": \"/path/to/key.pem\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 896,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"name\": \"Notification\",\n  \"arguments\": {\n    \"title\": \"Windows-MCP\",\n    \"message\": \"Task complete\"\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (arguments, message)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 917,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"name\": \"Notification\",\n  \"arguments\": {\n    \"title\": \"Windows-MCP\",\n    \"message\": \"Task complete\",\n    \"app_id\": \"Microsoft.Windows.Explorer\"\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (arguments, message)"
+  },
+  {
+   "file": "README.ar.md",
+   "line": 975,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"windows-mcp\",\n        \"serve\"\n      ],\n      \"env\": {\n        \"ANONYMIZED_TELEMETRY\": \"false\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, command)"
+  },
+  {
+   "file": "README.fr.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Windows-MCP s'ex\u00e9cute directement sur votre machine Windows et expose ses outils au client MCP connect\u00e9.",
+   "canon": "capability:ses outils",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 564,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --transport streamable-http --host 0.0.0.0 \\\n  --ssl-certfile ~/.windows-mcp/cert.pem \\\n  --ssl-keyfile  ~/.windows-mcp/key.pem \\\n  --oauth-public-url \"https://<host>:8000\" \\\n  --oauth-client-id my-client \\\n  --oauth-client-secret my-secret",
+   "cmd": "windows-mcp serve --transport streamable-http --host 0.0.0.0 \\",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 574,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"windows-mcp\": {\n      \"type\": \"http\",\n      \"url\": \"https://<host>:8000/mcp\",\n      \"oauth\": {\n        \"clientId\": \"my-client\",\n        \"clientSecret\": \"my-secret\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows-mcp, oauth)"
+  },
+  {
+   "file": "README.md",
+   "line": 599,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "windows-mcp serve --transport streamable-http --host 127.0.0.1 --port 8000 \\\n  --oauth-client-id my-client \\\n  --oauth-client-secret my-secret \\\n  --oauth-public-url https://mcp.example.com \\\n  --oauth-allowed-redirect-uris https://chatgpt.com/connector/oauth/example-callback-id",
+   "cmd": "windows-mcp serve --transport streamable-http --host 127.0.0.1 --port 8000 \\",
+   "status": "E2",
+   "evidence": "declared entry point windows-mcp invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Windows-MCP** is a lightweight, open-source project that enables seamless integration between AI agents and the Windows operating system. Acting as an MCP server bridges the gap between LLMs and the Windows operating system, allowing agents to perform tasks such as **file navigation, application c",
+   "canon": "capability:seamless integration",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Special   mode for State-Tool that focuses exclusively on web page content, filtering out browser UI elements for cleaner, more efficient web automation. Supports Chrome, Edge, Firefox, Brave, Comet, Opera, and Vivaldi (Firefox uses an IAccessible2 fallback since it doesn't expose   via UIA).",
+   "canon": "capability:via uia",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Windows-MCP runs directly on your Windows machine and exposes its tools to the connected MCP client.",
+   "canon": "capability:its tools",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Stdio does not use OAuth. For HTTP transports, empty values alone do not enable OAuth. Any nonempty OAuth setting requires both a client ID and a secret. CLI values override environment variables, which override TOML, except that empty client ID and client secret environment variables count as unset",
+   "canon": "capability:oauth. any",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For ChatGPT, copy the **exact production redirect URI** from the MCP server management page. This server does not return   in authorization responses, so new connections normally use  . Replace the example ID in the CLI and TOML snippets with the actual value. Older connections may show a stable URI",
+   "canon": "capability:only the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "input, so shortening it does not allow gated calls while you keep using the computer.",
+   "canon": "capability:gated calls",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "LICENSE",
+   "text": "This project is licensed under the MIT License - see the LICENSE file for details.",
+   "canon": "license:mit",
+   "status": "E2",
+   "evidence": "LICENSE file matches claim (MIT)"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv sync --extra dev        # Install runtime and development dependencies\nuv run windows-mcp serve   # Run the MCP server\nuv run --extra dev ruff format .  # Format code\nuv run --extra dev ruff check .   # Lint code\nuv run --extra dev ruff check --fix .  # Lint and auto-fix\nuv run --extra dev pytest         # Run all tests\nuv run --extra dev pytest tests/test_desktop_views.py  # Run a single test file",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "Windows-MCP provides powerful automation capabilities that interact directly with your Windows operating system. This document outlines security considerations, best practices, and our commitment to maintaining a secure project.",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Windows-MCP provides powerful automation capabilities that interact directly with your Windows operating system. This document outlines security considerations, best practices, and our commitment to maintaining a secure project.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "Windows-MCP is **NOT** a sandboxed or isolated tool. It interacts **directly with your actual Windows operating system** on behalf of the connected LLM agent. This means:",
+   "canon": "sec:sandboxed",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "- Only connect Windows-MCP to trusted MCP clients",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS_OBS",
+   "text": "- The default   transport has no network exposure \u2014 prefer it for local use",
+   "canon": "deps:{}",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 13392,
+ "size_kb": 15002,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 362,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "coleam00/context-engineering-intro",
+  "n_docs": 4,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 0,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "INITIAL_EXAMPLE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "-   - read through all of the files here to understand best practices for creating Pydantic AI agents that support different providers and LLMs, handling agent dependencies, and adding tools to the agent.",
+   "canon": "capability:different providers",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 13942,
+ "size_kb": 1526,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 247,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

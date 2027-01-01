@@ -1,0 +1,117 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "usekaneo/kaneo",
+  "n_docs": 6,
+  "n_units": 6,
+  "E1": 0,
+  "E2": 1,
+  "E3": 3,
+  "U": 2,
+  "checkable": 4,
+  "met": 1,
+  "met_share_of_checkable": 0.25,
+  "uncheckable_share": 0.3333,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 2
+   },
+   "CONFIG": {
+    "E2": 1,
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Kaneo is open source. If you find it useful, consider sponsoring the project to help support ongoing development.",
+   "canon": "capability:ongoing development.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "ENVIRONMENT_SETUP.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "KANEO_CLIENT_URL=http://localhost:5173\nKANEO_API_URL=http://localhost:1337\nDATABASE_URL=postgresql://kaneo:YOUR_LOCAL_PASSWORD@localhost:5432/kaneo\nAUTH_SECRET=REPLACE_WITH_A_RANDOM_SECRET",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (KANEO_CLIENT_URL, KANEO_API_URL)"
+  },
+  {
+   "file": "ENVIRONMENT_SETUP.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# apps/web/.env.local\nVITE_API_URL=http://localhost:1337",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "ENVIRONMENT_SETUP.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Generate the authentication secret with  . Keep it stable between runs. It protects authentication.",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "ENVIRONMENT_SETUP.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "- **Private-network connections:**   permits internal ntfy, Gotify, webhook, Gitea, GitLab, custom Telegram Bot API server, and import source (PLANKA, Plane, Kaneo) destinations. Only enable it on a trusted deployment.",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "ENVIRONMENT_SETUP.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Sentry:**   enables API reporting. A browser build reads  ; the current container renderer does not substitute   at runtime. Leave reporting unset if you do not need it.",
+   "canon": "capability:api reporting.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 10214,
+ "size_kb": 127566,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 6081,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

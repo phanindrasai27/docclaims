@@ -1,0 +1,1160 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "prompt-toolkit/python-prompt-toolkit",
+  "n_docs": 28,
+  "n_units": 110,
+  "E1": 104,
+  "E2": 1,
+  "E3": 3,
+  "U": 2,
+  "checkable": 108,
+  "met": 105,
+  "met_share_of_checkable": 0.9722,
+  "uncheckable_share": 0.0182,
+  "by_type": {
+   "INSTALL": {
+    "E3": 2
+   },
+   "USAGE": {
+    "E2": 1,
+    "E1": 104
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": true,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.rst",
+   "line": 59,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install prompt_toolkit\n",
+   "cmd": "pip install prompt_toolkit (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.rst",
+   "line": 65,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "conda install -c https://conda.anaconda.org/conda-forge prompt_toolkit\n\n",
+   "cmd": "conda install -c https://conda.anaconda.org/conda-forge prompt_toolkit (conda)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.rst",
+   "line": 89,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nif __name__ == '__main__':\n    answer = prompt('Give me some input: ')\n    print('You said: %s' % answer)\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (prompt) in tests/test_vt100_output.py"
+  },
+  {
+   "file": "README.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": " prompt_toolkit  *is a library for building powerful interactive command line applications in Python.*",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/index.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "(Python 2.6 - 3.x is supported in prompt_toolkit 2.0; not 3.0).",
+   "canon": "compat:python2.6",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/pages/advanced_topics/asyncio.rst",
+   "line": 17,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application import Application\n\nasync def main():\n    # Define application.\n    application = Application(\n        ...\n    )\n\n    result = await application.run_async()\n    print(result)\n\nasyncio.get_event_loop().run_until_complete(main())",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/filters.rst",
+   "line": 40,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application.current import get_app\nfrom prompt_toolkit.filters import Condition\n\nis_searching = Condition(lambda: get_app().is_searching)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/filters.rst",
+   "line": 49,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application.current import get_app\nfrom prompt_toolkit.filters import Condition\n\n@Condition\ndef is_searching():\n    return get_app().is_searching\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/filters.rst",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.key_binding import KeyBindings\n\nkb = KeyBindings()\n\n@kb.add('c-t', filter=is_searching)\ndef _(event):\n    # Do, something, but only when searching.\n    pass\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/filters.rst",
+   "line": 126,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.key_binding import KeyBindings\nfrom prompt_toolkit.filters import has_selection, has_selection\n\nkb = KeyBindings()\n\n@kb.add('c-t', filter=~is_searching)\ndef _(event):\n    \" Do something, but not while searching. \"\n    pass\n\n@kb.add('c-t', filter=has_search | has_selection)\ndef _(event):\n    \" Do something, but only when searching or when there is a selection. \"\n    pass\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/filters.rst",
+   "line": 160,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.filters.utils import to_filter\n\n# In each of the following three examples, 'f' will be a `Filter`\n# instance.\nf = to_filter(True)\nf = to_filter(False)\nf = to_filter(Condition(lambda: True))\nf = to_filter(has_search | has_selection)",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/input_hooks.rst",
+   "line": 22,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.eventloop.inputhook import set_eventloop_with_inputhook\n\ndef inputhook(inputhook_context):\n    # At this point, we run the other loop. This loop is supposed to run\n    # until either `inputhook_context.fileno` becomes ready for reading or\n    # `inputhook_context.input_is_ready()` returns True.\n\n    # A good way is to register this file descriptor in this other event\n    # loop with a callback that stops this loop when this FD becomes ready.\n    # There is no need to actually read anything from the FD.\n\n    while True:\n        ...\n\nset_eventloop_with_inputhook(inputhook)\n\n# Any asyncio code at this point will now use this new loop, with input\n# hook installed.",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/key_bindings.rst",
+   "line": 13,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.key_binding import KeyBindings\n\nbindings = KeyBindings()\n\n@bindings.add('a')\ndef _(event):\n    \" Do something if 'a' has been pressed. \"\n    ...\n\n\n@bindings.add('c-t')\ndef _(event):\n    \" Do something if Control-T has been pressed. \"\n    ...\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/key_bindings.rst",
+   "line": 197,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.filters import Condition\n\n@Condition\ndef is_active():\n    \" Only activate key binding on the second half of each minute. \"\n    return datetime.datetime.now().second > 30\n\n@bindings.add('c-t', filter=is_active)\ndef _(event):\n    # ...\n    pass\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/key_bindings.rst",
+   "line": 221,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.key_binding import ConditionalKeyBindings\n\n@Condition\ndef is_active():\n    \" Only activate key binding on the second half of each minute. \"\n    return datetime.datetime.now().second > 30\n\n bindings = ConditionalKeyBindings(\n     key_bindings=my_bindings,\n     filter=is_active)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/key_bindings.rst",
+   "line": 247,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.key_binding import merge_key_bindings\n\nbindings = merge_key_bindings([\n    bindings1,\n    bindings2,\n])\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/key_bindings.rst",
+   "line": 290,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application import in_terminal\n\n@bindings.add('x')\nasync def print_hello(event):\n    \"\"\"\n    Pressing 'x' will print 5 times \"hello\" in the background above the\n    prompt.\n    \"\"\"\n    for i in range(5):\n        # Print hello above the current prompt.\n        async with in_terminal():\n            print('hello')\n\n        # Sleep, but allow further input editing in the meantime.\n        await asyncio.sleep(1)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/rendering_flow.rst",
+   "line": 22,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.enums import DEFAULT_BUFFER\nfrom prompt_toolkit.layout.containers import Window\nfrom prompt_toolkit.layout.controls import BufferControl\nfrom prompt_toolkit.buffer import Buffer\n\nb = Buffer(name=DEFAULT_BUFFER)\nWindow(content=BufferControl(buffer=b))\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 92,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.layout import VSplit, Window\nfrom prompt_toolkit.styles import Style\n\nlayout = VSplit([\n    Window(BufferControl(...), style='class:left'),\n    HSplit([\n        Window(BufferControl(...), style='class:top'),\n        Window(BufferControl(...), style='class:bottom'),\n    ], style='class:right')\n])\n\nstyle = Style([\n     ('left', 'bg:ansired'),\n     ('top', 'fg:#00aaaa'),\n     ('bottom', 'underline bold'),\n ])\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 210,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.styles import Style\n\nstyle = Style.from_dict({\n     'header body left.text': 'underline',\n})\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 226,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.styles.pygments import style_from_pygments_cls\nfrom pygments.styles import get_style_by_name\n\nstyle = style_from_pygments_cls(get_style_by_name('monokai'))\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 240,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.styles import merge_styles\n\nstyle = merge_styles([\n    style1,\n    style2,\n    style3\n])\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 287,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.output.color_depth import ColorDepth\n\napp = Application(\n    color_depth=ColorDepth.ANSI_COLORS_ONLY,\n    # ...\n)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/styling.rst",
+   "line": 310,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.styles import AdjustBrightnessStyleTransformation\n\napp = Application(\n    style_transformation=AdjustBrightnessStyleTransformation(\n        min_brightness=0.5,  # Increase the minimum brightness.\n        max_brightness=1.0,\n    )\n    # ...\n)",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/unit_testing.rst",
+   "line": 45,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import PromptSession\nfrom prompt_toolkit.input import create_pipe_input\nfrom prompt_toolkit.output import DummyOutput\n\ndef test_prompt_session():\n    with create_pipe_input() as inp:\n        inp.send_text(\"hello\\n\")\n        session = PromptSession(\n            input=inp,\n            output=DummyOutput(),\n        )\n\n        result = session.prompt()\n\n    assert result == \"hello\"\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/unit_testing.rst",
+   "line": 86,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application import create_app_session\nfrom prompt_toolkit.shortcuts import print_formatted_text\nfrom prompt_toolkit.output import DummyOutput\n\ndef test_something():\n    with create_app_session(output=DummyOutput()):\n        ...\n        print_formatted_text('Hello world')\n        ...\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/unit_testing.rst",
+   "line": 106,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import pytest\nfrom prompt_toolkit.application import create_app_session\nfrom prompt_toolkit.input import create_pipe_input\nfrom prompt_toolkit.output import DummyOutput\n\n@pytest.fixture(autouse=True, scope=\"function\")\ndef mock_input():\n    with create_pipe_input() as pipe_input:\n        with create_app_session(input=pipe_input, output=DummyOutput()):\n            yield pipe_input\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/advanced_topics/unit_testing.rst",
+   "line": 126,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application import create_app_session\n\n@fixture(autouse=True, scope=\"function\")\ndef _pt_app_session()\n    with create_app_session():\n        yield\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_a_choice.rst",
+   "line": 11,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import choice\n\nresult = choice(\n    message=\"Please choose a dish:\",\n    options=[\n        (\"pizza\", \"Pizza with mushrooms\"),\n        (\"salad\", \"Salad with tomatoes\"),\n        (\"sushi\", \"Sushi\"),\n    ],\n    default=\"salad\",\n)\nprint(f\"You have chosen: {result}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_a_choice.rst",
+   "line": 38,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.formatted_text import HTML\nfrom prompt_toolkit.shortcuts import choice\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict(\n    {\n        \"input-selection\": \"fg:#ff0000\",\n        \"number\": \"fg:#884444 bold\",\n        \"selected-option\": \"underline\",\n    }\n)\n\nresult = choice(\n    message=HTML(\"<u>Please select a dish</u>:\"),\n    options=[\n        (\"pizza\", \"Pizza with mushrooms\"),\n        (\n            \"salad\",\n            HTML(\"<ansigreen>Salad</ansigreen> with <ansired>tomatoes</ansired>\"),\n        ),\n        (\"sushi\", \"Sushi\"),\n    ],\n    style=style,\n)\nprint(f\"You have chosen: {result}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_a_choice.rst",
+   "line": 78,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import choice\nfrom prompt_toolkit.filters import is_done\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict(\n    {\n        \"frame.border\": \"#884444\",\n        \"selected-option\": \"bold\",\n    }\n)\nresult = choice(\n    message=\"Please select a dish:\",\n    options=[\n        (\"pizza\", \"Pizza with mushrooms\"),\n        (\"salad\", \"Salad with tomatoes\"),\n        (\"sushi\", \"Sushi\"),\n    ],\n    style=style,\n    show_frame=~is_done,\n)\nprint(f\"You have chosen: {result}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_a_choice.rst",
+   "line": 114,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.filters import is_done\nfrom prompt_toolkit.formatted_text import HTML\nfrom prompt_toolkit.shortcuts import choice\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict(\n    {\n        \"frame.border\": \"#ff4444\",\n        \"selected-option\": \"bold\",\n        # ('noreverse' because the default toolbar style uses 'reverse')\n        \"bottom-toolbar\": \"#ffffff bg:#333333 noreverse\",\n    }\n)\n\nresult = choice(\n    message=HTML(\"<u>Please select a dish</u>:\"),\n    options=[\n        (\"pizza\", \"Pizza with mushrooms\"),\n        (\"salad\", \"Salad with tomatoes\"),\n        (\"sushi\", \"Sushi\"),\n    ],\n    style=style,\n    bottom_toolbar=HTML(\n        \" Press <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept.\"\n    ),\n    show_frame=~is_done,\n)\nprint(f\"You have chosen: {result}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\ntext = prompt(\"Give me some input: \")\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 47,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\n\n# Create prompt object.\nsession = PromptSession()\n\n# Do multiple input calls.\ntext1 = session.prompt()\ntext2 = session.prompt()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 82,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pygments.lexers.html import HtmlLexer\nfrom prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.lexers import PygmentsLexer\n\ntext = prompt(\"Enter HTML: \", lexer=PygmentsLexer(HtmlLexer))\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 97,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pygments.lexers.html import HtmlLexer\nfrom pygments.styles import get_style_by_name\nfrom prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom prompt_toolkit.styles.pygments import style_from_pygments_cls\n\nstyle = style_from_pygments_cls(get_style_by_name(\"monokai\"))\ntext = prompt(\n    \"Enter HTML: \",\n    lexer=PygmentsLexer(HtmlLexer),\n    style=style,\n    include_default_pygments_style=False\n)\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 130,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pygments.lexers.html import HtmlLexer\nfrom prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.styles import Style\nfrom prompt_toolkit.lexers import PygmentsLexer\n\nour_style = Style.from_dict({\n    \"pygments.comment\": \"#888888 bold\",\n    \"pygments.keyword\": \"#ff88ff bold\",\n})\n\ntext = prompt(\n    \"Enter HTML: \",\n    lexer=PygmentsLexer(HtmlLexer),\n    style=our_style\n)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 170,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.styles import style_from_pygments_cls\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom pygments.styles.tango import TangoStyle\nfrom pygments.lexers.html import HtmlLexer\n\ntango_style = style_from_pygments_cls(TangoStyle)\n\ntext = prompt(\n    \"Enter HTML: \",\n    lexer=PygmentsLexer(HtmlLexer),\n    style=tango_style\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 188,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.styles import Style, style_from_pygments_cls, merge_styles\nfrom prompt_toolkit.lexers import PygmentsLexer\n\nfrom pygments.styles.tango import TangoStyle\nfrom pygments.lexers.html import HtmlLexer\n\nour_style = merge_styles([\n    style_from_pygments_cls(TangoStyle),\n    Style.from_dict({\n        \"pygments.comment\": \"#888888 bold\",\n        \"pygments.keyword\": \"#ff88ff bold\",\n    })\n])\n\ntext = prompt(\n    \"Enter HTML: \",\n    lexer=PygmentsLexer(HtmlLexer),\n    style=our_style\n)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 220,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import prompt\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict({\n    # User input (default text).\n    \"\":          \"#ff0066\",\n\n    # Prompt.\n    \"username\": \"#884444\",\n    \"at\":       \"#00aa00\",\n    \"colon\":    \"#0000aa\",\n    \"pound\":    \"#00aa00\",\n    \"host\":     \"#00ffff bg:#444400\",\n    \"path\":     \"ansicyan underline\",\n})\n\nmessage = [\n    (\"class:username\", \"john\"),\n    (\"class:at\",       \"@\"),\n    (\"class:host\",     \"localhost\"),\n    (\"class:colon\",    \":\"),\n    (\"class:path\",     \"/user/john\"),\n    (\"class:pound\",    \"# \"),\n]\n\ntext = prompt(message, style=style)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 259,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.output import ColorDepth\n\ntext = prompt(message, style=style, color_depth=ColorDepth.TRUE_COLOR)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 274,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.completion import WordCompleter\n\nhtml_completer = WordCompleter([\"<html>\", \"<body>\", \"<head>\", \"<title>\"])\ntext = prompt(\"Enter HTML: \", completer=html_completer)\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 308,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.completion import NestedCompleter\n\ncompleter = NestedCompleter.from_nested_dict({\n    \"show\": {\n        \"version\": None,\n        \"clock\": None,\n        \"ip\": {\n            \"interface\": {\"brief\"}\n        }\n    },\n    \"exit\": None,\n})\n\ntext = prompt(\"# \", completer=completer)\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 338,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.completion import Completer, Completion\n\nclass MyCustomCompleter(Completer):\n    def get_completions(self, document, complete_event):\n        yield Completion(\"completion\", start_position=0)\n\ntext = prompt(\"> \", completer=MyCustomCompleter())\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 369,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.completion import Completer, Completion\n\nclass MyCustomCompleter(Completer):\n    def get_completions(self, document, complete_event):\n        # Display this completion, black on yellow.\n        yield Completion(\n            \"completion1\",\n            start_position=0,\n            style=\"bg:ansiyellow fg:ansiblack\"\n        )\n\n        # Underline completion.\n        yield Completion(\n            \"completion2\",\n            start_position=0,\n            style=\"underline\"\n        )\n\n        # Specify class name, which will be looked up in the style sheet.\n        yield Completion(\n            \"completion3\",\n            start_position=0,\n            style=\"class:special-completion\"\n        )\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 405,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.completion import Completer, Completion\nfrom prompt_toolkit.formatted_text import HTML\n\nclass MyCustomCompleter(Completer):\n    def get_completions(self, document, complete_event):\n        yield Completion(\n            \"completion1\",\n            start_position=0,\n            display=HTML(\"<b>completion</b><ansired>1</ansired>\"),\n            style=\"bg:ansiyellow\"\n        )\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 483,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.validation import Validator, ValidationError\nfrom prompt_toolkit import prompt\n\nclass NumberValidator(Validator):\n    def validate(self, document):\n        text = document.text\n\n        if text and not text.isdigit():\n            i = 0\n\n            # Get index of first non numeric character.\n            # We want to move the cursor here.\n            for i, c in enumerate(text):\n                if not c.isdigit():\n                    break\n\n            raise ValidationError(\n                message=\"This input contains non-numeric characters\",\n                cursor_position=i\n            )\n\nnumber = int(prompt(\"Give a number: \", validator=NumberValidator()))\nprint(f\"You said: {number}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 535,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.validation import Validator\nfrom prompt_toolkit import prompt\n\ndef is_number(text):\n    return text.isdigit()\n\nvalidator = Validator.from_callable(\n    is_number,\n    error_message=\"This input contains non-numeric characters\",\n    move_cursor_to_end=True\n)\n\nnumber = int(prompt(\"Give a number: \", validator=validator))\nprint(f\"You said: {number}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 571,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\n\nsession = PromptSession()\n\nwhile True:\n    session.prompt()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 586,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.history import FileHistory\n\nsession = PromptSession(history=FileHistory(\"~/.myhistory\"))\n\nwhile True:\n    session.prompt()\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 617,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.history import InMemoryHistory\nfrom prompt_toolkit.auto_suggest import AutoSuggestFromHistory\n\nsession = PromptSession()\n\nwhile True:\n    text = session.prompt(\"> \", auto_suggest=AutoSuggestFromHistory())\n    print(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 653,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.formatted_text import HTML\n\ndef bottom_toolbar():\n    return HTML('This is a <b><style bg=\"ansired\">Toolbar</style></b>!')\n\ntext = prompt(\"> \", bottom_toolbar=bottom_toolbar)\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 668,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.styles import Style\n\ndef bottom_toolbar():\n    return [(\"class:bottom-toolbar\", \" This is a toolbar. \")]\n\nstyle = Style.from_dict({\n    \"bottom-toolbar\": \"#ffffff bg:#333333\",\n})\n\ntext = prompt(\"> \", bottom_toolbar=bottom_toolbar, style=style)\nprint(f\"You said: {text}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 698,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.styles import Style\n\nexample_style = Style.from_dict({\n    \"rprompt\": \"bg:#ff0066 #ffffff\",\n})\n\ndef get_rprompt():\n    return \"<rprompt>\"\n\nanswer = prompt(\"> \", rprompt=get_rprompt, style=example_style)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 730,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nprompt(\"> \", vi_mode=True)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 749,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.application import run_in_terminal\nfrom prompt_toolkit.key_binding import KeyBindings\n\nbindings = KeyBindings()\n\n@bindings.add(\"c-t\")\ndef _(event):\n    \" Say \"hello\" when `c-t` is pressed. \"\n    def print_hello():\n        print(\"hello world\")\n    run_in_terminal(print_hello)\n\n@bindings.add(\"c-x\")\ndef _(event):\n    \" Exit when `c-x` is pressed. \"\n    event.app.exit()\n\ntext = prompt(\"> \", key_bindings=bindings)\nprint(f\"You said: {text}\")\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 793,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.filters import Condition\nfrom prompt_toolkit.key_binding import KeyBindings\n\nbindings = KeyBindings()\n\n@Condition\ndef is_active():\n    \" Only activate key binding on the second half of each minute. \"\n    return datetime.datetime.now().second > 30\n\n@bindings.add(\"c-t\", filter=is_active)\ndef _(event):\n    # ...\n    pass\n\nprompt(\"> \", key_bindings=bindings)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 821,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.application.current import get_app\nfrom prompt_toolkit.enums import EditingMode\nfrom prompt_toolkit.key_binding import KeyBindings\n\ndef run():\n    # Create a set of key bindings.\n    bindings = KeyBindings()\n\n    # Add an additional key binding for toggling this flag.\n    @bindings.add(\"f4\")\n    def _(event):\n        \" Toggle between Emacs and Vi mode. \"\n        app = event.app\n\n        if app.editing_mode == EditingMode.VI:\n            app.editing_mode = EditingMode.EMACS\n        else:\n            app.editing_mode = EditingMode.VI\n\n    # Add a toolbar at the bottom to display the current input mode.\n    def bottom_toolbar():\n        \" Display the current input mode. \"\n        text = \"Vi\" if get_app().editing_mode == EditingMode.VI else \"Emacs\"\n        return [\n            (\"class:toolbar\", \" [F4] %s \" % text)\n        ]\n\n    prompt(\"> \", key_bindings=bindings, bottom_toolbar=bottom_toolbar)\n\nrun()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 886,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nprompt(\"> \", multiline=True)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 904,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\ndef prompt_continuation(width, line_number, is_soft_wrap):\n    return \".\" * width\n    # Or: return [(\"\", \".\" * width)]\n\nprompt(\n    \"multiline input> \",\n    multiline=True,\n    prompt_continuation=prompt_continuation\n)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 926,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nimport getpass\n\nprompt(\"What is your name: \", default=f\"{getpass.getuser()}\")\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 942,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nprompt(\"What is your name: \", mouse_support=True)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 956,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nprompt(\"What is your name: \", wrap_lines=False)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 969,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\nprompt(\"Enter password: \", is_password=True)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 985,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.cursor_shapes import CursorShape, ModalCursorShapeConfig\n\n# Several possible values for the `cursor_shape_config` parameter:\nprompt(\">\", cursor=CursorShape.BLOCK)\nprompt(\">\", cursor=CursorShape.UNDERLINE)\nprompt(\">\", cursor=CursorShape.BEAM)\nprompt(\">\", cursor=CursorShape.BLINKING_BLOCK)\nprompt(\">\", cursor=CursorShape.BLINKING_UNDERLINE)\nprompt(\">\", cursor=CursorShape.BLINKING_BEAM)\nprompt(\">\", cursor=ModalCursorShapeConfig())\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 1007,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict(\n    {\n        \"frame.border\": \"#884444\",\n    }\n)\n\nanswer = prompt(\"Say something > \", style=style, show_frame=True)\nprint(f\"You said: {answer}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 1027,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\nfrom prompt_toolkit.filters import is_done\n\nanswer = prompt(\"Say something > \", show_frame=~is_done)\nprint(f\"You said: {answer}\")\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 1055,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.patch_stdout import patch_stdout\n\nasync def my_coroutine():\n    session = PromptSession()\n    while True:\n        with patch_stdout():\n            result = await session.prompt_async(\"Say something: \")\n        print(f\"You said: {result}\")\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/asking_for_input.rst",
+   "line": 1078,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\n\nfrom prompt_toolkit.input import create_input\nfrom prompt_toolkit.keys import Keys\n\n\nasync def main() -> None:\n    done = asyncio.Event()\n    input = create_input()\n\n    def keys_ready():\n        for key_press in input.read_keys():\n            print(key_press)\n\n            if key_press.key == Keys.ControlC:\n                done.set()\n\n    with input.raw_mode():\n        with input.attach(keys_ready):\n            await done.wait()\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import message_dialog\n\nmessage_dialog(\n    title='Example dialog window',\n    text='Do you want to continue?\\nPress ENTER to quit.').run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import input_dialog\n\ntext = input_dialog(\n    title='Input dialog example',\n    text='Please type your name:').run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import yes_no_dialog\n\nresult = yes_no_dialog(\n    title='Yes/No dialog example',\n    text='Do you want to confirm?').run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 73,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import button_dialog\n\nresult = button_dialog(\n    title='Button dialog example',\n    text='Do you want to confirm?',\n    buttons=[\n        ('Yes', True),\n        ('No', False),\n        ('Maybe...', None)\n    ],\n).run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 97,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import radiolist_dialog\n\nresult = radiolist_dialog(\n    title=\"RadioList dialog\",\n    text=\"Which breakfast would you like ?\",\n    values=[\n        (\"breakfast1\", \"Eggs and beacon\"),\n        (\"breakfast2\", \"French breakfast\"),\n        (\"breakfast3\", \"Equestrian breakfast\")\n    ]\n).run()\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 117,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import checkboxlist_dialog\n\nresults_array = checkboxlist_dialog(\n    title=\"CheckboxList dialog\",\n    text=\"What would you like in your breakfast ?\",\n    values=[\n        (\"eggs\", \"Eggs\"),\n        (\"bacon\", \"Bacon\"),\n        (\"croissants\", \"20 Croissants\"),\n        (\"daily\", \"The breakfast of the day\")\n    ]\n).run()\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 141,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.formatted_text import HTML\nfrom prompt_toolkit.shortcuts import message_dialog\nfrom prompt_toolkit.styles import Style\n\nexample_style = Style.from_dict({\n    'dialog':             'bg:#88ff88',\n    'dialog frame.label': 'bg:#ffffff #000000',\n    'dialog.body':        'bg:#000000 #00ff00',\n    'dialog shadow':      'bg:#00aa00',\n})\n\nmessage_dialog(\n    title=HTML('<style bg=\"blue\" fg=\"white\">Styled</style> '\n               '<style fg=\"ansired\">dialog</style> window'),\n    text='Do you want to continue?\\nPress ENTER to quit.',\n    style=example_style).run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/dialogs.rst",
+   "line": 247,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import checkboxlist_dialog\nfrom prompt_toolkit.styles import Style\n\nresults = checkboxlist_dialog(\n    title=\"CheckboxList dialog\",\n    text=\"What would you like in your breakfast ?\",\n    values=[\n        (\"eggs\", \"Eggs\"),\n        (\"bacon\", \"Bacon\"),\n        (\"croissants\", \"20 Croissants\"),\n        (\"daily\", \"The breakfast of the day\")\n    ],\n    style=Style.from_dict({\n        'dialog': 'bg:#cdbbb3',\n        'button': 'bg:#bf99a4',\n        'checkbox': '#e8612c',\n        'dialog.body': 'bg:#a9cfd0',\n        'dialog shadow': 'bg:#c98982',\n        'frame.label': '#fcaca3',\n        'dialog.body label': '#fd8bb6',\n    })\n).run()",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/full_screen_apps.rst",
+   "line": 36,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import Application\n\napp = Application(full_screen=True)\napp.run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/full_screen_apps.rst",
+   "line": 191,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import Application\nfrom prompt_toolkit.buffer import Buffer\nfrom prompt_toolkit.layout.containers import VSplit, Window\nfrom prompt_toolkit.layout.controls import BufferControl, FormattedTextControl\nfrom prompt_toolkit.layout.layout import Layout\n\nbuffer1 = Buffer()  # Editable buffer.\n\nroot_container = VSplit([\n    # One window that holds the BufferControl with the default buffer on\n    # the left.\n    Window(content=BufferControl(buffer=buffer1)),\n\n    # A vertical line in the middle. We explicitly specify the width, to\n    # make sure that the layout engine will not try to divide the whole\n    # width by three for all these windows. The window will simply fill its\n    # content by repeating this character.\n    Window(width=1, char='|'),\n\n    # Display the text 'Hello world' on the right.\n    Window(content=FormattedTextControl(text='Hello world')),\n])\n\nlayout = Layout(root_container)\n\napp = Application(layout=layout, full_screen=True)\napp.run() # You won't be able to Exit this app\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/full_screen_apps.rst",
+   "line": 250,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.application import get_app\n\n# This window was created earlier.\nw = Window()\n\n# ...\n\n# Now focus it.\nget_app().layout.focus(w)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/full_screen_apps.rst",
+   "line": 288,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import Application\nfrom prompt_toolkit.key_binding import KeyBindings\n\nkb = KeyBindings()\napp = Application(key_bindings=kb)\napp.run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/full_screen_apps.rst",
+   "line": 301,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import Application\nfrom prompt_toolkit.key_binding import KeyBindings\n\nkb = KeyBindings()\n\n@kb.add('c-q')\ndef exit_(event):\n    \"\"\"\n    Pressing Ctrl-Q will exit the user interface.\n\n    Setting a return value means: quit the event loop that drives the user\n    interface and return this value from the `Application.run()` call.\n    \"\"\"\n    event.app.exit()\n\napp = Application(key_bindings=kb, full_screen=True)\napp.run()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/getting_started.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "However, when it became more mature, we realized that all the components for",
+   "canon": "status:mature",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 27,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text\n\nprint_formatted_text('Hello world')\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 35,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text as print\n\nprint('Hello world')\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 72,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text, HTML\n\nprint_formatted_text(HTML('<b>This is bold</b>'))\nprint_formatted_text(HTML('<i>This is italic</i>'))\nprint_formatted_text(HTML('<u>This is underlined</u>'))\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 104,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text, HTML\nfrom prompt_toolkit.styles import Style\n\nstyle = Style.from_dict({\n    'aaa': '#ff0066',\n    'bbb': '#44ff00 italic',\n})\n\nprint_formatted_text(HTML('<aaa>Hello</aaa> <bbb>world</bbb>!'), style=style)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 126,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text, ANSI\n\nprint_formatted_text(ANSI('\\x1b[31mhello \\x1b[32mworld'))\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 148,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text\nfrom prompt_toolkit.formatted_text import FormattedText\n\ntext = FormattedText([\n    ('#ff0066', 'Hello'),\n    ('', ' '),\n    ('#44ff00 italic', 'World'),\n])\n\nprint_formatted_text(text)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 164,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import print_formatted_text\nfrom prompt_toolkit.formatted_text import FormattedText\nfrom prompt_toolkit.styles import Style\n\n# The text.\ntext = FormattedText([\n    ('class:aaa', 'Hello'),\n    ('', ' '),\n    ('class:bbb', 'World'),\n])\n\n# The style sheet.\nstyle = Style.from_dict({\n    'aaa': '#ff0066',\n    'bbb': '#44ff00 italic',\n})\n\nprint_formatted_text(text, style=style)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 193,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pygments.token import Token\nfrom prompt_toolkit import print_formatted_text\nfrom prompt_toolkit.formatted_text import PygmentsTokens\n\ntext = [\n    (Token.Keyword, 'print'),\n    (Token.Punctuation, '('),\n    (Token.Literal.String.Double, '\"'),\n    (Token.Literal.String.Double, 'hello'),\n    (Token.Literal.String.Double, '\"'),\n    (Token.Punctuation, ')'),\n    (Token.Text, '\\n'),\n]\n\nprint_formatted_text(PygmentsTokens(text))\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 214,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import pygments\nfrom pygments.token import Token\nfrom pygments.lexers.python import PythonLexer\n\nfrom prompt_toolkit.formatted_text import PygmentsTokens\nfrom prompt_toolkit import print_formatted_text\n\n# Printing the output of a pygments lexer.\ntokens = list(pygments.lex('print(\"Hello\")', lexer=PythonLexer()))\nprint_formatted_text(PygmentsTokens(tokens))\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 247,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.styles import Style\n\nstyle = Style.from_dict({\n    'pygments.keyword': 'underline',\n    'pygments.literal.string': 'bg:#00ff00 #ffffff',\n})\nprint_formatted_text(PygmentsTokens(tokens), style=style)\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/printing_text.rst",
+   "line": 266,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.formatted_text import to_formatted_text, HTML\nfrom prompt_toolkit import print_formatted_text\n\nhtml = HTML('<aaa>Hello</aaa> <bbb>world</bbb>!')\ntext = to_formatted_text(html, style='class:my_html bg:#00ff00 italic')\n\nprint_formatted_text(text)",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 31,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import ProgressBar\nimport time\n\n\nwith ProgressBar() as pb:\n    for i in pb(range(800)):\n        time.sleep(.01)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 70,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import ProgressBar\nimport time\nimport threading\n\n\nwith ProgressBar() as pb:\n    # Two parallel tasks.\n    def task_1():\n        for i in pb(range(100)):\n            time.sleep(.05)\n\n    def task_2():\n        for i in pb(range(150)):\n            time.sleep(.08)\n\n    # Start threads.\n    t1 = threading.Thread(target=task_1)\n    t2 = threading.Thread(target=task_2)\n    t1.daemon = True\n    t2.daemon = True\n    t1.start()\n    t2.start()\n\n    # Wait for the threads to finish. We use a timeout for the join() call,\n    # because on Windows, join cannot be interrupted by Control-C or any other\n    # signal.\n    for t in [t1, t2]:\n        while t.is_alive():\n            t.join(timeout=.5)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 111,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import ProgressBar\nfrom prompt_toolkit.formatted_text import HTML\nimport time\n\ntitle = HTML('Downloading <style bg=\"yellow\" fg=\"black\">4 files...</style>')\nlabel = HTML('<ansired>some file</ansired>: ')\n\nwith ProgressBar(title=title) as pb:\n    for i in pb(range(800), label=label):\n        time.sleep(.01)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 134,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts.progress_bar.formatters import *\n\ndefault_formatting = [\n    Label(),\n    Text(' '),\n    Percentage(),\n    Text(' '),\n    Bar(),\n    Text(' '),\n    Progress(),\n    Text(' '),\n    Text('eta [', style='class:time-left'),\n    TimeLeft(),\n    Text(']', style='class:time-left'),\n    Text(' '),\n]\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 159,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import ProgressBar\nfrom prompt_toolkit.styles import Style\nfrom prompt_toolkit.shortcuts.progress_bar import formatters\nimport time\n\nstyle = Style.from_dict({\n    'label': 'bg:#ffff00 #000000',\n    'percentage': 'bg:#ffff00 #000000',\n    'current': '#448844',\n    'bar': '',\n})\n\n\ncustom_formatters = [\n    formatters.Label(),\n    formatters.Text(': [', style='class:percentage'),\n    formatters.Percentage(),\n    formatters.Text(']', style='class:percentage'),\n    formatters.Text(' '),\n    formatters.Bar(sym_a='#', sym_b='#', sym_c='.'),\n    formatters.Text('  '),\n]\n\nwith ProgressBar(style=style, formatters=custom_formatters) as pb:\n    for i in pb(range(1600), label='Installing'):\n        time.sleep(.01)\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/progress_bars.rst",
+   "line": 197,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import HTML\nfrom prompt_toolkit.key_binding import KeyBindings\nfrom prompt_toolkit.patch_stdout import patch_stdout\nfrom prompt_toolkit.shortcuts import ProgressBar\n\nimport os\nimport time\nimport signal\n\nbottom_toolbar = HTML(' <b>[f]</b> Print \"f\" <b>[x]</b> Abort.')\n\n# Create custom key bindings first.\nkb = KeyBindings()\ncancel = [False]\n\n@kb.add('f')\ndef _(event):\n    print('You pressed `f`.')\n\n@kb.add('x')\ndef _(event):\n    \" Send Abort (control-c) signal. \"\n    cancel[0] = True\n    os.kill(os.getpid(), signal.SIGINT)\n\n# Use `patch_stdout`, to make sure that prints go above the\n# application.\nwith patch_stdout():\n    with ProgressBar(key_bindings=kb, bottom_toolbar=bottom_toolbar) as pb:\n        for i in pb(range(800)):\n            time.sleep(.01)\n\n            # Stop when the cancel flag has been set.\n            if cancel[0]:\n                break\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import prompt\n\ndef main():\n    text = prompt('> ')\n    print('You entered:', text)\n\nif __name__ == '__main__':\n    main()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 55,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\n\ndef main():\n    session = PromptSession()\n\n    while True:\n        try:\n            text = session.prompt('> ')\n        except KeyboardInterrupt:\n            continue\n        except EOFError:\n            break\n        else:\n            print('You entered:', text)\n    print('GoodBye!')\n\nif __name__ == '__main__':\n    main()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 91,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom pygments.lexers.sql import SqlLexer\n\ndef main():\n    session = PromptSession(lexer=PygmentsLexer(SqlLexer))\n\n    while True:\n        try:\n            text = session.prompt('> ')\n        except KeyboardInterrupt:\n            continue\n        except EOFError:\n            break\n        else:\n            print('You entered:', text)\n    print('GoodBye!')\n\nif __name__ == '__main__':\n    main()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 132,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.completion import WordCompleter\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom pygments.lexers.sql import SqlLexer\n\nsql_completer = WordCompleter([\n    'abort', 'action', 'add', 'after', 'all', 'alter', 'analyze', 'and',\n    'as', 'asc', 'attach', 'autoincrement', 'before', 'begin', 'between',\n    'by', 'cascade', 'case', 'cast', 'check', 'collate', 'column',\n    'commit', 'conflict', 'constraint', 'create', 'cross', 'current_date',\n    'current_time', 'current_timestamp', 'database', 'default',\n    'deferrable', 'deferred', 'delete', 'desc', 'detach', 'distinct',\n    'drop', 'each', 'else', 'end', 'escape', 'except', 'exclusive',\n    'exists', 'explain', 'fail', 'for', 'foreign', 'from', 'full', 'glob',\n    'group', 'having', 'if', 'ignore', 'immediate', 'in', 'index',\n    'indexed', 'initially', 'inner', 'insert', 'instead', 'intersect',\n    'into', 'is', 'isnull', 'join', 'key', 'left', 'like', 'limit',\n    'match', 'natural', 'no', 'not', 'notnull', 'null', 'of', 'offset',\n    'on', 'or', 'order', 'outer', 'plan', 'pragma', 'primary', 'query',\n    'raise', 'recursive', 'references', 'regexp', 'reindex', 'release',\n    'rename', 'replace', 'restrict', 'right', 'rollback', 'row',\n    'savepoint', 'select', 'set', 'table', 'temp', 'temporary', 'then',\n    'to', 'transaction', 'trigger', 'union', 'unique', 'update', 'using',\n    'vacuum', 'values', 'view', 'virtual', 'when', 'where', 'with',\n    'without'], ignore_case=True)\n\ndef main():\n    session = PromptSession(\n        lexer=PygmentsLexer(SqlLexer), completer=sql_completer)\n\n    while True:\n        try:\n            text = session.prompt('> ')\n        except KeyboardInterrupt:\n            continue\n        except EOFError:\n            break\n        else:\n            print('You entered:', text)\n    print('GoodBye!')\n\nif __name__ == '__main__':\n    main()\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 192,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import PromptSession\nfrom prompt_toolkit.completion import WordCompleter\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom prompt_toolkit.styles import Style\nfrom pygments.lexers.sql import SqlLexer\n\nsql_completer = WordCompleter([\n    'abort', 'action', 'add', 'after', 'all', 'alter', 'analyze', 'and',\n    'as', 'asc', 'attach', 'autoincrement', 'before', 'begin', 'between',\n    'by', 'cascade', 'case', 'cast', 'check', 'collate', 'column',\n    'commit', 'conflict', 'constraint', 'create', 'cross', 'current_date',\n    'current_time', 'current_timestamp', 'database', 'default',\n    'deferrable', 'deferred', 'delete', 'desc', 'detach', 'distinct',\n    'drop', 'each', 'else', 'end', 'escape', 'except', 'exclusive',\n    'exists', 'explain', 'fail', 'for', 'foreign', 'from', 'full', 'glob',\n    'group', 'having', 'if', 'ignore', 'immediate', 'in', 'index',\n    'indexed', 'initially', 'inner', 'insert', 'instead', 'intersect',\n    'into', 'is', 'isnull', 'join', 'key', 'left', 'like', 'limit',\n    'match', 'natural', 'no', 'not', 'notnull', 'null', 'of', 'offset',\n    'on', 'or', 'order', 'outer', 'plan', 'pragma', 'primary', 'query',\n    'raise', 'recursive', 'references', 'regexp', 'reindex', 'release',\n    'rename', 'replace', 'restrict', 'right', 'rollback', 'row',\n    'savepoint', 'select', 'set', 'table', 'temp', 'temporary', 'then',\n    'to', 'transaction', 'trigger', 'union', 'unique', 'update', 'using',\n    'vacuum', 'values', 'view', 'virtual', 'when', 'where', 'with',\n    'without'], ignore_case=True)\n\nstyle = Style.from_dict({\n    'completion-menu.completion': 'bg:#008888 #ffffff',\n    'completion-menu.completion.current': 'bg:#00aaaa #000000',\n    'scrollbar.background': 'bg:#88aaaa',\n    'scrollbar.button': 'bg:#222222',\n})\n\ndef main():\n   session = PromptSession(\n       lexer=PygmentsLexer(SqlLexer), completer=sql_completer, style=style)\n\n   while True:\n       try:\n           text = session.prompt('> ')\n       except KeyboardInterrup",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/tutorials/repl.rst",
+   "line": 261,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "#!/usr/bin/env python\nimport sys\nimport sqlite3\n\nfrom prompt_toolkit import PromptSession\nfrom prompt_toolkit.completion import WordCompleter\nfrom prompt_toolkit.lexers import PygmentsLexer\nfrom prompt_toolkit.styles import Style\nfrom pygments.lexers.sql import SqlLexer\n\nsql_completer = WordCompleter([\n    'abort', 'action', 'add', 'after', 'all', 'alter', 'analyze', 'and',\n    'as', 'asc', 'attach', 'autoincrement', 'before', 'begin', 'between',\n    'by', 'cascade', 'case', 'cast', 'check', 'collate', 'column',\n    'commit', 'conflict', 'constraint', 'create', 'cross', 'current_date',\n    'current_time', 'current_timestamp', 'database', 'default',\n    'deferrable', 'deferred', 'delete', 'desc', 'detach', 'distinct',\n    'drop', 'each', 'else', 'end', 'escape', 'except', 'exclusive',\n    'exists', 'explain', 'fail', 'for', 'foreign', 'from', 'full', 'glob',\n    'group', 'having', 'if', 'ignore', 'immediate', 'in', 'index',\n    'indexed', 'initially', 'inner', 'insert', 'instead', 'intersect',\n    'into', 'is', 'isnull', 'join', 'key', 'left', 'like', 'limit',\n    'match', 'natural', 'no', 'not', 'notnull', 'null', 'of', 'offset',\n    'on', 'or', 'order', 'outer', 'plan', 'pragma', 'primary', 'query',\n    'raise', 'recursive', 'references', 'regexp', 'reindex', 'release',\n    'rename', 'replace', 'restrict', 'right', 'rollback', 'row',\n    'savepoint', 'select', 'set', 'table', 'temp', 'temporary', 'then',\n    'to', 'transaction', 'trigger', 'union', 'unique', 'update', 'using',\n    'vacuum', 'values', 'view', 'virtual', 'when', 'where', 'with',\n    'without'], ignore_case=True)\n\nstyle = Style.from_dict({\n    'completion-menu.completion': 'bg:#008888 #ffffff',\n    'completion-menu.completion.current': 'bg:#00aaaa #000000',\n    'scrollbar.background': 'bg:#88aaaa',\n    'scrollbar.button': 'bg:#222222',\n})\n\ndef main(database):\n    connection = sqlite3.connect(database)\n    session = PromptSession(\n        lexer=PygmentsLexer(SqlLexer), completer=sql_completer, style=st",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/upgrading/2.0.rst",
+   "line": 214,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.filters import Condition\n\n@Condition\ndef my_filter();\n    return True  # Or False",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/upgrading/3.0.rst",
+   "line": 26,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit import __version__ as ptk_version\n\nPTK3 = ptk_version.startswith('3.')\n\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/upgrading/3.0.rst",
+   "line": 39,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "if PTK3:\n    from asyncio import get_event_loop\nelse:\n    from prompt_toolkit.eventloop import get_event_loop\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  },
+  {
+   "file": "docs/pages/upgrading/3.0.rst",
+   "line": 96,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from prompt_toolkit.shortcuts import input_dialog\n\nresult = input_dialog(title='...', text='...')\n",
+   "cmd": null,
+   "status": "E1",
+   "evidence": "documentation file executed by sphinx doctest builder"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 10647,
+ "size_kb": 9748,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 381,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

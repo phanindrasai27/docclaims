@@ -1,0 +1,91 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "meta/chisel",
+  "n_docs": 1,
+  "n_units": 4,
+  "E1": 0,
+  "E2": 1,
+  "E3": 3,
+  "U": 0,
+  "checkable": 4,
+  "met": 1,
+  "met_share_of_checkable": 0.25,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "USAGE": {
+    "E3": 2,
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "brew update\nbrew install chisel",
+   "cmd": "brew install chisel (brew)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# ~/.lldbinit\n...\ncommand script import /usr/local/opt/chisel/libexec/fbchisellldb.py",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# ~/.lldbinit\n...\ncommand script import /path/to/fbchisellldb.py\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "#!/usr/bin/python\n# Example file with custom commands, located at /magical/commands/example.py\n\nimport lldb\nimport fbchisellldbbase as fb\n\ndef lldbcommands():\n  return [ PrintKeyWindowLevel() ]\n\nclass PrintKeyWindowLevel(fb.FBCommand):\n  def name(self):\n    return 'pkeywinlevel'\n\n  def description(self):\n    return 'An incredibly contrived command that prints the window level of the key window.'\n\n  def run(self, arguments, options):\n    # It's a good habit to explicitly cast the type of all return\n    # values and arguments. LLDB can't always find them on its own.\n    lldb.debugger.HandleCommand('p (CGFloat)[(id)[(id)[UIApplication sharedApplication] keyWindow] windowLevel]')",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (lldbcommands, description) in commands/fbxctestcommands.py"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 9177,
+ "size_kb": 3553,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 51,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

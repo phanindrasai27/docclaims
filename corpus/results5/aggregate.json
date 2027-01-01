@@ -1,0 +1,1070 @@
+{
+ "n_results": 79,
+ "n_included": 71,
+ "n_excluded": 8,
+ "excluded": [
+  {
+   "repo": "barvian/number-flow",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "dotansimha/graphql-code-generator",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "elysiajs/elysia",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "founded-labs/react-native-reusables",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "fuma-nama/fumadocs",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "getumbrel/umbrel",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "skywind3000/ECDICT",
+   "verified": true,
+   "units": 0
+  },
+  {
+   "repo": "xmu-xiaoma666/External-Attention-pytorch",
+   "verified": true,
+   "units": 0
+  }
+ ],
+ "pooled": {
+  "repos": 71,
+  "units": 2757,
+  "E1": 121,
+  "E2": 1184,
+  "E3": 1341,
+  "U": 111,
+  "checkable": 2646,
+  "met": 1305,
+  "met_share_of_checkable": 0.4931972789115646,
+  "e1_share_of_checkable": 0.04572940287226002,
+  "e2_share_of_checkable": 0.4474678760393046,
+  "uncheckable_share": 0.04026115342763874,
+  "by_type": {
+   "USAGE": {
+    "E1": 119,
+    "E2": 415,
+    "E3": 74,
+    "U": 0
+   },
+   "INSTALL": {
+    "E1": 0,
+    "E2": 4,
+    "E3": 71,
+    "U": 0
+   },
+   "CAPABILITY": {
+    "E1": 0,
+    "E2": 271,
+    "E3": 264,
+    "U": 0
+   },
+   "OUTPUT": {
+    "E1": 2,
+    "E2": 0,
+    "E3": 122,
+    "U": 0
+   },
+   "CONFIG": {
+    "E1": 0,
+    "E2": 105,
+    "E3": 717,
+    "U": 0
+   },
+   "STATUS": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "U": 45
+   },
+   "CLI": {
+    "E1": 0,
+    "E2": 358,
+    "E3": 34,
+    "U": 0
+   },
+   "QUALITY": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "U": 23
+   },
+   "COMPAT": {
+    "E1": 0,
+    "E2": 8,
+    "E3": 50,
+    "U": 0
+   },
+   "SECURITY_OBS": {
+    "E1": 0,
+    "E2": 9,
+    "E3": 1,
+    "U": 0
+   },
+   "LICENSE": {
+    "E1": 0,
+    "E2": 4,
+    "E3": 1,
+    "U": 0
+   },
+   "SECURITY_EVAL": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "U": 26
+   },
+   "DEPS_OBS": {
+    "E1": 0,
+    "E2": 4,
+    "E3": 0,
+    "U": 0
+   },
+   "PERF_NUM": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 2,
+    "U": 0
+   },
+   "PERF_EVAL": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "U": 11
+   },
+   "ENDORSE": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "U": 6
+   },
+   "DEPS": {
+    "E1": 0,
+    "E2": 3,
+    "E3": 3,
+    "U": 0
+   },
+   "SCALE": {
+    "E1": 0,
+    "E2": 2,
+    "E3": 2,
+    "U": 0
+   },
+   "METRIC": {
+    "E1": 0,
+    "E2": 1,
+    "E3": 0,
+    "U": 0
+   }
+  }
+ },
+ "bootstrap_ci95": {
+  "met_share_of_checkable": [
+   0.3845,
+   0.6113
+  ],
+  "uncheckable_share": [
+   0.0305,
+   0.0554
+  ],
+  "e1_share_of_checkable": [
+   0.0,
+   0.1566
+  ]
+ },
+ "strata": {
+  "Python": {
+   "repos": 37,
+   "units": 1786,
+   "E1": 121,
+   "E2": 753,
+   "E3": 860,
+   "U": 52,
+   "checkable": 1734,
+   "met": 874,
+   "met_share_of_checkable": 0.5040369088811996,
+   "e1_share_of_checkable": 0.06978085351787774,
+   "e2_share_of_checkable": 0.4342560553633218,
+   "uncheckable_share": 0.029115341545352745,
+   "by_type": {
+    "USAGE": {
+     "E1": 119,
+     "E2": 211,
+     "E3": 30,
+     "U": 0
+    },
+    "INSTALL": {
+     "E1": 0,
+     "E2": 4,
+     "E3": 45,
+     "U": 0
+    },
+    "CAPABILITY": {
+     "E1": 0,
+     "E2": 122,
+     "E3": 154,
+     "U": 0
+    },
+    "OUTPUT": {
+     "E1": 2,
+     "E2": 0,
+     "E3": 114,
+     "U": 0
+    },
+    "CONFIG": {
+     "E1": 0,
+     "E2": 66,
+     "E3": 467,
+     "U": 0
+    },
+    "STATUS": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 22
+    },
+    "CLI": {
+     "E1": 0,
+     "E2": 330,
+     "E3": 14,
+     "U": 0
+    },
+    "QUALITY": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 11
+    },
+    "COMPAT": {
+     "E1": 0,
+     "E2": 8,
+     "E3": 29,
+     "U": 0
+    },
+    "SECURITY_OBS": {
+     "E1": 0,
+     "E2": 3,
+     "E3": 0,
+     "U": 0
+    },
+    "LICENSE": {
+     "E1": 0,
+     "E2": 4,
+     "E3": 1,
+     "U": 0
+    },
+    "SECURITY_EVAL": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 11
+    },
+    "DEPS_OBS": {
+     "E1": 0,
+     "E2": 3,
+     "E3": 0,
+     "U": 0
+    },
+    "PERF_NUM": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 2,
+     "U": 0
+    },
+    "PERF_EVAL": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 6
+    },
+    "DEPS": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 2,
+     "U": 0
+    },
+    "SCALE": {
+     "E1": 0,
+     "E2": 2,
+     "E3": 2,
+     "U": 0
+    },
+    "ENDORSE": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 2
+    }
+   }
+  },
+  "TypeScript": {
+   "repos": 34,
+   "units": 971,
+   "E1": 0,
+   "E2": 431,
+   "E3": 481,
+   "U": 59,
+   "checkable": 912,
+   "met": 431,
+   "met_share_of_checkable": 0.4725877192982456,
+   "e1_share_of_checkable": 0.0,
+   "e2_share_of_checkable": 0.4725877192982456,
+   "uncheckable_share": 0.0607621009268795,
+   "by_type": {
+    "CAPABILITY": {
+     "E1": 0,
+     "E2": 149,
+     "E3": 110,
+     "U": 0
+    },
+    "USAGE": {
+     "E1": 0,
+     "E2": 204,
+     "E3": 44,
+     "U": 0
+    },
+    "INSTALL": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 26,
+     "U": 0
+    },
+    "CONFIG": {
+     "E1": 0,
+     "E2": 39,
+     "E3": 250,
+     "U": 0
+    },
+    "SECURITY_OBS": {
+     "E1": 0,
+     "E2": 6,
+     "E3": 1,
+     "U": 0
+    },
+    "SECURITY_EVAL": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 15
+    },
+    "DEPS_OBS": {
+     "E1": 0,
+     "E2": 1,
+     "E3": 0,
+     "U": 0
+    },
+    "QUALITY": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 12
+    },
+    "STATUS": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 23
+    },
+    "ENDORSE": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 4
+    },
+    "OUTPUT": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 8,
+     "U": 0
+    },
+    "COMPAT": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 21,
+     "U": 0
+    },
+    "DEPS": {
+     "E1": 0,
+     "E2": 3,
+     "E3": 1,
+     "U": 0
+    },
+    "CLI": {
+     "E1": 0,
+     "E2": 28,
+     "E3": 20,
+     "U": 0
+    },
+    "PERF_EVAL": {
+     "E1": 0,
+     "E2": 0,
+     "E3": 0,
+     "U": 5
+    },
+    "METRIC": {
+     "E1": 0,
+     "E2": 1,
+     "E3": 0,
+     "U": 0
+    }
+   }
+  }
+ },
+ "per_repo": [
+  {
+   "repo": "567-labs/instructor",
+   "stratum": "Python",
+   "units": 170,
+   "E1": 0,
+   "E2": 139,
+   "E3": 29,
+   "U": 2
+  },
+  {
+   "repo": "ACE-Music/ACE-Step-1.5",
+   "stratum": "Python",
+   "units": 102,
+   "E1": 0,
+   "E2": 8,
+   "E3": 92,
+   "U": 2
+  },
+  {
+   "repo": "CursorTouch/Windows-MCP",
+   "stratum": "Python",
+   "units": 48,
+   "E1": 0,
+   "E2": 33,
+   "E3": 12,
+   "U": 3
+  },
+  {
+   "repo": "GoogleCloudPlatform/knowledge-catalog",
+   "stratum": "TypeScript",
+   "units": 2,
+   "E1": 0,
+   "E2": 1,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "MatrixTM/MHDDoS",
+   "stratum": "Python",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "NG-ZORRO/ng-zorro-antd",
+   "stratum": "TypeScript",
+   "units": 45,
+   "E1": 0,
+   "E2": 31,
+   "E3": 14,
+   "U": 0
+  },
+  {
+   "repo": "OpenBMB/MiniCPM",
+   "stratum": "Python",
+   "units": 87,
+   "E1": 0,
+   "E2": 13,
+   "E3": 69,
+   "U": 5
+  },
+  {
+   "repo": "OpenCoworkAI/open-codesign",
+   "stratum": "TypeScript",
+   "units": 16,
+   "E1": 0,
+   "E2": 5,
+   "E3": 8,
+   "U": 3
+  },
+  {
+   "repo": "OpenPipe/ART",
+   "stratum": "Python",
+   "units": 62,
+   "E1": 0,
+   "E2": 45,
+   "E3": 11,
+   "U": 6
+  },
+  {
+   "repo": "OpenSPG/KAG",
+   "stratum": "Python",
+   "units": 10,
+   "E1": 0,
+   "E2": 0,
+   "E3": 10,
+   "U": 0
+  },
+  {
+   "repo": "PyCQA/bandit",
+   "stratum": "Python",
+   "units": 20,
+   "E1": 0,
+   "E2": 5,
+   "E3": 15,
+   "U": 0
+  },
+  {
+   "repo": "TEN-framework/ten-framework",
+   "stratum": "Python",
+   "units": 85,
+   "E1": 0,
+   "E2": 4,
+   "E3": 81,
+   "U": 0
+  },
+  {
+   "repo": "Termix-SSH/Termix",
+   "stratum": "TypeScript",
+   "units": 1,
+   "E1": 0,
+   "E2": 1,
+   "E3": 0,
+   "U": 0
+  },
+  {
+   "repo": "TheR1D/shell_gpt",
+   "stratum": "Python",
+   "units": 30,
+   "E1": 0,
+   "E2": 25,
+   "E3": 5,
+   "U": 0
+  },
+  {
+   "repo": "VSCodeVim/Vim",
+   "stratum": "TypeScript",
+   "units": 28,
+   "E1": 0,
+   "E2": 19,
+   "E3": 7,
+   "U": 2
+  },
+  {
+   "repo": "aiming-lab/AutoResearchClaw",
+   "stratum": "Python",
+   "units": 170,
+   "E1": 0,
+   "E2": 83,
+   "E3": 85,
+   "U": 2
+  },
+  {
+   "repo": "anthropics/claude-agent-sdk-python",
+   "stratum": "Python",
+   "units": 4,
+   "E1": 0,
+   "E2": 2,
+   "E3": 2,
+   "U": 0
+  },
+  {
+   "repo": "apollographql/apollo-server",
+   "stratum": "TypeScript",
+   "units": 82,
+   "E1": 0,
+   "E2": 41,
+   "E3": 38,
+   "U": 3
+  },
+  {
+   "repo": "bia-pain-bache/BPB-Worker-Panel",
+   "stratum": "TypeScript",
+   "units": 10,
+   "E1": 0,
+   "E2": 0,
+   "E3": 8,
+   "U": 2
+  },
+  {
+   "repo": "bilalgursen/liquid-glass",
+   "stratum": "TypeScript",
+   "units": 2,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 1
+  },
+  {
+   "repo": "bluewave-labs/Checkmate",
+   "stratum": "TypeScript",
+   "units": 21,
+   "E1": 0,
+   "E2": 5,
+   "E3": 13,
+   "U": 3
+  },
+  {
+   "repo": "boson-ai/higgs-audio",
+   "stratum": "Python",
+   "units": 8,
+   "E1": 0,
+   "E2": 0,
+   "E3": 7,
+   "U": 1
+  },
+  {
+   "repo": "bottlepy/bottle",
+   "stratum": "Python",
+   "units": 48,
+   "E1": 0,
+   "E2": 8,
+   "E3": 36,
+   "U": 4
+  },
+  {
+   "repo": "chimurai/http-proxy-middleware",
+   "stratum": "TypeScript",
+   "units": 11,
+   "E1": 0,
+   "E2": 10,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "clauderic/dnd-kit",
+   "stratum": "TypeScript",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "coleam00/context-engineering-intro",
+   "stratum": "Python",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "cordiverse/cordis",
+   "stratum": "TypeScript",
+   "units": 15,
+   "E1": 0,
+   "E2": 11,
+   "E3": 3,
+   "U": 1
+  },
+  {
+   "repo": "derv82/wifite2",
+   "stratum": "Python",
+   "units": 4,
+   "E1": 0,
+   "E2": 1,
+   "E3": 3,
+   "U": 0
+  },
+  {
+   "repo": "egoist/tsup",
+   "stratum": "TypeScript",
+   "units": 42,
+   "E1": 0,
+   "E2": 23,
+   "E3": 17,
+   "U": 2
+  },
+  {
+   "repo": "elder-plinius/OBLITERATUS",
+   "stratum": "Python",
+   "units": 126,
+   "E1": 0,
+   "E2": 96,
+   "E3": 27,
+   "U": 3
+  },
+  {
+   "repo": "electric-sql/pglite",
+   "stratum": "TypeScript",
+   "units": 58,
+   "E1": 0,
+   "E2": 27,
+   "E3": 27,
+   "U": 4
+  },
+  {
+   "repo": "electron-userland/electron-builder",
+   "stratum": "TypeScript",
+   "units": 250,
+   "E1": 0,
+   "E2": 37,
+   "E3": 207,
+   "U": 6
+  },
+  {
+   "repo": "firerpa/lamda",
+   "stratum": "Python",
+   "units": 3,
+   "E1": 0,
+   "E2": 0,
+   "E3": 2,
+   "U": 1
+  },
+  {
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "stratum": "Python",
+   "units": 7,
+   "E1": 0,
+   "E2": 0,
+   "E3": 7,
+   "U": 0
+  },
+  {
+   "repo": "github/copilot-cli",
+   "stratum": "Python",
+   "units": 4,
+   "E1": 0,
+   "E2": 0,
+   "E3": 4,
+   "U": 0
+  },
+  {
+   "repo": "gunthercox/ChatterBot",
+   "stratum": "Python",
+   "units": 53,
+   "E1": 17,
+   "E2": 13,
+   "E3": 21,
+   "U": 2
+  },
+  {
+   "repo": "homeassistant-ai/ha-mcp",
+   "stratum": "Python",
+   "units": 61,
+   "E1": 0,
+   "E2": 34,
+   "E3": 23,
+   "U": 4
+  },
+  {
+   "repo": "huntabyte/shadcn-svelte",
+   "stratum": "TypeScript",
+   "units": 7,
+   "E1": 0,
+   "E2": 2,
+   "E3": 2,
+   "U": 3
+  },
+  {
+   "repo": "icloud-photos-downloader/icloud_photos_downloader",
+   "stratum": "Python",
+   "units": 28,
+   "E1": 0,
+   "E2": 19,
+   "E3": 7,
+   "U": 2
+  },
+  {
+   "repo": "idosal/git-mcp",
+   "stratum": "TypeScript",
+   "units": 7,
+   "E1": 0,
+   "E2": 0,
+   "E3": 7,
+   "U": 0
+  },
+  {
+   "repo": "illacloud/illa-builder",
+   "stratum": "TypeScript",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 0,
+   "U": 1
+  },
+  {
+   "repo": "jaredpalmer/tsdx",
+   "stratum": "TypeScript",
+   "units": 25,
+   "E1": 0,
+   "E2": 7,
+   "E3": 17,
+   "U": 1
+  },
+  {
+   "repo": "jupyter/jupyter",
+   "stratum": "Python",
+   "units": 10,
+   "E1": 0,
+   "E2": 0,
+   "E3": 7,
+   "U": 3
+  },
+  {
+   "repo": "kelektiv/node-cron",
+   "stratum": "TypeScript",
+   "units": 9,
+   "E1": 0,
+   "E2": 4,
+   "E3": 4,
+   "U": 1
+  },
+  {
+   "repo": "logaretm/vee-validate",
+   "stratum": "TypeScript",
+   "units": 87,
+   "E1": 0,
+   "E2": 62,
+   "E3": 22,
+   "U": 3
+  },
+  {
+   "repo": "m87-labs/moondream",
+   "stratum": "Python",
+   "units": 3,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 2
+  },
+  {
+   "repo": "malwaredllc/byob",
+   "stratum": "Python",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "meta/chisel",
+   "stratum": "Python",
+   "units": 4,
+   "E1": 0,
+   "E2": 1,
+   "E3": 3,
+   "U": 0
+  },
+  {
+   "repo": "multimodal-art-projection/YuE",
+   "stratum": "Python",
+   "units": 24,
+   "E1": 0,
+   "E2": 10,
+   "E3": 13,
+   "U": 1
+  },
+  {
+   "repo": "myhhub/stock",
+   "stratum": "Python",
+   "units": 5,
+   "E1": 0,
+   "E2": 0,
+   "E3": 5,
+   "U": 0
+  },
+  {
+   "repo": "neuml/txtai",
+   "stratum": "Python",
+   "units": 207,
+   "E1": 0,
+   "E2": 53,
+   "E3": 152,
+   "U": 2
+  },
+  {
+   "repo": "numman-ali/openskills",
+   "stratum": "TypeScript",
+   "units": 3,
+   "E1": 0,
+   "E2": 0,
+   "E3": 2,
+   "U": 1
+  },
+  {
+   "repo": "open-circle/valibot",
+   "stratum": "TypeScript",
+   "units": 6,
+   "E1": 0,
+   "E2": 2,
+   "E3": 2,
+   "U": 2
+  },
+  {
+   "repo": "pdm-project/pdm",
+   "stratum": "Python",
+   "units": 264,
+   "E1": 0,
+   "E2": 148,
+   "E3": 113,
+   "U": 3
+  },
+  {
+   "repo": "pixel-agents-hq/pixel-agents",
+   "stratum": "TypeScript",
+   "units": 18,
+   "E1": 0,
+   "E2": 7,
+   "E3": 9,
+   "U": 2
+  },
+  {
+   "repo": "plouc/nivo",
+   "stratum": "TypeScript",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "prompt-toolkit/python-prompt-toolkit",
+   "stratum": "Python",
+   "units": 110,
+   "E1": 104,
+   "E2": 1,
+   "E3": 3,
+   "U": 2
+  },
+  {
+   "repo": "pterodactyl/panel",
+   "stratum": "TypeScript",
+   "units": 2,
+   "E1": 0,
+   "E2": 0,
+   "E3": 2,
+   "U": 0
+  },
+  {
+   "repo": "pytube/pytube",
+   "stratum": "Python",
+   "units": 11,
+   "E1": 0,
+   "E2": 6,
+   "E3": 4,
+   "U": 1
+  },
+  {
+   "repo": "redis/ioredis",
+   "stratum": "TypeScript",
+   "units": 23,
+   "E1": 0,
+   "E2": 13,
+   "E3": 4,
+   "U": 6
+  },
+  {
+   "repo": "rsuite/rsuite",
+   "stratum": "TypeScript",
+   "units": 13,
+   "E1": 0,
+   "E2": 6,
+   "E3": 5,
+   "U": 2
+  },
+  {
+   "repo": "santinic/audiblez",
+   "stratum": "Python",
+   "units": 8,
+   "E1": 0,
+   "E2": 5,
+   "E3": 3,
+   "U": 0
+  },
+  {
+   "repo": "sapientinc/HRM",
+   "stratum": "Python",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "stas00/ml-engineering",
+   "stratum": "Python",
+   "units": 5,
+   "E1": 0,
+   "E2": 1,
+   "E3": 3,
+   "U": 1
+  },
+  {
+   "repo": "tamaratran/fast-jev-compaction",
+   "stratum": "TypeScript",
+   "units": 3,
+   "E1": 0,
+   "E2": 1,
+   "E3": 2,
+   "U": 0
+  },
+  {
+   "repo": "toss/es-toolkit",
+   "stratum": "TypeScript",
+   "units": 106,
+   "E1": 0,
+   "E2": 78,
+   "E3": 26,
+   "U": 2
+  },
+  {
+   "repo": "trustedsec/social-engineer-toolkit",
+   "stratum": "Python",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "stratum": "TypeScript",
+   "units": 6,
+   "E1": 0,
+   "E2": 1,
+   "E3": 3,
+   "U": 2
+  },
+  {
+   "repo": "vrtmrz/obsidian-livesync",
+   "stratum": "TypeScript",
+   "units": 62,
+   "E1": 0,
+   "E2": 35,
+   "E3": 21,
+   "U": 6
+  },
+  {
+   "repo": "windingwind/zotero-better-notes",
+   "stratum": "TypeScript",
+   "units": 7,
+   "E1": 0,
+   "E2": 2,
+   "E3": 5,
+   "U": 0
+  },
+  {
+   "repo": "yoavbls/pretty-ts-errors",
+   "stratum": "TypeScript",
+   "units": 1,
+   "E1": 0,
+   "E2": 0,
+   "E3": 1,
+   "U": 0
+  }
+ ]
+}

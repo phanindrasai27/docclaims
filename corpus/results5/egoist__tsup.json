@@ -1,0 +1,486 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "egoist/tsup",
+  "n_docs": 2,
+  "n_units": 42,
+  "E1": 0,
+  "E2": 23,
+  "E3": 17,
+  "U": 2,
+  "checkable": 40,
+  "met": 23,
+  "met_share_of_checkable": 0.575,
+  "uncheckable_share": 0.0476,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "CLI": {
+    "E2": 20,
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 2
+   },
+   "USAGE": {
+    "E3": 10,
+    "E2": 1
+   },
+   "CONFIG": {
+    "E2": 1,
+    "E3": 2
+   },
+   "CAPABILITY": {
+    "E3": 3,
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm i tsup -D\n# Or Yarn\nyarn add tsup --dev\n# Or pnpm\npnpm add tsup -D",
+   "cmd": "npm i tsup (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 32,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup [...files]",
+   "cmd": "tsup [...files]",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts src/cli.ts",
+   "cmd": "tsup src/index.ts src/cli.ts",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "> This project is not actively maintained anymore. Please consider using tsdown instead. Read more in the migration guide.",
+   "canon": "status:actively maintained",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup-node src/index.ts",
+   "cmd": "tsup-node src/index.ts",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 96,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  entry: ['src/index.ts'],\n  splitting: false,\n  sourcemap: true,\n  clean: true,\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 111,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig((options) => {\n  return {\n    minify: !options.watch,\n  }\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"tsup\": {\n    \"entry\": [\"src/index.ts\"],\n    \"splitting\": false,\n    \"sourcemap\": true,\n    \"clean\": true\n  },\n  \"scripts\": {\n    \"build\": \"tsup\"\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (entry, splitting)"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"json.schemas\": [\n    {\n      \"url\": \"https://cdn.jsdelivr.net/npm/tsup/schema.json\",\n      \"fileMatch\": [\"package.json\", \"tsup.config.json\"]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 160,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Outputs `dist/a.js` and `dist/b.js`.\ntsup --entry src/a.ts --entry src/b.ts",
+   "cmd": "tsup --entry src/a.ts --entry src/b.ts",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 167,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Outputs `dist/foo.js` and `dist/bar.js`.\ntsup --entry.foo src/a.ts --entry.bar src/b.ts",
+   "cmd": "tsup --entry.foo src/a.ts --entry.bar src/b.ts",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 188,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup index.ts --dts",
+   "cmd": "tsup index.ts --dts",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 224,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup index.ts --sourcemap",
+   "cmd": "tsup index.ts --sourcemap",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 234,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup index.ts --sourcemap inline",
+   "cmd": "tsup index.ts --sourcemap inline",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 248,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --format esm,cjs,iife",
+   "cmd": "tsup src/index.ts --format esm,cjs,iife",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 274,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --format esm,cjs,iife --legacy-output",
+   "cmd": "tsup src/index.ts --format esm,cjs,iife --legacy-output",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 353,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --env.NODE_ENV production",
+   "cmd": "tsup src/index.ts --env.NODE_ENV production",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 367,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --cjsInterop",
+   "cmd": "tsup src/index.ts --cjsInterop",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 373,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --watch",
+   "cmd": "tsup src/index.ts --watch",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 381,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --watch --ignore-watch ignore-this-folder-too",
+   "cmd": "tsup src/index.ts --watch --ignore-watch ignore-this-folder-too",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 391,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --watch --onSuccess \"node dist/index.js\"",
+   "cmd": "tsup src/index.ts --watch --onSuccess \"node dist/index.js\"",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 397,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  async onSuccess() {\n    // Start some long running task\n    // Like a server\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 410,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  onSuccess() {\n    const server = http.createServer((req, res) => {\n      res.end('Hello World!')\n    })\n    server.listen(3000)\n    return () => {\n      server.close()\n    }\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 430,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --minify",
+   "cmd": "tsup src/index.ts --minify",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 436,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --minify terser",
+   "cmd": "tsup src/index.ts --minify terser",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 467,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup --loader \".jpg=base64\" --loader \".webp=file\"",
+   "cmd": "tsup --loader \".jpg=base64\" --loader \".webp=file\"",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 473,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  loader: {\n    '.jpg': 'base64',\n    '.webp': 'file',\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 488,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup src/index.ts --treeshake",
+   "cmd": "tsup src/index.ts --treeshake",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 494,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  treeshake: true,\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 540,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  esbuildPlugins: [YourPlugin],\n  esbuildOptions(options, context) {\n    options.define.foo = '\"bar\"'\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 561,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup --help",
+   "cmd": "tsup --help",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 569,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  shims: true,\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 590,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { build } from 'tsup'\n\nawait build({\n  entry: ['src/index.ts'],\n  sourcemap: true,\n  dts: true,\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (build) in src/esbuild/swc.test.ts"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 606,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsup --tsconfig tsconfig.prod.json",
+   "cmd": "tsup --tsconfig tsconfig.prod.json",
+   "status": "E2",
+   "evidence": "declared entry point tsup invoked in tests"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 619,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  entry: ['src/index.ts'],\n  splitting: false,\n  sourcemap: true,\n  clean: true,\n  swc: {\n    jsc: {\n      transform: {\n        useDefineForClassFields: true,\n      },\n    },\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 639,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"parser\": {\n    \"syntax\": \"typescript\",\n    \"decorators\": true\n  },\n  \"transform\": {\n    \"legacyDecorator\": true,\n    \"decoratorMetadata\": true\n  },\n  \"keepClassNames\": true,\n  \"target\": \"es2022\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 657,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { defineConfig } from 'tsup'\n\nexport default defineConfig({\n  entry: ['src/index.ts'],\n  splitting: false,\n  sourcemap: true,\n  clean: true,\n  swc: {\n    swcrc: true,\n  },\n})",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Developers who are using vscode or text editor which supports the JSON Language Server can leverage the tsup schema store via CDN. This schema store will provide intellisense capabilities such as completions, validations and descriptions within JSON file configurations like the   and   (tsup) proper",
+   "canon": "capability:json language",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Developers who are using vscode or text editor which supports the JSON Language Server can leverage the tsup schema store via CDN. This schema store will provide intellisense capabilities such as completions, validations and descriptions within JSON file configurations like the   and   (tsup) proper",
+   "canon": "capability:intellisense capabilities",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Since tsup version 8.0.0, you can also use   flag to generate declaration files. This flag use @microsoft/api-extractor to generate declaration files, which is more reliable than the previous   flag. It's still experimental and we are looking for feedbacks.",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "esbuild has tree shaking enabled by default, but sometimes it's not working very well, see #1794 #1435, so tsup offers an additional option to let you use Rollup for tree shaking instead:",
+   "canon": "capability:additional option",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This flag above will enable Rollup for tree shaking, and it's equivalent to the following  :",
+   "canon": "capability:rollup for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11403,
+ "size_kb": 1993,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 78,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

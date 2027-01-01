@@ -1,0 +1,303 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "multimodal-art-projection/YuE",
+  "n_docs": 8,
+  "n_units": 24,
+  "E1": 0,
+  "E2": 10,
+  "E3": 13,
+  "U": 1,
+  "checkable": 23,
+  "met": 10,
+  "met_share_of_checkable": 0.4348,
+  "uncheckable_share": 0.0417,
+  "by_type": {
+   "USAGE": {
+    "E2": 5
+   },
+   "CAPABILITY": {
+    "E3": 4,
+    "E2": 2
+   },
+   "COMPAT": {
+    "E3": 3
+   },
+   "OUTPUT": {
+    "E3": 6
+   },
+   "CLI": {
+    "E2": 3
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import json\nfrom pathlib import Path\nfrom yue2 import YuE2Pipeline\n\nrequest = json.loads(Path(\"examples/song.json\").read_text(encoding=\"utf-8\"))\nwith YuE2Pipeline.from_pretrained(\"m-a-p/YuE2-3B\", device=\"cuda\") as pipe:\n    song = pipe(**request)\n    song.save_artifacts(\"outputs/my-song\")\n    print(song.truncated)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (loads, read_text) in skills/yue2-music/instrumental/scripts/test_tools.py"
+  },
+  {
+   "file": "README.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pathlib import Path\nfrom yue2 import YuE2Pipeline\n\nwith YuE2Pipeline.from_pretrained(\"m-a-p/YuE2-3B\", device=\"cuda\") as pipe:\n    cover = pipe(\n        style=\"English, jazz-funk, warm lead vocal, Rhodes, bass and drums\",\n        lyrics=Path(\"cover-lyrics.txt\").read_text(encoding=\"utf-8\"),\n        abc=Path(\"cover-score/score.abc\").read_text(encoding=\"utf-8\"),\n        cot=\"melody\",\n        seed=42,\n    )\n    cover.save_artifacts(\"outputs/cover\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (pipe, read_text) in tests/test_instrumental_delivery.py"
+  },
+  {
+   "file": "README.md",
+   "line": 171,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import json\nfrom pathlib import Path\nfrom yue2 import YuE2Pipeline\n\nrequest = json.loads(Path(\"examples/song.json\").read_text(encoding=\"utf-8\"))\nwith YuE2Pipeline.from_pretrained(\"m-a-p/YuE2-3B\", device=\"cuda\") as pipe:\n    plan = pipe.plan(**request)\n    plan.save(\"outputs/plan\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (loads, read_text) in skills/yue2-music/instrumental/scripts/test_tools.py"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **\u26a1 YuE2-Turbo.** NOIZ's inference and serving toolkit \u2192 accelerates YuE2 and supports concurrent requests.",
+   "canon": "capability:concurrent requests.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "**Linux \u00b7 Python 3.12 \u00b7 NVIDIA GPU with BF16 support and 24 GB VRAM.** YuE2 produces 48 kHz stereo audio without quantization. Model files download from Hugging Face on first use.",
+   "canon": "compat:python3.12",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Transcribe a source recording with **\ud83e\udd17 SheetSage2**, review its melody ABC, and provide new lyrics or a target style. For covers, use **  and a score without chord symbols** so the accompaniment can adapt to the new style.",
+   "canon": "capability:new lyrics",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Zero-shot covers.** On 948 works, full-score YuE2 reaches **0.647 CLEWS mAP**, compared with **0.006 without a score**, while using the general generator without cover-specific fine-tuning. Source-identity preservation and target-style quality are measured separately; melody-only covers offer more",
+   "canon": "capability:more freedom",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/benchmarks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Full-score YuE2 leads the two external systems in production quality and Musicality as well as retrieval. Within YuE2, retaining source harmony gives the strongest work-identity retrieval, while removing chords allows greater target-style adaptation and raises quality scores. Removing the entire sco",
+   "canon": "capability:greater target-style",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/benchmarks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The results support selective control of musical content through the score. Editing regenerates the entire recording; preserved score content does not imply an identical waveform, voice, or timbre. These tables report point estimates, without a claim of statistical significance or human preference. ",
+   "canon": "capability:selective control",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/covers.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "SheetSage2 uses Python 3.10 or 3.11 and requires FFmpeg 6.1 and its shared libraries. Follow the platform setup in its model card, then run from the YuE repository root:",
+   "canon": "compat:python3.10",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/covers.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "SheetSage2 uses Python 3.10 or 3.11 and requires FFmpeg 6.1 and its shared libraries. Follow the platform setup in its model card, then run from the YuE repository root:",
+   "canon": "compat:ffmpeg6.1",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/editing.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python skills/yue2-music/scripts/abc_tools.py inspect examples/score.abc\npython skills/yue2-music/scripts/abc_tools.py inspect examples/score-jazz.abc\npython skills/yue2-music/scripts/abc_tools.py compare \\\n  examples/score.abc examples/score-jazz.abc\npython examples/generate.py --abc-file examples/score.abc \\\n  --cot full --output outputs/harmony-before\npython examples/generate.py --abc-file examples/score-jazz.abc \\\n  --cot full --output outputs/harmony-after",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/editing.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python skills/yue2-music/scripts/run_yue2.py plan \\\n  --request examples/song.json --output outputs/plan\ncp outputs/plan/score.abc edited.abc",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/editing.md",
+   "line": 38,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python skills/yue2-music/scripts/abc_tools.py inspect edited.abc\npython skills/yue2-music/scripts/abc_tools.py compare outputs/plan/score.abc edited.abc\npython examples/generate.py --request examples/song.json \\\n  --abc-file edited.abc --cot full --output outputs/edited",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/editing.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The symbolic comparison should report  : notes, timing, meter, and tempo are unchanged. That check deliberately allows different harmony. Listen to both outputs to judge whether the revised harmony is realized and whether you prefer it.",
+   "canon": "capability:different harmony.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/generation.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import json\nfrom pathlib import Path\nfrom yue2 import YuE2Pipeline\n\nrequest = json.loads(Path(\"examples/song.json\").read_text(encoding=\"utf-8\"))\nwith YuE2Pipeline.from_pretrained(\"m-a-p/YuE2-3B\", device=\"cuda\") as pipe:\n    song = pipe(**request)\n    song.save_artifacts(\"outputs/song\")\n    print(song.truncated)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (loads, read_text) in skills/yue2-music/instrumental/scripts/test_tools.py"
+  },
+  {
+   "file": "docs/generation.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "yue2 generate --request examples/song.json --output outputs/song-cli",
+   "cmd": "yue2 generate --request examples/song.json --output outputs/song-cli",
+   "status": "E2",
+   "evidence": "declared entry point yue2 invoked in tests"
+  },
+  {
+   "file": "docs/generation.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import json\nfrom pathlib import Path\nfrom yue2 import YuE2Pipeline, SymbolicPlan\n\nrequest = json.loads(Path(\"examples/song.json\").read_text(encoding=\"utf-8\"))\nwith YuE2Pipeline.from_pretrained(\"m-a-p/YuE2-3B\", device=\"cuda\") as pipe:\n    plan = pipe.plan(**request)\n    plan.save(\"outputs/plan\")\n    restored = SymbolicPlan.load(\"outputs/plan\")\n    semantic = pipe.generate_semantic(restored)\n    latents = pipe.synthesize(semantic)\n    audio = pipe.decode(latents)\n\nimport soundfile as sf\nsf.write(\"outputs/plan/audio.flac\", audio, 48000)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (loads, read_text) in skills/yue2-music/instrumental/scripts/test_tools.py"
+  },
+  {
+   "file": "docs/generation.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "yue2 validate --request examples/song.json\nyue2 validate --input requests.jsonl --config generation.json\nyue2 inspect runs/default/song\nyue2 decode runs/default/song/latent.npy --vae m-a-p/YuE2-Vae --output decoded.wav\nyue2 export --output offline-pipeline --offline",
+   "cmd": "yue2 validate --request examples/song.json",
+   "status": "E2",
+   "evidence": "declared entry point yue2 invoked in tests"
+  },
+  {
+   "file": "docs/generation.md",
+   "line": 130,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python skills/yue2-music/scripts/run_yue2.py decode \\\n  --source outputs/song --output outputs/song-benchmark \\\n  --vae m-a-p/YuE2-Vae-legacy",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/hardware.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# NVIDIA GPUs or CPU-only inference, Linux/Windows (CUDA build from PyPI).\nuv sync --extra cuda\n\n# Intel Arc/Battlemage, Linux, with the Intel GPU driver installed.\nuv sync --extra xpu\n\n# Apple Silicon, macOS 14 or later (no extra needed).\nuv sync",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/hardware.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# NVIDIA, Linux or Windows; choose a CUDA build compatible with your driver.\npython -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128\n\n# AMD, Linux with a supported ROCm 7.1 GPU/runtime.\npython -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/rocm7.1\n\n# Apple Silicon, macOS 14 or later.\npython -m pip install torch==2.14.1\n\n# Intel, with the Intel GPU driver installed.\npython -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/xpu",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/hardware.md",
+   "line": 126,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "yue2 generate --request examples/song.json --device cuda --low-vram --budget 8",
+   "cmd": "yue2 generate --request examples/song.json --device cuda --low-vram --budget 8",
+   "status": "E2",
+   "evidence": "declared entry point yue2 invoked in tests"
+  },
+  {
+   "file": "docs/hardware.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "this experimental runtime does not change the package's torch pin. Fixed-input",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 14242,
+ "size_kb": 33179,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 132,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

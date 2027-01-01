@@ -1,0 +1,246 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "pixel-agents-hq/pixel-agents",
+  "n_docs": 28,
+  "n_units": 18,
+  "E1": 0,
+  "E2": 7,
+  "E3": 9,
+  "U": 2,
+  "checkable": 16,
+  "met": 7,
+  "met_share_of_checkable": 0.4375,
+  "uncheckable_share": 0.1111,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "CLI": {
+    "E2": 2
+   },
+   "ENDORSE": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E3": 1,
+    "E2": 4
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "CONFIG": {
+    "E3": 7
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 86,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install --global pixel-agents\npixel-agents",
+   "cmd": "npm install --global pixel-agents (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 93,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pixel-agents --port 3100\npixel-agents --host 127.0.0.1 --port 3100\npixel-agents --no-terminal\npixel-agents --help",
+   "cmd": "pixel-agents --port 3100",
+   "status": "E2",
+   "evidence": "declared entry point pixel-agents invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 107,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "   pixel-agents --port 3100 --allowed-host my-computer.my-tailnet.ts.net",
+   "cmd": "pixel-agents --port 3100 --allowed-host my-computer.my-tailnet.ts.net",
+   "status": "E2",
+   "evidence": "declared entry point pixel-agents invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "- **Nothing is installed.** Nothing is written to your   files. The office adds   to the agents it launches or resumes, so agents started outside the office (in your own terminal, or adopted by Watch All Sessions) never get it.",
+   "canon": "endorse:adopted by",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Intro's last step offers a guided tour, saying up front what yes does, because the tour is run by a **real Claude Code session**: the greeter (Byte, unless you renamed that character) walks to a free desk, sits down, and becomes an agent with its own terminal and card: the Guide. It tells you wh",
+   "canon": "capability:guided tour",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To build from source, run the tests, or add support for another agent CLI, see CONTRIBUTING.md. It covers setup, the project structure, how an event reaches the office, the asset format, and the hosted test reports. The end-to-end suite is described in e2e/README.md.",
+   "canon": "capability:for another",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "CONTEXT.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The first-run tour the Greeter speaks: welcome, getting Claude Code (only when it isn't installed), signing it in (only when it is installed and holds no login; the choices wait for it), choices, all set. The choices step asks for live updates (hooks), the usage bars and the Pixel Office MCP, one bo",
+   "canon": "capability:only what",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/0005-interactive-furniture-ships-code-run-apart-from-the-office.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "A **panel** a program draws is its own page in a sandboxed frame inside a surface the office",
+   "canon": "sec:sandboxed",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "docs/design/characters.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- **Renderer** ( , DOM-free): per piece its art file + the profile's edits, tinted ( , the artifact's rounding \u2014 not office/colorize.ts) and stacked in   order (earrings   hair in the back view), then the reading glasses (not for   eye shapes) and the paper. Layer and sheet caches key edits by conte",
+   "canon": "status:alpha",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/design/characters.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Custom items** ( ,  , the pixel editor's Item section  ): a worn piece exports as a piece sheet (the piece alone, art + this character's edits, uncoloured, 128\u00d796 PNG \u2014 the wardrobe art's own form; a 112\u00d796 one from before the seated frame still imports, and older custom items decode the same wa",
+   "canon": "capability:only the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"MY_ITEM\",\n  \"name\": \"My Item\",\n  \"category\": \"decor\",\n  \"type\": \"asset\",\n  \"file\": \"MY_ITEM.png\",\n  \"width\": 16,\n  \"height\": 16,\n  \"footprintW\": 1,\n  \"footprintH\": 1,\n  \"canPlaceOnWalls\": false,\n  \"canPlaceOnSurfaces\": false,\n  \"backgroundTiles\": 0\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 128,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"MY_DESK\",\n  \"name\": \"My Desk\",\n  \"category\": \"desks\",\n  \"type\": \"group\",\n  \"groupType\": \"rotation\",\n  \"rotationScheme\": \"2-way\",\n  \"canPlaceOnWalls\": false,\n  \"canPlaceOnSurfaces\": false,\n  \"backgroundTiles\": 1,\n  \"members\": [\n    {\n      \"type\": \"asset\",\n      \"id\": \"MY_DESK_FRONT\",\n      \"file\": \"MY_DESK_FRONT.png\",\n      \"width\": 32,\n      \"height\": 32,\n      \"footprintW\": 2,\n      \"footprintH\": 2,\n      \"orientation\": \"front\"\n    },\n    {\n      \"type\": \"asset\",\n      \"id\": \"MY_DESK_SIDE\",\n      \"file\": \"MY_DESK_SIDE.png\",\n      \"width\": 16,\n      \"height\": 32,\n      \"footprintW\": 1,\n      \"footprintH\": 2,\n      \"orientation\": \"side\"\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 168,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"MY_CHAIR\",\n  \"name\": \"My Chair\",\n  \"category\": \"chairs\",\n  \"type\": \"group\",\n  \"groupType\": \"rotation\",\n  \"rotationScheme\": \"3-way-mirror\",\n  \"canPlaceOnWalls\": false,\n  \"canPlaceOnSurfaces\": false,\n  \"backgroundTiles\": 0,\n  \"members\": [\n    {\n      \"type\": \"asset\",\n      \"id\": \"MY_CHAIR_FRONT\",\n      \"file\": \"MY_CHAIR_FRONT.png\",\n      \"width\": 16,\n      \"height\": 16,\n      \"footprintW\": 1,\n      \"footprintH\": 1,\n      \"orientation\": \"front\"\n    },\n    {\n      \"type\": \"asset\",\n      \"id\": \"MY_CHAIR_BACK\",\n      \"file\": \"MY_CHAIR_BACK.png\",\n      \"width\": 16,\n      \"height\": 16,\n      \"footprintW\": 1,\n      \"footprintH\": 1,\n      \"orientation\": \"back\"\n    },\n    {\n      \"type\": \"asset\",\n      \"id\": \"MY_CHAIR_SIDE\",\n      \"file\": \"MY_CHAIR_SIDE.png\",\n      \"width\": 16,\n      \"height\": 16,\n      \"footprintW\": 1,\n      \"footprintH\": 1,\n      \"orientation\": \"side\",\n      \"mirrorSide\": true\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"interactive\": {\n  \"agentUse\": \"workstation\",\n  \"label\": {\n    \"name\": \"PC\",\n    \"lines\": [\n      { \"when\": \"panelInUse\", \"text\": \"Shell in {panel}\" },\n      { \"when\": \"agentSeated\", \"text\": \"{agent} works here\" },\n      { \"when\": \"free\", \"text\": \"Free\" }\n    ]\n  },\n  \"panel\": \"terminal\",\n  \"states\": [{ \"state\": \"on\", \"when\": [\"agentWorking\", \"panelInUse\"] }]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 293,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"interactive\": {\n  \"agentUse\": \"workstation\",\n  \"states\": [{ \"state\": \"on\", \"when\": \"agentWorking\" }]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/external-assets.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   in this repo also provides a visual editor for creating and editing manifests.",
+   "canon": "capability:visual editor",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/research/claude-harness-spawn-formats.md",
+   "line": 179,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"agentType\": \"general-purpose\",\n  \"description\": \"Foreground sub-agent fixture (B)\",\n  \"toolUseId\": \"toolu_01JAsN89upg4q4cp9itv3mCd\",\n  \"spawnDepth\": 1,\n  \"model\": \"sonnet\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/research/claude-harness-spawn-formats.md",
+   "line": 225,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"agentType\": \"general-purpose\",\n  \"description\": \"Spawn probemate2 test agent\",\n  \"name\": \"probemate2\",\n  \"toolUseId\": \"toolu_01W2Uk84YaqswF5Sbm2NU2ZT\",\n  \"spawnDepth\": 1\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 10853,
+ "size_kb": 7827,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1126,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

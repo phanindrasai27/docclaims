@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "clauderic/dnd-kit",
+  "n_docs": 1,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 0,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": true,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 122,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Install dependencies\nbun install\n\n# Build all packages\nbun run build\n\n# Run dev mode\nbun run dev",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 18302,
+ "size_kb": 13109,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1060,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

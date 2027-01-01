@@ -1,0 +1,121 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "huntabyte/shadcn-svelte",
+  "n_docs": 40,
+  "n_units": 7,
+  "E1": 0,
+  "E2": 2,
+  "E3": 2,
+  "U": 3,
+  "checkable": 4,
+  "met": 2,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.4286,
+  "by_type": {
+   "QUALITY": {
+    "U": 3
+   },
+   "CAPABILITY": {
+    "E2": 2,
+    "E3": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "This project is supported by the following beautiful people/organizations:",
+   "canon": "quality:beautiful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/changelog/2024-02-resizable.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Formsnap has been completely rewritten to be more flexible, easier to use, and less opinionated. This means we've had to make some changes to the way we use it in  , but once you get the hang of it, you'll find it's much more powerful and less restrictive than the previous iteration.",
+   "canon": "quality:opinionated",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/changelog/2024-02-resizable.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Formsnap has been completely rewritten to be more flexible, easier to use, and less opinionated. This means we've had to make some changes to the way we use it in  , but once you get the hang of it, you'll find it's much more powerful and less restrictive than the previous iteration.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/content/changelog/2024-03-blocks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "v0 only supports React at the moment, so you can't customize them like you can the original from shadcn/ui. However, if having support for Svelte interests you, I'm sure the v0 team would love to hear about it. :)",
+   "canon": "capability:for svelte",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/content/changelog/2024-03-blocks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "It supports both vertical and horizontal scrolling, and is designed to provide a consistent experience across all browsers and platforms.",
+   "canon": "capability:consistent experience",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/changelog/2025-05-tailwind-v4.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Tailwind v4 support has officially landed. You can see a full demo of the refreshed styles that come with it here: https://v4.shadcn-svelte.com.",
+   "canon": "capability:has officially",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/content/changelog/2025-05-tailwind-v4.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We've added support for custom/remote registries - This means you can publish your own components and share them with the community via the   CLI.",
+   "canon": "capability:for custom/remote",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 9311,
+ "size_kb": 41636,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 6202,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

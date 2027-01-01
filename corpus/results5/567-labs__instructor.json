@@ -1,0 +1,1777 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "567-labs/instructor",
+  "n_docs": 40,
+  "n_units": 170,
+  "E1": 0,
+  "E2": 139,
+  "E3": 29,
+  "U": 2,
+  "checkable": 168,
+  "met": 139,
+  "met_share_of_checkable": 0.8274,
+  "uncheckable_share": 0.0118,
+  "by_type": {
+   "USAGE": {
+    "E2": 100,
+    "E3": 15
+   },
+   "INSTALL": {
+    "E3": 2
+   },
+   "CAPABILITY": {
+    "E2": 11,
+    "E3": 9
+   },
+   "OUTPUT": {
+    "E3": 2
+   },
+   "CONFIG": {
+    "E2": 1,
+    "E3": 1
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "CLI": {
+    "E2": 25
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "COMPAT": {
+    "E2": 1
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": true,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\n# Define what you want\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# Extract it from natural language\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\nuser = client.chat.completions.create(\n    response_model=User,\n    reasoning_effort=\"none\",\n    messages=[{\"role\": \"user\", \"content\": \"John is 25 years old\"}],\n)\n\nprint(user)  # User(name='John', age=25)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "README.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install instructor",
+   "cmd": "pip install instructor (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 120,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "uv add instructor\npoetry add instructor",
+   "cmd": "uv add instructor (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 193,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import Partial\n\nfor partial_user in client.chat.completions.create(\n    response_model=Partial[User],\n    messages=[{\"role\": \"user\", \"content\": \"...\"}],\n    stream=True,\n):\n    print(partial_user)\n    # User(name=None, age=None)\n    # User(name=\"John\", age=None)\n    # User(name=\"John\", age=25)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "README.md",
+   "line": 250,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel\nimport instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass Product(BaseModel):\n    name: str\n    price: float\n    in_stock: bool\n\n\nproduct = client.chat.completions.create(\n    response_model=Product,\n    messages=[{\"role\": \"user\", \"content\": \"iPhone 15 Pro, $999, available now\"}],\n)\n\nprint(product)\n# Product(name='iPhone 15 Pro', price=999.0, in_stock=True)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, Product) in tests/llm/test_genai/test_decimal.py"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**vs Raw JSON mode**: Instructor provides automatic validation, retries, streaming, and nested object support. No manual schema writing.",
+   "canon": "capability:automatic validation",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.zh.md",
+   "line": 9,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\n# \u5b9a\u4e49\u60a8\u671f\u671b\u7684\u6570\u636e\u7ed3\u6784\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# \u4ece\u81ea\u7136\u8bed\u8a00\u4e2d\u76f4\u63a5\u63d0\u53d6\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\nuser = client.chat.completions.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"John is 25 years old\"}],\n)\n\nprint(user)  # User(name='John', age=25)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 199,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Serve documentation locally with hot reload\nuv run mkdocs serve\n\n# Build documentation for production\n./build_mkdocs.sh",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The library enables structured LLM outputs using Pydantic models across multiple providers with type safety.",
+   "canon": "capability:structured llm",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from __future__ import annotations\n\nfrom typing import Any, overload\n\nimport instructor\nfrom ...core.client import AsyncInstructor, Instructor\n\n# Import the provider's SDK\nfrom {provider_sdk} import {SyncClient}, {AsyncClient}  # Replace with actual imports\n\n\n@overload\ndef from_{provider}(\n    client: {SyncClient},\n    mode: instructor.Mode = instructor.Mode.{PROVIDER}_TOOLS,  # Default mode\n    **kwargs: Any,\n) -> Instructor: ...\n\n\n@overload  \ndef from_{provider}(\n    client: {AsyncClient},\n    mode: instructor.Mode = instructor.Mode.{PROVIDER}_TOOLS,  # Default mode\n    **kwargs: Any,\n) -> AsyncInstructor: ...\n\n\ndef from_{provider}(\n    client: {SyncClient} | {AsyncClient},\n    mode: instructor.Mode = instructor.Mode.{PROVIDER}_TOOLS,  # Default mode\n    **kwargs: Any,\n) -> Instructor | AsyncInstructor:\n    \"\"\"\n    Create an instructor client from a {Provider} client\n    \n    Args:\n        client: {Provider} sync or async client instance\n        mode: Mode to use for structured outputs\n        **kwargs: Additional arguments passed to instructor client\n        \n    Returns:\n        Instructor or AsyncInstructor instance\n    \"\"\"\n    # Define valid modes for this provider\n    valid_modes = {\n        instructor.Mode.{PROVIDER}_TOOLS,\n        instructor.Mode.{PROVIDER}_JSON,\n        # Add other modes your provider supports\n    }\n\n    # Validate mode\n    if mode not in valid_modes:\n        from ...core.exceptions import ModeError\n        raise ModeError(\n            mode=str(mode),\n            provider=\"{Provider}\",\n            valid_modes=[str(m) for m in valid_modes],\n        )\n\n    # Validate client type  \n    if not isinstance(client, ({AsyncClient}, {SyncClient})):\n        from ...core.exceptions import ClientError\n        raise ClientError(\n            f\"Client must be an instance of {SyncClient} or {AsyncClient}. \"\n            f\"Got: {type(client).__name__}\"\n        )\n\n    # Handle async client\n    if isinstance(client, {AsyncClient}):\n        \n        async def ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ClientError, overload) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 165,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "\"\"\"\nMode handlers for {Provider} provider\n\nEach handler knows how to:\n1. Format requests for the specific mode (TOOLS, JSON, etc.)\n2. Parse responses back into Pydantic models\n3. Handle provider-specific response formats\n\"\"\"\n\nfrom typing import Dict, Any, Type, Union\nfrom pydantic import BaseModel\nfrom instructor.mode import Mode\nfrom instructor.function_calls import openai_schema\nimport json\n\nclass BaseModeHandler:\n    \"\"\"Base class for mode handlers\"\"\"\n    \n    def __init__(self, provider):\n        self.provider = provider\n    \n    def prepare_request(\n        self, \n        response_model: Type[BaseModel], \n        messages: list, \n        model: str, \n        **kwargs\n    ) -> Dict[str, Any]:\n        \"\"\"Prepare request for this mode\"\"\"\n        raise NotImplementedError\n    \n    def parse_response(self, response: Any, response_model: Type[BaseModel]) -> BaseModel:\n        \"\"\"Parse provider response into Pydantic model\"\"\"\n        raise NotImplementedError\n\nclass ToolsHandler(BaseModeHandler):\n    \"\"\"Handler for function/tool calling mode\"\"\"\n    \n    def prepare_request(self, response_model, messages, model, **kwargs):\n        # Convert Pydantic model to function schema\n        schema = openai_schema(response_model)\n        \n        return {\n            \"model\": model,\n            \"messages\": messages,\n            \"tools\": [{\n                \"type\": \"function\",\n                \"function\": schema\n            }],\n            \"tool_choice\": \"auto\",  # or provider-specific equivalent\n            **kwargs\n        }\n    \n    def parse_response(self, response, response_model):\n        # Extract function call from response\n        # This is provider-specific - adapt to your provider's response format\n        \n        if hasattr(response, 'choices') and response.choices:\n            choice = response.choices[0]\n            if hasattr(choice.message, 'tool_calls') and choice.message.tool_calls:\n                tool_call = choice.message.tool_calls[0]\n                function",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (mode, ToolsHandler) in tests/test_anthropic_bedrock_caller.py"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 289,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nname = \"instructor-{provider}\"\nversion = \"0.1.0\"\ndescription = \"Instructor provider for {Provider Name}\"\nauthors = [\n    {name = \"Your Name\", email = \"your.email@example.com\"}\n]\nlicense = {text = \"MIT\"}\nrequires-python = \">=3.9\"\ndependencies = [\n    \"instructor-core>=2.0.0,<3.0.0\",\n    \"{provider_sdk}>=X.X.X,<Y.0.0\",  # Replace with actual version constraints\n    \"pydantic>=2.8.0,<3.0.0\",\n]\n\nreadme = \"README.md\"\nkeywords = [\"instructor\", \"llm\", \"structured-output\", \"{provider}\"]\n\n[project.urls]\nHomepage = \"https://github.com/instructor-ai/instructor\"\nDocumentation = \"https://python.useinstructor.com\"\nRepository = \"https://github.com/instructor-ai/instructor\"\n\n[project.optional-dependencies]\ndev = [\n    \"pytest>=8.3.3,<9.0.0\",\n    \"pytest-asyncio>=0.24.0,<1.0.0\", \n    \"pytest-mock>=3.12.0\",\n    \"responses>=0.24.0\",  # For HTTP mocking\n    \"python-dotenv>=1.0.1\",\n]\n\n# Register the provider with instructor's plugin system\n[project.entry-points.\"instructor.providers\"]\n{provider} = \"instructor_{provider}:{Provider}Provider\"\n\n[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\nmarkers = [\n    \"unit: Unit tests (fast, no external dependencies)\",\n    \"integration: Integration tests (may require API keys)\", \n    \"live: Live API tests (requires valid API key)\"\n]\n\n[tool.ruff]\ntarget-version = \"py39\"\nline-length = 88\n\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"W\", \"I\", \"N\", \"B\", \"A\", \"C4\", \"T20\"]\nignore = [\"E501\"]  # Line too long (handled by formatter)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (Documentation, requires)"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 387,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\n# Replace with actual model names your provider supports\nmodels = [\"provider-model-name-1\", \"provider-model-name-2\"]\n\n# Replace with actual modes your provider supports\nmodes = [\n    instructor.Mode.{PROVIDER}_TOOLS,\n    instructor.Mode.{PROVIDER}_JSON,\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 404,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom {provider_sdk} import {SyncClient}, {AsyncClient}  # Replace with actual imports\nfrom pydantic import BaseModel, field_validator\nimport pytest\nfrom itertools import product\nfrom .util import models, modes\n\n\nclass User(BaseModel):\n    \"\"\"Standard test model\"\"\"\n    name: str\n    age: int\n\n\n@pytest.mark.parametrize(\"model, mode\", product(models, modes))\ndef test_{provider}_sync(model: str, mode: instructor.Mode, client):\n    \"\"\"Test basic sync functionality\"\"\"\n    client = instructor.from_{provider}(client, mode=mode)\n\n    resp = client.chat.completions.create(\n        model=model,\n        messages=[\n            {\n                \"role\": \"user\",\n                \"content\": \"Extract a user from this sentence: Ivan is 27 and lives in Singapore\",\n            },\n        ],\n        response_model=User,\n    )\n\n    assert resp.name.lower() == \"ivan\"\n    assert resp.age == 27\n\n\n@pytest.mark.parametrize(\"model, mode\", product(models, modes))\ndef test_{provider}_sync_validated(model: str, mode: instructor.Mode, client):\n    \"\"\"Test sync with validation retries\"\"\"\n    class ValidatedUser(BaseModel):\n        name: str\n        age: int\n\n        @field_validator(\"name\")\n        def name_validator(cls, v: str) -> str:\n            if not v.isupper():\n                raise ValueError(\n                    f\"All letters in the name must be uppercase (Eg. JOHN, SMITH) - {v} is not a valid example.\"\n                )\n            return v\n\n    client = instructor.from_{provider}(client, mode=mode)\n\n    resp = client.chat.completions.create(\n        model=model,\n        messages=[\n            {\n                \"role\": \"user\", \n                \"content\": \"Extract a user from this sentence: Ivan is 27 and lives in Singapore\",\n            },\n        ],\n        max_retries=5,\n        response_model=ValidatedUser,\n    )\n\n    assert resp.name == \"IVAN\"\n    assert resp.age == 27\n\n\n@pytest.mark.parametrize(\"model, mode\", product(models, modes))\n@pytest.mark.asyncio(scope=\"sessi",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, parametrize) in tests/test_batch_temperature.py"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 565,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# In [project.optional-dependencies]\n{provider} = [\"{provider_sdk}>=X.X.X,<Y.0.0\"]  # Replace with actual version\n\n# In [dependency-groups] \n{provider} = [\"{provider_sdk}>=X.X.X,<Y.0.0\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 599,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from {provider_sdk} import {SyncClient}\nimport instructor\nfrom pydantic import BaseModel\n\n# Initialize the client\nclient = {SyncClient}()\n\n# Enable instructor patches\nclient = instructor.from_{provider}(client)\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n# Extract structured data\nuser = client.chat.completions.create(\n    model=\"your-model-name\",\n    messages=[{\"role\": \"user\", \"content\": \"Extract: Jason is 25 years old\"}],\n    response_model=User\n)\n\nprint(user.name)  # Jason\nprint(user.age)   # 25",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 627,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from {provider_sdk} import {AsyncClient}\nimport instructor\nfrom pydantic import BaseModel\nimport asyncio\n\n# Initialize async client\nclient = {AsyncClient}()\n\n# Enable instructor patches\nclient = instructor.from_{provider}(client)\n\nclass User(BaseModel):\n    name: str\n    age: int\n\nasync def extract_user():\n    user = await client.chat.completions.create(\n        model=\"your-model-name\",\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Jason is 25 years old\"}],\n        response_model=User\n    )\n    return user\n\n# Run async function\nuser = asyncio.run(extract_user())\nprint(user.name)  # Jason\nprint(user.age)   # 25",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "NEW_PROVIDER_AGENT_INSTRUCTIONS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Create a complete, production-ready provider package for the instructor library that:",
+   "canon": "status:production-ready",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/architecture.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import openai\nimport instructor\nfrom pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n    age: int\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nmodel = client.create(\n    model=\"gpt-6-luna\",\n    messages=[{\"role\": \"user\", \"content\": \"{'name': 'Ada', 'age': 37}\"}],\n    response_model=User,            # triggers schema/tool wiring + parsing\n    max_retries=3,                  # tenacity-backed validation retries\n    strict=True,                    # strict JSON parsing if supported\n)\n\n# Access raw provider response if needed\nraw = model._raw_response",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/architecture.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport openai\nimport instructor\nfrom pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n    age: int\n\nasync def main():\n    aclient = instructor.from_provider(\"openai/gpt-6-luna\", async_client=True)\n    model = await aclient.create(\n        model=\"gpt-6-luna\",\n        messages=[{\"role\": \"user\", \"content\": \"{\\\"name\\\": \\\"Ada\\\", \\\"age\\\": 37}\"}],\n        response_model=User,\n        max_retries=3,\n        strict=True,\n    )\n    print(model)\n\nasyncio.run(main())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/architecture.md",
+   "line": 134,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.mode import Mode\n\nresult = client.create(\n    model=\"gpt-6-luna\",\n    messages=[{\"role\": \"user\", \"content\": \"Extract person and event info.\"}],\n    response_model=[PersonInfo, EventInfo],\n    mode=Mode.PARALLEL_TOOLS,\n)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/architecture.md",
+   "line": 154,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.core.hooks import HookName\n\nclient.on(HookName.COMPLETION_KWARGS, lambda **kw: print(\"KWARGS\", kw))\nclient.on(HookName.PARSE_ERROR, lambda e: print(\"PARSE\", e))",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch --help\n\n Usage: instructor batch [OPTIONS] COMMAND [ARGS]...\n\n Manage OpenAI Batch jobs\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 --help          Show this message and exit.                                  \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Commands \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 cancel             Cancel a batch job                                        \u2502\n\u2502 create             Create batch job using BatchProcessor                     \u2502\n\u2502 create-from-file   Create a batch job from a file                            \u2502\n\u2502 delete             Delete a completed batch job                              \u2502\n\u2502 download-file      Download the file associated with a batch job             \u2502\n\u2502 list               See all existing batch jobs                               \u2502\n\u2502 results            Retrieve results from a batch job                         \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor batch --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch list --help\n\n Usage: instructor batch list [OPTIONS]\n\n See all existing batch jobs\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 --limit                                  INTEGER  Total number of batch jobs \u2502\n\u2502                                                   to show                    \u2502\n\u2502                                                   [default: 10]              \u2502\n\u2502 --poll                                   INTEGER  Time in seconds to wait    \u2502\n\u2502                                                   for the batch job to       \u2502\n\u2502                                                   complete                   \u2502\n\u2502                                                   [default: 10]              \u2502\n\u2502 --screen           --no-screen                    Enable or disable screen   \u2502\n\u2502                                                   output                     \u2502\n\u2502                                                   [default: no-screen]       \u2502\n\u2502 --live             --no-live                      Enable live polling to     \u2502\n\u2502                                                   continuously update the    \u2502\n\u2502                                                   table                      \u2502\n\u2502                                                   [default: no-live]         \u2502\n\u2502 --provider                               TEXT     Provider to use (e.g.,     \u2502\n\u2502                                                   'openai', 'anthropic')     \u2502\n\u2502                                                   [default: openai]          \u2502\n\u2502 --use-anthropic    --no-use-anthropic             [DEPRECATED] Use --model   \u2502\n\u2502                                                   instead. Use Anthropic API \u2502\n\u2502                                                   instead of OpenAI          \u2502\n\u2502                                                   [default:                  \u2502\n\u2502                                                   no-use-anthropic]          \u2502\n\u2502 --help                          ",
+   "cmd": "instructor batch list --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch list --provider openai --limit 3\n\n                                         Openai Batch Jobs\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Batch ID           \u2503 Status     \u2503 Created    \u2503 Started    \u2503 Duration\u2503 Completed\u2503 Failed \u2503 Total \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 batch_abc123...    \u2502 completed  \u2502 07/07      \u2502 07/07      \u2502 2m      \u2502 15       \u2502 0      \u2502 15    \u2502\n\u2502                    \u2502            \u2502 23:48      \u2502 23:48      \u2502         \u2502          \u2502        \u2502       \u2502\n\u2502 batch_def456...    \u2502 processing \u2502 07/07      \u2502 07/07      \u2502 45m     \u2502 8        \u2502 0      \u2502 10    \u2502\n\u2502                    \u2502            \u2502 22:30      \u2502 22:31      \u2502         \u2502          \u2502        \u2502       \u2502\n\u2502 batch_ghi789...    \u2502 failed     \u2502 07/07      \u2502 N/A        \u2502 N/A     \u2502 0        \u2502 5      \u2502 5     \u2502\n\u2502                    \u2502            \u2502 21:15      \u2502            \u2502         \u2502          \u2502        \u2502       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n$ instructor batch list --provider anthropic --limit 2\n\n                                           Anthropic Batch Jobs\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Batch ID             \u2503 Status     \u2503 Created    \u2503 Started    \u2503 Duration\u2503 Succeeded\u2503 Errored \u2503 Processing  \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 msgbatch_abc123...   \u2502 completed  \u2502 07/08      \u2502 07/08      \u2502 1m      \u2502 20       \u2502 0       \u2502 0           \u2502\n\u2502                      \u2502            \u2502 03:47      \u2502 03:47      \u2502         \u2502          \u2502         \u2502             \u2502\n\u2502 msgbatch_def456...   \u2502 processing \u2502 07/08      \u2502 07/08      \u2502 15m     \u2502 5        \u2502 0       \u2502 10          \u2502\n\u2502                      \u2502            \u2502 03:30      \u2502 03:30      \u2502         \u2502          \u2502         \u2502             \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+   "cmd": "instructor batch list --provider openai --limit 3",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 111,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch create-from-file --help\n\n Usage: instructor batch create-from-file [OPTIONS]\n\n Create a batch job from a file\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 *  --file-path                                  TEXT  File containing the    \u2502\n\u2502                                                       batch job requests     \u2502\n\u2502                                                       [default: None]        \u2502\n\u2502                                                       [required]             \u2502\n\u2502    --model                                      TEXT  Model in format        \u2502\n\u2502                                                       'provider/model-name'  \u2502\n\u2502                                                       (e.g., 'openai/gpt-6-luna', \u2502\n\u2502                                                       'anthropic/claude-h\u2026 \u2502\n\u2502                                                       [default:              \u2502\n\u2502                                                       openai/gpt-6-luna]    \u2502\n\u2502    --description                                TEXT  Description/metadata   \u2502\n\u2502                                                       for the batch job      \u2502\n\u2502                                                       [default: Instructor   \u2502\n\u2502                                                       batch job]             \u2502\n\u2502    --completion-window                          TEXT  Completion window for  \u2502\n\u2502                                                       the batch job (OpenAI  \u2502\n\u2502                                                       only)                  \u2502\n\u2502                                                       [default: 24h]         \u2502\n\u2502    --use-anthropic        --no-use-anthropic          [DEPRECATED] Use       \u2502\n\u2502                                                       --model instead. Use   \u2502\n\u2502                                                       Anthropic API instead  \u2502\n\u2502                                                       of OpenAI              \u2502\n\u2502    ",
+   "cmd": "instructor batch create-from-file --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# OpenAI batch with custom metadata\ninstructor batch create-from-file \\\n    --file-path batch_requests.jsonl \\\n    --model \"openai/gpt-6-luna\" \\\n    --description \"Email classification batch - production v2.1\" \\\n    --completion-window \"24h\"\n\n# Anthropic batch\ninstructor batch create-from-file \\\n    --file-path batch_requests.jsonl \\\n    --model \"anthropic/claude-haiku-5-5\" \\\n    --description \"Text analysis batch\"",
+   "cmd": "instructor batch create-from-file \\",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 167,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.batch import BatchProcessor\nfrom pydantic import BaseModel, Field\nfrom typing import Literal\n\nclass Classification(BaseModel):\n    label: Literal[\"SPAM\", \"NOT_SPAM\"] = Field(\n        ..., description=\"Whether the email is spam or not\"\n    )\n\n# Create processor\nprocessor = BatchProcessor(\"openai/gpt-6-luna\", Classification)\n\n# Prepare message conversations\nmessages_list = [\n    [\n        {\"role\": \"system\", \"content\": \"Classify the following email\"},\n        {\"role\": \"user\", \"content\": \"Hello there I'm a Nigerian prince and I want to give you money\"}\n    ],\n    [\n        {\"role\": \"system\", \"content\": \"Classify the following email\"},\n        {\"role\": \"user\", \"content\": \"Meeting with Thomas has been set at Friday next week\"}\n    ]\n]\n\n# Create batch file\nprocessor.create_batch_from_messages(\n    messages_list=messages_list,\n    file_path=\"batch_requests.jsonl\",\n    max_tokens=100,\n    temperature=0.1\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (BatchProcessor, create_batch_from_messages) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 207,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch cancel --help\n\n Usage: instructor batch cancel [OPTIONS]\n\n Cancel a batch job\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 *  --batch-id                               TEXT  Batch job ID to cancel     \u2502\n\u2502                                                   [default: None]            \u2502\n\u2502                                                   [required]                 \u2502\n\u2502    --provider                               TEXT  Provider to use (e.g.,     \u2502\n\u2502                                                   'openai', 'anthropic')     \u2502\n\u2502                                                   [default: openai]          \u2502\n\u2502    --use-anthropic    --no-use-anthropic          [DEPRECATED] Use           \u2502\n\u2502                                                   --provider 'anthropic'     \u2502\n\u2502                                                   instead. Use Anthropic API \u2502\n\u2502                                                   instead of OpenAI          \u2502\n\u2502                                                   [default:                  \u2502\n\u2502                                                   no-use-anthropic]          \u2502\n\u2502    --help                                         Show this message and      \u2502\n\u2502                                                   exit.                      \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor batch cancel --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 234,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Cancel OpenAI batch\ninstructor batch cancel --batch-id batch_abc123 --provider openai\n\n# Cancel Anthropic batch\ninstructor batch cancel --batch-id msgbatch_def456 --provider anthropic",
+   "cmd": "instructor batch cancel --batch-id batch_abc123 --provider openai",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 246,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch delete --help\n\n Usage: instructor batch delete [OPTIONS]\n\n Delete a completed batch job\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 *  --batch-id        TEXT  Batch job ID to delete [default: None] [required] \u2502\n\u2502    --provider        TEXT  Provider to use (e.g., 'openai', 'anthropic')     \u2502\n\u2502                            [default: openai]                                 \u2502\n\u2502    --help                  Show this message and exit.                       \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor batch delete --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 263,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Delete Anthropic batch (supported)\ninstructor batch delete --batch-id msgbatch_abc123 --provider anthropic\n\n# Try to delete OpenAI batch (shows helpful message)\ninstructor batch delete --batch-id batch_ghi789 --provider openai\n# Note: OpenAI does not support batch deletion via API",
+   "cmd": "instructor batch delete --batch-id msgbatch_abc123 --provider anthropic",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 276,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch results --help\n\n Usage: instructor batch results [OPTIONS]\n\n Retrieve results from a batch job\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 *  --batch-id           TEXT  Batch job ID to get results from               \u2502\n\u2502                               [default: None]                                \u2502\n\u2502                               [required]                                     \u2502\n\u2502 *  --output-file        TEXT  File to save the results to [default: None]    \u2502\n\u2502                               [required]                                     \u2502\n\u2502    --model              TEXT  Model in format 'provider/model-name' (e.g.,   \u2502\n\u2502                               'openai/gpt-6-luna', 'anthropic/claude-haiku-5-5')   \u2502\n\u2502                               [default: openai/gpt-6-luna]                  \u2502\n\u2502    --help                     Show this message and exit.                    \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor batch results --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 298,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Get OpenAI batch results\ninstructor batch results \\\n    --batch-id batch_abc123 \\\n    --output-file openai_results.jsonl \\\n    --model \"openai/gpt-6-luna\"\n\n# Get Anthropic batch results\ninstructor batch results \\\n    --batch-id msgbatch_def456 \\\n    --output-file anthropic_results.jsonl \\\n    --model \"anthropic/claude-haiku-5-5\"",
+   "cmd": "instructor batch results \\",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 316,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor batch download-file --help\n\n Usage: instructor batch download-file [OPTIONS]\n\n Download the file associated with a batch job\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 *  --batch-id                  TEXT  Batch job ID to download                \u2502\n\u2502                                      [default: None]                         \u2502\n\u2502                                      [required]                              \u2502\n\u2502 *  --download-file-path        TEXT  Path to download file to                \u2502\n\u2502                                      [default: None]                         \u2502\n\u2502                                      [required]                              \u2502\n\u2502    --provider                  TEXT  Provider to use (e.g., 'openai',        \u2502\n\u2502                                      'anthropic')                            \u2502\n\u2502                                      [default: openai]                       \u2502\n\u2502    --help                            Show this message and exit.             \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor batch download-file --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The instructor CLI provides comprehensive functionalities for managing batch jobs across multiple providers with a unified interface. This multi-provider support allows users to leverage the strengths of different AI providers for their batch processing needs.",
+   "canon": "capability:comprehensive functionalities",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/cli/batch.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The instructor CLI provides comprehensive functionalities for managing batch jobs across multiple providers with a unified interface. This multi-provider support allows users to leverage the strengths of different AI providers for their batch processing needs.",
+   "canon": "capability:allows users",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor jobs --help\n\n Usage: instructor jobs [OPTIONS] COMMAND [ARGS]...\n\n Monitor and create fine tuning jobs\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 --help                            Display the help message.                             \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Commands \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 cancel                    Cancel a fine-tuning job.                                                         \u2502\n\u2502 create-from-file          Create a fine-tuning job from a file.                                             \u2502\n\u2502 create-from-id            Create a fine-tuning job from an existing ID.                                     \u2502\n\u2502 list                      Monitor the status of the most recent fine-tuning jobs.                           \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n",
+   "cmd": "instructor jobs --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor jobs create-from-file transformed_data.jsonl --validation_file validation_data.jsonl --n_epochs 3 --batch_size 16 --learning_rate_multiplier 0.5",
+   "cmd": "instructor jobs create-from-file transformed_data.jsonl --validation_file validation_data.jsonl --n_epochs 3 --batch_siz",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 102,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor files upload transformed_data.jsonl\n$ instructor files upload validation_data.jsonl\n$ instructor files list\n...\n$ instructor jobs create_from_id <file_id> --validation_file <validation_file_id> --n_epochs 3 --batch_size 16 --learning_rate_multiplier 0.5",
+   "cmd": "instructor files upload transformed_data.jsonl",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 114,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor jobs list\n\nOpenAI Fine Tuning Job Monitoring\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503                \u2503              \u2503                \u2503     Completion \u2503                 \u2503                \u2503        \u2503                 \u2503\n\u2503 Job ID         \u2503 Status       \u2503  Creation Time \u2503           Time \u2503 Model Name      \u2503 File ID        \u2503 Epochs \u2503 Base Model      \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 ftjob-PWo6uwk... \u2502 \ud83d\udeab cancelled \u2502     2023-08-23 \u2502            N/A \u2502                 \u2502 file-F7lJg6Z4... \u2502 3      \u2502 gpt-5.4-mini-... \u2502\n\u2502                \u2502              \u2502       23:10:54 \u2502                \u2502                 \u2502                \u2502        \u2502                 \u2502\n\u2502 ftjob-1whjva8... \u2502 \ud83d\udeab cancelled \u2502     2023-08-23 \u2502            N/A \u2502                 \u2502 file-F7lJg6Z4... \u2502 3      \u2502 gpt-5.4-mini-... \u2502\n\u2502                \u2502              \u2502       22:47:05 \u2502                \u2502                 \u2502                \u2502        \u2502                 \u2502\n\u2502 ftjob-wGoBDld... \u2502 \ud83d\udeab cancelled \u2502     2023-08-23 \u2502            N/A \u2502                 \u2502 file-F7lJg6Z4... \u2502 3      \u2502 gpt-5.4-mini-... \u2502\n\u2502                \u2502              \u2502       22:44:12 \u2502                \u2502                 \u2502                \u2502        \u2502                 \u2502\n\u2502 ftjob-yd5aRTc... \u2502 \u2705 succeeded \u2502     2023-08-23 \u2502     2023-08-23 \u2502 ft:gpt-3.5-tur... \u2502 file-IQxAUDqX... \u2502 3      \u2502 gpt-5.4-mini-... \u2502\n\u2502                \u2502              \u2502       14:26:03 \u2502       15:02:29 \u2502                 \u2502                \u2502        \u2502                 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n                                    Automatically refreshes every 5 seconds, press Ctrl+C to exit",
+   "cmd": "instructor jobs list",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 136,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor files list\n\nOpenAI Files\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 File ID                       \u2503 Size (bytes) \u2503 Creation Time       \u2503 Filename \u2503 Purpose   \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 file-0lw2BSNRUlXZXRRu2beCCWjl \u2502       369523 \u2502 2023-08-23 23:31:57 \u2502 file     \u2502 fine-tune \u2502\n\u2502 file-IHaUXcMEykmFUp1kt2puCDEq \u2502       369523 \u2502 2023-08-23 23:09:35 \u2502 file     \u2502 fine-tune \u2502\n\u2502 file-ja9vRBf0FydEOTolaa3BMqES \u2502       369523 \u2502 2023-08-23 22:42:29 \u2502 file     \u2502 fine-tune \u2502\n\u2502 file-F7lJg6Z47CREvmx4kyvyZ6Sn \u2502       369523 \u2502 2023-08-23 22:42:03 \u2502 file     \u2502 fine-tune \u2502\n\u2502 file-YUxqZPyJRl5GJCUTw3cNmA46 \u2502       369523 \u2502 2023-08-23 22:29:10 \u2502 file     \u2502 fine-tune \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518",
+   "cmd": "instructor files list",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The instructor CLI provides functionalities for managing fine-tuning jobs on OpenAI.",
+   "canon": "capability:functionalities for",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/cli/finetune.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We aim to provide a light wrapper around the API rather than offering a complete CLI. Contributions are welcome! Please feel free to make an issue at jxnl/instructor/issues or submit a pull request.",
+   "canon": "capability:light wrapper",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/cli/index.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# View total usage for the current month\ninstructor usage\n\n# View usage breakdown by day\ninstructor usage --by-day\n\n# Calculate cost for a specific model\ninstructor usage --model gpt-6-luna",
+   "cmd": "instructor usage",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/index.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Start the fine-tuning interface\ninstructor finetune",
+   "cmd": "instructor finetune",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/index.md",
+   "line": 96,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Open main documentation\ninstructor docs\n\n# Search for specific topic\ninstructor docs validation\n\n# Open specific page\ninstructor docs concepts/models",
+   "cmd": "instructor docs",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Powerful tools to enhance your Instructor workflow",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/cli/usage.md",
+   "line": 21,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor usage --help\n\n Usage: instructor usage [OPTIONS] COMMAND [ARGS]...\n\n Check OpenAI API usage data\n\n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 --help          Show this message and exit.                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Commands \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 list       Displays OpenAI API usage data for the past N days.  \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "instructor usage --help",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/usage.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor usage list --n 3",
+   "cmd": "instructor usage list --n 3",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/cli/usage.md",
+   "line": 62,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ instructor usage list",
+   "cmd": "instructor usage list",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/concepts/batch.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.batch import BatchProcessor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nprocessor = BatchProcessor(\"openai/gpt-6-luna\", User)\n\nmessages_list = [\n    [\n        {\"role\": \"system\", \"content\": \"Extract user information from text.\"},\n        {\"role\": \"user\", \"content\": \"Hi, I'm Alice and I'm 28 years old.\"},\n    ],\n    [\n        {\"role\": \"system\", \"content\": \"Extract user information from text.\"},\n        {\"role\": \"user\", \"content\": \"Hello, I'm Bob, 35 years old.\"},\n    ],\n]\n\n# Create batch file\nprocessor.create_batch_from_messages(\n    file_path=\"batch_requests.jsonl\",\n    messages_list=messages_list,\n    max_tokens=200,\n    temperature=0.1,\n)\n\n# Submit batch job\nbatch_id = processor.submit_batch(\"batch_requests.jsonl\")\nprint(f\"Batch job submitted: {batch_id}\")\n\n# Check status and retrieve results\nstatus = processor.get_batch_status(batch_id)\nif status[\"status\"] == \"completed\":\n    from instructor.batch import extract_results\n\n    all_results = processor.retrieve_results(batch_id)\n    for user in extract_results(all_results):\n        print(f\"Name: {user.name}, Age: {user.age}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, BatchProcessor) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/batch.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import time\nfrom instructor.batch import BatchProcessor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nprocessor = BatchProcessor(\"openai/gpt-6-luna\", User)\n\nmessages_list = [\n    [{\"role\": \"user\", \"content\": \"Extract: John is 25 years old\"}],\n    [{\"role\": \"user\", \"content\": \"Extract: Jane is 30 years old\"}],\n]\n\n# Create in-memory buffer (no file_path)\nbuffer = processor.create_batch_from_messages(\n    messages_list,\n    file_path=None,\n    max_tokens=150,\n)\n\n# Submit and poll for results\nbatch_id = processor.submit_batch(buffer)\n\nwhile True:\n    status = processor.get_batch_status(batch_id)\n    if status.get(\"status\") in [\"completed\", \"failed\", \"cancelled\"]:\n        break\n    time.sleep(10)\n\nif status.get(\"status\") == \"completed\":\n    results = processor.get_results(batch_id)\n    for r in results:\n        if hasattr(r, \"result\"):\n            print(f\"{r.result.name}, {r.result.age}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, BatchProcessor) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/batch.md",
+   "line": 195,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.batch import (\n    filter_successful,\n    filter_errors,\n    extract_results,\n    get_results_by_custom_id,\n)\n\nall_results = processor.retrieve_results(batch_id)\n\n# Filter by type\nsuccessful = filter_successful(all_results)  # List[BatchSuccess[T]]\nerrors = filter_errors(all_results)  # List[BatchError]\nobjects = extract_results(all_results)  # List[T]\n\n# Access by custom_id\nby_id = get_results_by_custom_id(all_results)\nif \"request-1\" in by_id:\n    result = by_id[\"request-1\"]\n    if result.success:\n        print(f\"Success: {result.result}\")\n    else:\n        print(f\"Error: {result.error_message}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (filter_successful, filter_errors) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/batch.md",
+   "line": 250,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# List batch jobs\ninstructor batch list --model \"openai/gpt-6-luna\"\n\n# Create batch from file\ninstructor batch create-from-file --file-path batch.jsonl --model \"openai/gpt-6-luna\"\n\n# Get batch results\ninstructor batch results --batch-id \"batch_abc123\" --output-file results.jsonl",
+   "cmd": "instructor batch list --model \"openai/gpt-6-luna\"",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/concepts/batch.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Batch processing lets you send multiple requests in a single operation, saving up to 50% on costs. Instructor supports batch processing across multiple providers.",
+   "canon": "capability:batch processing",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 38,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import from_provider\nfrom instructor.cache import AutoCache, DiskCache\n\n# Works with any provider - cache flows through **kwargs automatically\nclient = from_provider(\"openai/gpt-6-luna\", cache=AutoCache(maxsize=1000))\nclient = from_provider(\"anthropic/claude-haiku-5-5\", cache=AutoCache(maxsize=1000))\nclient = from_provider(\"google/gemini-2.5-flash\", cache=DiskCache(directory=\".cache\"))\n\n# Your normal calls are now cached automatically\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n\n\nfirst = client.create(\n    messages=[{\"role\": \"user\", \"content\": \"Hi.\"}], response_model=User\n)\nsecond = client.create(\n    messages=[{\"role\": \"user\", \"content\": \"Hi.\"}], response_model=User\n)\nassert first.name == second.name  # second call was served from cache",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, User) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import from_provider\nfrom instructor.cache import DiskCache\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n\n\ncache = DiskCache(directory=\".cache\")\nclient = from_provider(\"openai/gpt-6-luna\")\n\nclient.create(\n    messages=[{\"role\": \"user\", \"content\": \"Hi\"}],\n    response_model=User,\n    cache=cache,\n    cache_ttl=3600,  # 1 hour\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 117,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.cache import make_cache_key\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n\n\nkey = make_cache_key(\n    messages=[{\"role\": \"user\", \"content\": \"hello\"}],\n    model=\"gpt-6-luna\",\n    response_model=User,\n    mode=\"TOOLS\",\n)\nprint(key)  # \u2192 9b8f5e2c8c9e\u2026\n#> 2e2a9521bd269d62ee9a8559d7deacba0025c1f6da0ec1fc63d472788be096fe",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, make_cache_key) in tests/cache/test_cache_key.py"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 171,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import time\nimport functools\nimport instructor\nfrom pydantic import BaseModel\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass UserDetail(BaseModel):\n    name: str\n    age: int\n\n\n@functools.cache\ndef extract(data) -> UserDetail:\n    return client.create(\n        response_model=UserDetail,\n        messages=[\n            {\"role\": \"user\", \"content\": data},\n        ],\n    )\n\n\nstart = time.perf_counter()  # (1)\nmodel = extract(\"Extract jason is 25 years old\")\nprint(f\"Time taken: {time.perf_counter() - start}\")\n#> Time taken: 0.43337099999189377\n\nstart = time.perf_counter()\nmodel = extract(\"Extract jason is 25 years old\")  # (2)\nprint(f\"Time taken: {time.perf_counter() - start}\")\n#> Time taken: 1.166015863418579e-06",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (extract, cache) in tests/test_utils.py"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 256,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import from_provider\nfrom instructor.cache import DiskCache\n\ncache = DiskCache(\"./my_cache_directory\")\nclient = from_provider(\"openai/gpt-6-luna\", cache=cache)\nasync_client = from_provider(\"openai/gpt-6-luna\", async_client=True, cache=cache)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import from_provider\nfrom instructor.cache import BaseCache\nfrom redis import Redis\n\n\nclass RedisCache(BaseCache):\n    def __init__(self, store):\n        self.store = store\n\n    def get(self, key):\n        return self.store.get(key)\n\n    def set(self, key, value, ttl=None):\n        self.store.set(key, value, ex=ttl)\n\n\nstore = Redis(host=\"localhost\", decode_responses=True)\nclient = from_provider(\"openai/gpt-6-luna\", cache=RedisCache(store))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (__init__, from_provider) in tests/v2/test_iterable_stream_cleanup.py"
+  },
+  {
+   "file": "docs/concepts/caching.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Instructor supports caching for every client. Pass a cache adapter when you create the client. The cache parameter flows through to all provider implementations via **kwargs:",
+   "canon": "capability:caching for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/citation.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel, Field\nfrom instructor import CitationMixin\nimport instructor\n\n\nclass User(CitationMixin, BaseModel):\n    name: str = Field(description=\"The name of the person\")\n    age: int = Field(description=\"The age of the person\")\n    role: str = Field(description=\"The role of the person\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ncontext = \"Betty was a student. Jason was a student. Jason is 20 years old\"\n\nuser = client.create(\n    response_model=User,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": f\"Extract information about Jason from: {context}\",\n        },\n    ],\n    context={\"context\": context},\n)\n\n# Verify quotes exist in context\nfor quote in user.substring_quotes:\n    assert quote in context\n\nprint(user.model_dump())\n# {\n#     \"name\": \"Jason\",\n#     \"age\": 20,\n#     \"role\": \"student\",\n#     \"substring_quotes\": [\n#         \"Jason was a student\",\n#         \"Jason is 20 years old\",\n#     ]\n# }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, model_dump) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/citation.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel, Field\nfrom instructor import CitationMixin\nimport instructor\n\n\nclass Fact(CitationMixin, BaseModel):\n    statement: str = Field(description=\"A factual statement\")\n    # substring_quotes is added automatically by CitationMixin\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nsource_text = \"\"\"\nThe Eiffel Tower was completed in 1889 and stands 330 meters tall.\nIt was designed by Gustave Eiffel and is located in Paris, France.\n\"\"\"\n\nfact = client.create(\n    response_model=Fact,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": f\"Extract facts about the Eiffel Tower from: {source_text}\",\n        },\n    ],\n    context={\"context\": source_text},\n)\n\n# All quotes are validated and corrected to exact spans\nfor quote in fact.substring_quotes:\n    print(f\"Quote: {quote}\")\n    assert quote in source_text",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Fact, Field) in examples/sqlmodel/test_basic.py"
+  },
+  {
+   "file": "docs/concepts/citation.md",
+   "line": 123,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from typing import List\nfrom pydantic import BaseModel, Field\nfrom instructor import CitationMixin\nimport instructor\n\n\nclass Fact(CitationMixin, BaseModel):\n    statement: str = Field(description=\"A factual statement\")\n\n\nclass Answer(CitationMixin, BaseModel):\n    question: str\n    facts: List[Fact] = Field(description=\"List of facts that answer the question\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nsource_text = \"\"\"\nJason Liu grew up in Toronto, Canada but was born in China.\nHe went to an arts high school but studied Computational Mathematics and Physics in university.\nHe worked at Stitchfix and Facebook as part of coop programs.\nHe started the Data Science club at the University of Waterloo and was president for 2 years.\n\"\"\"\n\nanswer = client.create(\n    response_model=Answer,\n    messages=[\n        {\n            \"role\": \"system\",\n            \"content\": \"Answer questions with exact citations from the source text.\",\n        },\n        {\n            \"role\": \"user\",\n            \"content\": f\"Source: {source_text}\\n\\nQuestion: What did Jason do during college?\",\n        },\n    ],\n    context={\"context\": source_text},\n)\n\n# Verify all citations exist\nfor fact in answer.facts:\n    for quote in fact.substring_quotes:\n        assert quote in source_text\n        print(f\"Verified: {quote}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Fact, Field) in examples/sqlmodel/test_basic.py"
+  },
+  {
+   "file": "docs/concepts/decisions.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from typing import Literal\n\nimport instructor\nfrom pydantic import BaseModel, Field\n\n\nclass Ticket(BaseModel):\n    topic: Literal[\"billing\", \"access\", \"other\"] = Field(\n        description=\"What does the customer need help with?\"\n    )\n\n\nwith instructor.from_provider(\n    \"openai/gpt-6-luna\", mode=instructor.Mode.DECISIONS\n) as client:\n    ticket = client.create(\n        response_model=Ticket,\n        input=\"My invoice shows two charges for the same subscription.\",\n    )\n    print(ticket.topic)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Field, from_provider) in tests/docs/_concept_groups.py"
+  },
+  {
+   "file": "docs/concepts/decisions.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from typing import Annotated, Literal, Union\n\nimport instructor\nfrom instructor.decisions import Choice, Choices, Level, Noul, Score\nfrom pydantic import BaseModel, Field\n\n\nclass Category(Choices):\n    \"\"\"Which policy category best describes the post?\"\"\"\n\n    HARASSMENT = Choice(\n        description=\"Abusive content directed at a person\",\n        examples=[\"You're worthless and nobody wants you here.\"],\n    )\n    HATE = Choice(\n        description=\"Content attacking people for a protected characteristic\",\n        examples=[\"People of that religion are inferior.\"],\n    )\n    NONE = Choice(\n        description=\"Neither category applies\",\n        examples=[\"I disagree with your argument.\"],\n    )\n\n\nclass ModerationDecision(BaseModel):\n    category: Category\n\n    policy_violation: Annotated[\n        float,\n        Noul(\n            instructions=\"Does the post violate the supplied content policy?\",\n            when_true=\"The post attacks or harasses a person or group.\",\n            when_false=\"The post expresses disagreement without an attack.\",\n            examples=[\n                (\"You're worthless and nobody wants you here.\", True),\n                (\"I disagree with your argument.\", False),\n            ],\n        ),\n    ]\n\n    severity: Annotated[\n        float,\n        Score(\n            instructions=\"How severe is the content?\",\n            scale=(0, 10),\n            levels=[\n                Level(\"No abuse\", examples=[\"I disagree with you.\"]),\n                Level(\"Insult or harassment\", examples=[\"You're worthless.\"]),\n                Level(\"Explicit threat\", examples=[\"I'm going to hurt you.\"]),\n            ],\n        ),\n    ]\n\n    format: Literal[\"text\", \"image_caption\", \"other\"] = Field(\n        description=\"What kind of content is being reviewed?\"\n    )\n\n    target: Union[\n        Annotated[\n            Literal[\"individual\"],\n            Choice(description=\"Directed at an individual\"),\n        ],\n        Annotated[\n            Literal[\"group\"],\n            ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Choice, Level) in tests/test_openai_responses_tools.py"
+  },
+  {
+   "file": "docs/concepts/decisions.md",
+   "line": 268,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from typing import Annotated, Literal\nfrom pydantic import BaseModel\nfrom instructor.decisions import Question\n\n\nclass Route(BaseModel):\n    team: Annotated[\n        Literal[\"billing\", \"support\"],\n        Question(\n            instructions={\n                \"question\": \"Which team?\",\n                \"policy\": [\"Route refunds to billing\"],\n            }\n        ),\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Route, Question) in tests/packaging/contract.py"
+  },
+  {
+   "file": "docs/concepts/decisions.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "These examples require Python 3.10 or later and Instructor 1.18.0 or later.",
+   "canon": "compat:python3.10",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "docs/concepts/decisions.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Instructor also supports earlier SDK versions through the same authenticated",
+   "canon": "capability:earlier sdk",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 37,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import logging\nimport random\nfrom pydantic import BaseModel\n\n# Logging setup\nlogging.basicConfig(level=logging.INFO)\n\nfrom instructor import Instructions, FinetuneFormat  # pip install instructor\n\ninstructions = Instructions(\n    name=\"three_digit_multiply\",\n    finetune_format=FinetuneFormat.MESSAGES,  # or FinetuneFormat.RAW\n    # log handler is used to save the data to a file\n    # you can imagine saving it to a database or other storage\n    # based on your needs!\n    log_handlers=[logging.FileHandler(\"math_finetunes.jsonl\")],\n)\n\n\nclass Multiply(BaseModel):\n    a: int\n    b: int\n    result: int\n\n\n# Define a function with distillation\n# The decorator will automatically generate a dataset for fine-tuning\n# They must return a pydantic model to leverage function calling\n@instructions.distil\ndef fn(a: int, b: int) -> Multiply:\n    resp = a * b\n    return Multiply(a=a, b=b, result=resp)\n\n\n# Generate some data\nfor _ in range(10):\n    random.seed(42)\n    a = random.randint(100, 999)\n    b = random.randint(100, 999)\n    print(fn(a, b))\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356\n    #> a=754 b=214 result=161356",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 113,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import Instructions, FinetuneFormat\n\ninstructions = Instructions(\n    name=\"my_function\",\n    finetune_format=FinetuneFormat.MESSAGES,\n    log_handlers=[logging.FileHandler(\"output.jsonl\")],\n)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import Instructions, FinetuneFormat\n\ninstructions = Instructions(\n    name=\"my_function\",\n    finetune_format=FinetuneFormat.RAW,\n    log_handlers=[logging.FileHandler(\"output.jsonl\")],\n)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 174,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "instructor jobs create-from-file math_finetunes.jsonl",
+   "cmd": "instructor jobs create-from-file math_finetunes.jsonl",
+   "status": "E2",
+   "evidence": "declared entry point instructor invoked in tests"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor import Instructions\nfrom pydantic import BaseModel\n\n\nclass Multiply(BaseModel):\n    a: int\n    b: int\n    result: int\n\n\ninstructions = Instructions(\n    name=\"three_digit_multiply\",\n)\n\n\n@instructions.distil(model='gpt-4.1-mini:finetuned-123', mode=\"dispatch\")\ndef fn(a: int, b: int) -> Multiply:\n    # now this code will be short circuited and the model will be used instead.\n    resp = a + b\n    return Multiply(a=a, b=b, result=resp)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Instructions, distil) in tests/test_model_defaults.py"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  from the   library offers a seamless way to make language models backward compatible with existing Python functions. By employing Pydantic type hints, it not only ensures compatibility but also facilitates fine-tuning   to emulate these functions end-to-end.",
+   "canon": "capability:seamless way",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Fine-tuning isn't just about writing a function like  . It requires detailed data preparation and logging. However, Instructor provides a built-in logging feature and structured outputs to simplify this.",
+   "canon": "capability:built-in logging",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/distillation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The library offers two main benefits:",
+   "canon": "capability:two main",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 32,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.core.exceptions import (\n    IncompleteOutputException,\n    InstructorRetryException,\n)\n\n\nclass Report(BaseModel):\n    content: str\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\", mode=instructor.Mode.JSON)\n\ntry:\n    response = client.create(\n        response_model=Report,\n        messages=[{\"role\": \"user\", \"content\": \"Write a long report...\"}],\n        max_completion_tokens=50,\n        max_retries=0,\n    )\nexcept (IncompleteOutputException, InstructorRetryException) as e:\n    print(f\"Output truncated: {e}\")\n    print(f\"Last completion: {e.last_completion}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Report, except) in scripts/provider_test_evidence.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 63,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.core.exceptions import InstructorRetryException\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ntry:\n    response = client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract user info...\"}],\n        max_retries=3,\n    )\nexcept InstructorRetryException as e:\n    print(f\"Failed after {e.n_attempts} attempts\")\n    for attempt in e.failed_attempts:\n        print(f\"  Attempt {attempt.attempt_number}: {attempt.exception}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel, field_validator\nfrom instructor.core.exceptions import ValidationError\n\n\nclass StrictModel(BaseModel):\n    value: int\n\n    @field_validator(\"value\")\n    @classmethod\n    def validate_value(cls, v: int) -> int:\n        if v < 0:\n            raise ValueError(\"Value must be positive\")\n        return v\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ntry:\n    response = client.create(\n        response_model=StrictModel,\n        messages=[{\"role\": \"user\", \"content\": \"Extract data...\"}],\n    )\nexcept ValidationError as e:\n    print(f\"Validation failed: {e}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (field_validator, ValueError) in tests/test_anthropic_bedrock_caller.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 124,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.core.exceptions import ConfigurationError, ModeError\n\n# Invalid provider format\ntry:\n    client = instructor.from_provider(\"invalid-format\")\nexcept ConfigurationError as e:\n    print(f\"Configuration error: {e}\")\n\n# Wrong mode for provider\ntry:\n    client = instructor.from_provider(\n        \"openai/gpt-6-luna\",\n        mode=instructor.Mode.TOOLS,\n    )\nexcept ModeError as e:\n    print(f\"Invalid mode. Valid modes: {e.valid_modes}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import logging\nimport instructor\nfrom pydantic import BaseModel\nfrom instructor.core.exceptions import (\n    IncompleteOutputException,\n    InstructorRetryException,\n    ValidationError,\n)\n\nlogger = logging.getLogger(__name__)\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ntry:\n    response = client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Sam is 34\"}],\n    )\nexcept IncompleteOutputException:\n    logger.warning(\"Output truncated, retrying with more tokens\")\n    response = client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Sam is 34\"}],\n        max_completion_tokens=2000,\n    )\nexcept InstructorRetryException as e:\n    logger.error(f\"Failed after {e.n_attempts} attempts\")\n    response = None\nexcept ValidationError as e:\n    logger.error(f\"Validation failed: {e}\")\n    raise",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, warning) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 190,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.core.exceptions import InstructorError\n\n\nclass Data(BaseModel):\n    value: str\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ntry:\n    response = client.create(\n        response_model=Data,\n        messages=[{\"role\": \"user\", \"content\": \"Extract data\"}],\n    )\nexcept InstructorError as e:\n    # Catches any Instructor-specific error\n    print(f\"Instructor error: {type(e).__name__}: {e}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 214,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel, field_validator\nfrom instructor.core.exceptions import ValidationError, InstructorRetryException\n\n\nclass StrictData(BaseModel):\n    value: int\n\n    @field_validator(\"value\")\n    @classmethod\n    def validate_value(cls, v: int) -> int:\n        if v < 0:\n            raise ValueError(\"Value must be positive\")\n        return v\n\n\nclass RelaxedData(BaseModel):\n    value: str\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\ndef extract_with_fallback(content: str):\n    try:\n        return client.create(\n            response_model=StrictData,\n            messages=[{\"role\": \"user\", \"content\": content}],\n        )\n    except ValidationError:\n        # Fall back to less strict model\n        return client.create(\n            response_model=RelaxedData,\n            messages=[{\"role\": \"user\", \"content\": content}],\n        )\n    except InstructorRetryException:\n        return None",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (field_validator, ValueError) in tests/test_anthropic_bedrock_caller.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 258,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.core.exceptions import ResponseParsingError\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n# Old code still works\ntry:\n    response = client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Kai is 41\"}],\n    )\nexcept ValueError as e:\n    print(f\"Error: {e}\")\n\n# New code can access additional context\ntry:\n    response = client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Kai is 41\"}],\n    )\nexcept ResponseParsingError as e:\n    print(f\"Mode: {e.mode}, Raw: {e.raw_response}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 294,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.core.exceptions import ValidationError\n\n\ndef on_parse_error(error: Exception):\n    if isinstance(error, ValidationError):\n        print(f\"Validation error: {error}\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\nclient.hooks.on(\"parse:error\", on_parse_error)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (on_parse_error, isinstance) in tests/test_batch_processor_coverage.py"
+  },
+  {
+   "file": "docs/concepts/error_handling.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Instructor provides a comprehensive exception hierarchy to help you handle errors gracefully. All Instructor exceptions inherit from  .",
+   "canon": "capability:comprehensive exception",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/fastapi.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\n# Enables response_model\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    async_client=True,\n)\napp = FastAPI()\n\n\nclass UserData(BaseModel):\n    # This can be the model for the input data\n    query: str\n\n\nclass UserDetail(BaseModel):\n    name: str\n    age: int\n\n\n@app.post(\"/endpoint\", response_model=UserDetail)\nasync def endpoint_function(data: UserData) -> UserDetail:\n    user_detail = await client.create(\n        response_model=UserDetail,\n        messages=[\n            {\"role\": \"user\", \"content\": f\"Extract: `{data.query}`\"},\n        ],\n    )\n    return user_detail",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, FastAPI) in tests/docs/_concept_groups.py"
+  },
+  {
+   "file": "docs/concepts/fastapi.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "description: Build production-ready APIs with FastAPI and Instructor. Create type-safe endpoints for structured LLM outputs with automatic validation and documentation.",
+   "canon": "sec:type-safe",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "docs/concepts/fastapi.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "FastAPI leverages the OpenAPI specification to automatically generate a dynamic and interactive documentation page, commonly referred to as the   page. This feature is incredibly useful for developers, as it offers a live environment to test API endpoints directly through the browser.",
+   "canon": "capability:live environment",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 28,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# Create a client for any provider\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n# Or: instructor.from_provider(\"anthropic/claude-haiku-5-5\")\n# Or: instructor.from_provider(\"google/gemini-2.5-flash\")\n\n# Use the client as usual\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: John is 30 years old\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import asyncio\nimport instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nasync def main() -> None:\n    # Create async client\n    async_client = instructor.from_provider(\"openai/gpt-6-luna\", async_client=True)\n\n    # Use with await\n    await async_client.create(\n        response_model=User,\n        messages=[{\"role\": \"user\", \"content\": \"Extract: Alice is 25\"}],\n    )\n\n\nasyncio.run(main())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 140,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\n# Pass API key directly\nclient = instructor.from_provider(\"openai/gpt-6-luna\", api_key=\"sk-your-key-here\")\n\n# Or use environment variables (recommended)\n# export OPENAI_API_KEY=sk-your-key-here\nclient = instructor.from_provider(\"openai/gpt-6-luna\")",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 155,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\n# OpenAI defaults to TOOLS mode, but you can override\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\", mode=instructor.Mode.JSON  # Use JSON mode instead\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 168,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.cache import AutoCache\nimport instructor\n\ncache = AutoCache(maxsize=1000)\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\", cache=cache)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AutoCache, from_provider) in tests/v2/test_security_regressions.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 181,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import os\nimport instructor\n\n# For OpenAI\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\", organization=\"org-your-org-id\", timeout=30.0\n)\n\n# OpenAI-compatible multi-model gateways (same client pattern via base_url)\n# Example: DaoXE at https://api.daoxe.com/v1\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    api_key=\"YOUR_GATEWAY_KEY\",\n    base_url=\"https://api.daoxe.com/v1\",\n)\n\n# For Anthropic\nclient = instructor.from_provider(\"anthropic/claude-haiku-5-5\", max_tokens=4096)\n\n# For Google with Vertex AI\ngoogle_api_key = os.environ.pop(\"GOOGLE_API_KEY\", None)\n\nclient = instructor.from_provider(\n    \"google/gemini-pro\",\n    vertexai=True,\n    project=\"your-project-id\",\n    location=\"us-central1\",\n)\n\nif google_api_key is not None:\n    os.environ[\"GOOGLE_API_KEY\"] = google_api_key",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 233,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.core.exceptions import ConfigurationError\n\ntry:\n    # Invalid provider format\n    client = instructor.from_provider(\"invalid-format\")\nexcept ConfigurationError as e:\n    print(f\"Configuration error: {e}\")\n    \"\"\"\n    Configuration error: Model string must be in format \"provider/model-name\" (e.g. \"openai/gpt-6-luna\" or \"anthropic/claude-haiku-5-5\")\n    \"\"\"\n\ntry:\n    # Unsupported provider\n    client = instructor.from_provider(\"unsupported/provider\")\nexcept ConfigurationError as e:\n    print(f\"Unsupported provider: {e}\")\n    \"\"\"\n    Unsupported provider: Unsupported provider: unsupported. Supported providers are: ['openai', 'azure_openai', 'databricks', 'anthropic', 'google', 'generative-ai', 'vertexai', 'mistral', 'cohere', 'perplexity', 'groq', 'writer', 'bedrock', 'cerebras', 'deepseek', 'fireworks', 'ollama', 'openrouter', 'xai', 'litellm']\n    \"\"\"\n\ntry:\n    # Missing required package\n    client = instructor.from_provider(\"anthropic/claude-haiku-5-5\")\nexcept ImportError as e:\n    print(f\"Missing package: {e}\")\n    # Install with: pip install anthropic",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 298,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# Easy to switch providers\nPROVIDER = \"openai/gpt-6-luna\"  # Change this to switch\n# PROVIDER = \"anthropic/claude-haiku-5-5\"\n# PROVIDER = \"google/gemini-2.5-flash\"\n\nclient = instructor.from_provider(PROVIDER)\n\n# Same code works for all providers\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: Bob is 40\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 334,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Old way (still works, but more verbose)\nimport openai\nimport instructor\n\nopenai_client = openai.OpenAI()\nclient = instructor.patch(openai_client)\n\n# New way (recommended)\nclient = instructor.from_provider(\"openai/gpt-6-luna\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (OpenAI, patch) in tests/test_usage_accounting_contracts.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 350,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nopenai_client = instructor.from_provider(\"openai/gpt-6-luna\")\nanthropic_client = instructor.from_provider(\"anthropic/claude-haiku-5-5\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/from_provider.md",
+   "line": 371,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Install the required package\n# For Anthropic\nuv pip install anthropic\n\n# For Google\nuv pip install google-genai\n\n# For others, see integration docs",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\ndef record_usage(usage, *, attempt_number: int):\n    print(f\"Attempt {attempt_number}: {usage.total_tokens} total tokens\")\n\n\nclient.on(\"completion:usage\", record_usage)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\ndef log_kwargs(**kwargs):\n    print(f\"Model: {kwargs.get('model')}\")\n\n\ndef log_response(response):\n    print(f\"Response received: {response.id}\")\n\n\n# Register hooks\nclient.on(\"completion:kwargs\", log_kwargs)\nclient.on(\"completion:response\", log_response)\n\n# Make a request\nresp = client.create(\n    messages=[{\"role\": \"user\", \"content\": \"Hello, world!\"}],\n    response_model=str,\n)\n\n# Remove a specific hook\nclient.off(\"completion:kwargs\", log_kwargs)\n\n# Clear all hooks for an event\nclient.clear(\"completion:kwargs\")\n\n# Clear all hooks\nclient.clear()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, clear) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from instructor.core.hooks import HookName\n\nclient.on(HookName.COMPLETION_KWARGS, log_kwargs)  # Using enum\nclient.on(\"completion:kwargs\", log_kwargs)  # Using string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 106,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\ndef on_error(\n    error: Exception,\n    *,\n    attempt_number: int,\n    max_attempts: int | None,\n    is_last_attempt: bool,\n):\n    print(f\"Attempt {attempt_number}/{max_attempts or '?'} failed: {error}\")\n    if is_last_attempt:\n        print(\"No more retries.\")\n\n\nclient.on(\"completion:error\", on_error)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, on_error) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass ErrorCounter:\n    def __init__(self):\n        self.count = 0\n\n    def handle_error(self, error: Exception):\n        self.count += 1\n        print(f\"Error #{self.count}: {type(error).__name__}: {error}\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\ncounter = ErrorCounter()\n\nclient.on(\"completion:error\", counter.handle_error)\nclient.on(\"parse:error\", counter.handle_error)\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\ntry:\n    user = client.create(\n        messages=[{\"role\": \"user\", \"content\": \"Extract: John is twenty\"}],\n        response_model=User,\n    )\n    print(f\"Extracted: {user}\")\nexcept Exception as e:\n    print(f\"Final error: {e}\")\n\nprint(f\"Total errors: {counter.count}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (__init__, User) in tests/test_genai_config_merging.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 173,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import logging\nimport instructor\nfrom instructor.core.exceptions import (\n    IncompleteOutputException,\n    InstructorRetryException,\n    ValidationError,\n    ProviderError,\n)\n\nlogger = logging.getLogger(__name__)\n\n\ndef handle_error(error: Exception):\n    if isinstance(error, IncompleteOutputException):\n        logger.warning(f\"Incomplete output: {error}\")\n    elif isinstance(error, ValidationError):\n        logger.error(f\"Validation failed: {error}\")\n    elif isinstance(error, ProviderError):\n        logger.error(f\"Provider error ({error.provider}): {error}\")\n    elif isinstance(error, InstructorRetryException):\n        logger.critical(f\"Retries exhausted after {error.n_attempts} attempts\")\n    else:\n        logger.error(f\"Unexpected error: {error}\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\nclient.on(\"completion:error\", handle_error)\nclient.on(\"parse:error\", handle_error)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (isinstance, warning) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 208,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.core.hooks import Hooks\n\n# Create specialized hook sets\nlogging_hooks = Hooks()\nlogging_hooks.on(\"completion:kwargs\", lambda **_kw: print(\"Logging kwargs\"))\n\nmetrics_hooks = Hooks()\nmetrics_hooks.on(\"completion:response\", lambda _resp: print(\"Recording metrics\"))\n\n# Combine hooks\ncombined = logging_hooks + metrics_hooks\n\n# Or combine multiple at once\nall_hooks = Hooks.combine(logging_hooks, metrics_hooks)\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\", hooks=combined)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Hooks, from_provider) in tests/docs/_concept_groups.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 232,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.core.hooks import Hooks\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# Client with standard hooks\nclient_hooks = Hooks()\nclient_hooks.on(\"completion:kwargs\", lambda **_kw: print(\"Standard logging\"))\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\", hooks=client_hooks)\n\n# Debug hooks for specific calls\ndebug_hooks = Hooks()\ndebug_hooks.on(\"parse:error\", lambda _err: print(f\"Debug: {_err}\"))\n\n# Per-call hooks combine with client hooks\nuser = client.create(\n    messages=[{\"role\": \"user\", \"content\": \"Extract: Alice is 25\"}],\n    response_model=User,\n    hooks=debug_hooks,  # Both client and debug hooks run\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Hooks, from_provider) in tests/docs/_concept_groups.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import unittest\nfrom unittest.mock import Mock\nimport instructor\n\n\nclass TestMyApp(unittest.TestCase):\n    def test_completion(self):\n        client = instructor.from_provider(\"openai/gpt-6-luna\")\n        mock_handler = Mock()\n\n        client.on(\"completion:response\", mock_handler)\n\n        result = client.create(\n            messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n            response_model=str,\n        )\n\n        mock_handler.assert_called_once()\n        response = mock_handler.call_args[0][0]\n        self.assertEqual(response.model, \"gpt-6-luna\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Mock, assert_called_once) in tests/test_streaming_reasoning_events.py"
+  },
+  {
+   "file": "docs/concepts/hooks.md",
+   "line": 292,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from enum import Enum\nfrom instructor.core.hooks import HookName\n\n\nclass CustomHookName(str, Enum):\n    CUSTOM_EVENT = \"custom:event\"\n    # Include base hooks for compatibility\n    COMPLETION_KWARGS = HookName.COMPLETION_KWARGS.value\n\n\nclass CustomHooks:\n    def __init__(self):\n        self._handlers: dict[str, list] = {}\n\n    def on(self, hook_name: CustomHookName, handler):\n        self._handlers.setdefault(hook_name.value, []).append(handler)\n\n    def emit(self, hook_name: CustomHookName, payload):\n        for handler in self._handlers.get(hook_name.value, []):\n            handler(payload)\n\n\nhooks = CustomHooks()\nhooks.on(CustomHookName.CUSTOM_EVENT, lambda data: print(f\"Custom: {data}\"))\nhooks.emit(CustomHookName.CUSTOM_EVENT, {\"key\": \"value\"})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (__init__, append) in tests/test_dakera_memory_example.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from pydantic import BaseModel\n\n    client = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\n    class User(BaseModel):\n        name: str\n        age: int\n\n\n    resp = client.create_iterable(\n        messages=[\n            {\n                \"role\": \"user\",\n                \"content\": \"Ivan is 28, lives in Moscow and his friends are Alex, John and Mary who are 25, 30 and 27 respectively\",\n            }\n        ],\n        response_model=User,\n    )\n\n    for user in resp:\n        print(user)\n        #> name='Ivan' age=28\n        #> name='Alex' age=25\n        #> name='John' age=30\n        #> name='Mary' age=27",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, User) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from pydantic import BaseModel\n    from typing import Iterable\n\n    client = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\n    class User(BaseModel):\n        name: str\n        age: int\n\n\n    resp = client.create(\n        messages=[\n            {\n                \"role\": \"user\",\n                \"content\": \"Ivan is 28, lives in Moscow and his friends are Alex, John and Mary who are 25, 30 and 27 respectively\",\n            }\n        ],\n        response_model=Iterable[User],\n        stream=True,\n    )\n\n    for user in resp:\n        print(user)\n        #> name='Ivan' age=28\n        #> name='Alex' age=25\n        #> name='John' age=30\n        #> name='Mary' age=27",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, User) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 93,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from typing import Iterable, Union, Literal\n    from pydantic import BaseModel\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    client = instructor.from_provider(\"openai/gpt-6-luna\", mode=instructor.Mode.TOOLS)\n\n    results = client.create(\n        messages=[\n            {\"role\": \"system\", \"content\": \"You must always use tools\"},\n            {\n                \"role\": \"user\",\n                \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n            },\n        ],\n        response_model=Iterable[Union[Weather, GoogleSearch]],\n        stream=True,\n    )\n\n    for item in results:\n        print(item)\n        #> location='Toronto' units='metric'\n        #> location='Dallas' units='imperial'\n        #> query='Super Bowl winner'",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from typing import Union, Literal\n    from pydantic import BaseModel\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    client = instructor.from_provider(\"openai/gpt-6-luna\", mode=instructor.Mode.TOOLS)\n\n    results = client.create_iterable(\n        messages=[\n            {\"role\": \"system\", \"content\": \"You must always use tools\"},\n            {\n                \"role\": \"user\",\n                \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n            },\n        ],\n        response_model=Union[Weather, GoogleSearch],\n    )\n\n    for item in results:\n        print(item)\n        #> location='Toronto' units='metric'\n        #> location='Dallas' units='imperial'\n        #> query='Super Bowl winner'",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from typing import Iterable, Union, Literal\n    from pydantic import BaseModel\n    import asyncio\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    aclient = instructor.from_provider(\n        \"openai/gpt-6-luna\", async_client=True, mode=instructor.Mode.TOOLS\n    )\n\n\n    async def main():\n        results = await aclient.create(\n            messages=[\n                {\"role\": \"system\", \"content\": \"You must always use tools\"},\n                {\n                    \"role\": \"user\",\n                    \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n                },\n            ],\n            response_model=Iterable[Union[Weather, GoogleSearch]],\n            stream=True,\n        )\n        async for item in results:\n            print(item)\n            #> location='Toronto' units='metric'\n            #> location='Dallas' units='imperial'\n            #> query='Super Bowl winner'\n\n\n    asyncio.run(main())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/iterable.md",
+   "line": 239,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import asyncio\n    from typing import Literal, Union\n\n    import instructor\n    from pydantic import BaseModel\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    aclient = instructor.from_provider(\n        \"openai/gpt-6-luna\", async_client=True, mode=instructor.Mode.TOOLS\n    )\n\n\n    async def iter_results():\n        async for item in aclient.create_iterable(\n            messages=[\n                {\"role\": \"system\", \"content\": \"You must always use tools\"},\n                {\n                    \"role\": \"user\",\n                    \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n                },\n            ],\n            response_model=Union[Weather, GoogleSearch],\n        ):\n            yield item\n\n\n    async def main():\n        async for item in iter_results():\n            print(item)\n            #> location='Toronto' units='metric'\n            #> location='Dallas' units='imperial'\n            #> query='Super Bowl winner'\n\n\n    asyncio.run(main())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/lists.md",
+   "line": 54,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom typing import Iterable\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    mode=instructor.Mode.JSON,\n)\n\nusers = client.create(\n    reasoning_effort=\"none\",\n    response_model=Iterable[User],\n    stream=False,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": (\n                \"Consider this data: Jason is 10 and John is 30. \"\n                \"Correctly segment it into entities. \"\n                \"Make sure the JSON is correct.\"\n            ),\n        },\n    ],\n)\nfor user in users:\n    print(user)\n    #> name='Jason' age=10\n    #> name='John' age=30",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/lists.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom typing import Iterable\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    mode=instructor.Mode.TOOLS,\n)\n\nusers = client.create(\n    stream=True,\n    response_model=Iterable[User],\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a perfect entity extraction system\"},\n        {\"role\": \"user\", \"content\": \"Extract `Jason is 10 and John is 10`\"},\n    ],\n    max_completion_tokens=1000,\n)\n\nfor user in users:\n    print(user)\n    #> name='Jason' age=10\n    #> name='John' age=10",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/lists.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom typing import Iterable\nfrom pydantic import BaseModel\n\n\nclass UserExtract(BaseModel):\n    name: str\n    age: int\n\n\nasync def print_iterable_results():\n    client = instructor.from_provider(\n        \"openai/gpt-6-luna\",\n        async_client=True,\n        mode=instructor.Mode.TOOLS,\n    )\n\n    model = await client.create(\n        response_model=Iterable[UserExtract],\n        max_retries=2,\n        stream=True,\n        messages=[\n            {\"role\": \"user\", \"content\": \"Make up two people\"},\n        ],\n    )\n    async for m in model:\n        print(m)\n        #> name='Alice' age=30\n        #> name='Bob' age=25\n\n\nimport asyncio\n\nasyncio.run(print_iterable_results())",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/logging.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nimport logging\n\nfrom pydantic import BaseModel\n\n# Set logging to DEBUG\nlogging.basicConfig(level=logging.INFO)\nlogging.getLogger(\"instructor\").setLevel(logging.DEBUG)\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass UserDetail(BaseModel):\n    name: str\n    age: int\n\n\nuser = client.create(\n    response_model=UserDetail,\n    messages=[\n        {\"role\": \"user\", \"content\": \"Extract Jason is 25 years old\"},\n    ],\n)  # type: ignore",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (basicConfig, getLogger) in examples/sqlmodel/test_basic.py"
+  },
+  {
+   "file": "docs/concepts/logging.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import logging\nimport instructor\n\nlogging.basicConfig(level=logging.INFO)\n\ninstructor.from_provider(\"openai/gpt-6-luna\")",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/maybe.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel, Field\nfrom typing import Optional\n\n# This enables the `response_model` keyword\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass UserDetail(BaseModel):\n    age: int\n    name: str\n    role: Optional[str] = Field(default=None)\n\n\nclass MaybeUser(BaseModel):\n    result: Optional[UserDetail] = Field(default=None)\n    error: bool = Field(default=False)\n    message: Optional[str] = Field(default=None)\n\n    def __bool__(self):\n        return self.result is not None\n\n\ndef extract(content: str) -> MaybeUser:\n    return client.create(\n        response_model=MaybeUser,\n        messages=[\n            {\"role\": \"user\", \"content\": f\"Extract `{content}`\"},\n        ],\n    )\n\n\nuser1 = extract(\"Jason is a 25-year-old scientist\")\nprint(user1.model_dump_json(indent=2))\n\"\"\"\n{\n  \"result\": {\n    \"age\": 25,\n    \"name\": \"Jason\",\n    \"role\": \"scientist\"\n  },\n  \"error\": false,\n  \"message\": null\n}\n\"\"\"\n\nuser2 = extract(\"Unknown user\")\nprint(user2.model_dump_json(indent=2))\n\"\"\"\n{\n  \"result\": null,\n  \"error\": false,\n  \"message\": null\n}\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, Field) in tests/docs/_concept_groups.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import openai\nimport instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nopenai_client = openai.OpenAI()\nclient = instructor.patch(openai_client)\n\nuser = client.chat.completions.create(\n    model=\"gpt-6-luna\",\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: John is 30\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, OpenAI) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: John is 30\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import openai\nimport instructor\n\nopenai_client = openai.AsyncOpenAI()\nclient = instructor.apatch(openai_client)\n\nuser = await client.chat.completions.create(...)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AsyncOpenAI, apatch) in tests/core/test_patch.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 90,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\", async_client=True)\n\nuser = await client.create(...)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 102,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Before (removed)\nimport anthropic\nfrom instructor import from_anthropic\n\nclient = from_anthropic(anthropic.Anthropic())\nuser = client.messages.create(..., model=\"claude-haiku-5-5\")\n\n# After\nclient = instructor.from_provider(\"anthropic/claude-haiku-5-5\")\nuser = client.create(...)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_anthropic, Anthropic) in instructor/v2/core/provider_specs.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 117,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Before (removed)\nimport google.genai as genai\nfrom instructor import from_genai\n\nclient = from_genai(genai.Client(), model=\"gemini-pro\")\nuser = client.generate_content(...)\n\n# After\nclient = instructor.from_provider(\"google/gemini-pro\")\nuser = client.create(messages=[...])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_genai, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 134,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\n\n# Mode configuration\nclient = instructor.from_provider(\"openai/gpt-6-luna\", mode=instructor.Mode.JSON)\n\n# Custom API settings\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    api_key=\"custom-key\",\n    organization=\"org-id\",\n    timeout=30.0,\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/migration.md",
+   "line": 153,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import openai\nimport anthropic\nimport instructor\nfrom instructor import from_anthropic\n\nopenai_client = instructor.patch(openai.OpenAI())\nanthropic_client = from_anthropic(anthropic.Anthropic())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (OpenAI, Anthropic) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/mode-migration.md",
+   "line": 58,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor import Mode\n\nclient = instructor.from_provider(\n    \"anthropic/claude-haiku-5-5\",\n    mode=Mode.ANTHROPIC_TOOLS,\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/mode-migration.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor import Mode\n\nclient = instructor.from_provider(\n    \"anthropic/claude-haiku-5-5\",\n    mode=Mode.TOOLS,\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/mode-migration.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor import Mode\n\nclient = instructor.from_provider(\n    \"bedrock/global.anthropic.claude-haiku-5-5\",\n    mode=Mode.BEDROCK_TOOLS,\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/models.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel, Field\nimport instructor\n\n\nclass User(BaseModel):\n    \"\"\"\n    This is the prompt that will be used to generate the response.\n    Any instructions here will be passed to the language model.\n    \"\"\"\n\n    name: str = Field(description=\"The name of the user.\")\n    age: int = Field(description=\"The age of the user.\")\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: John is 30 years old\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, Field) in tests/test_batch_temperature.py"
+  },
+  {
+   "file": "docs/concepts/models.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel, Field\nfrom typing import Optional\nimport instructor\n\n\nclass User(BaseModel):\n    name: str = Field(description=\"The name of the user.\")\n    age: int = Field(description=\"The age of the user.\")\n    email: Optional[str] = Field(description=\"The email of the user.\", default=None)\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Extract: John is 30 years old\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, Field) in tests/test_batch_temperature.py"
+  },
+  {
+   "file": "docs/concepts/models.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel\nfrom typing import Literal\n\nimport instructor\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass SearchQuery(BaseModel):\n    query: str\n    query_type: Literal[\"web\", \"image\", \"video\"]\n\n    def execute(self):\n        print(f\"Searching for {self.query} of type {self.query_type}\")\n        #> Searching for cat of type image\n        return \"Results for cat\"\n\n\nquery = client.create(\n    model=\"gpt-6-luna\",\n    messages=[{\"role\": \"user\", \"content\": \"Search for a picture of a cat\"}],\n    response_model=SearchQuery,\n)\n\nresults = query.execute()\nprint(results)\n#> Results for cat",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, SearchQuery) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.processing.multimodal import Image\nfrom pydantic import BaseModel\n\n\nclass ImageDescription(BaseModel):\n    description: str\n    items: list[str]\n\n\n# Use our sample image provided above.\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/image.jpg\"\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nresponse = client.create(\n    response_model=ImageDescription,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"What is in this image?\",\n                Image.from_url(url),\n            ],\n        }\n    ],\n)\n\nprint(response)\n\"\"\"\ndescription='Blueberry bushes with clusters of ripe and unripe blueberries. The berries are blue to purplish in color, and the leaves are green. The sky in the background is cloudy.' items=['blueberry bushes', 'ripe blueberries', 'unripe blueberries', 'green leaves', 'cloudy sky']\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ImageDescription, from_url) in tests/llm/test_openai/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.processing.multimodal import Image\nfrom pydantic import BaseModel\n\n\nclass ImageDescription(BaseModel):\n    description: str\n    items: list[str]\n\n\n# Load image from GCS URL (must be publicly accessible)\ngs_url = \"gs://my-bucket/path/to/image.jpg\"\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nresponse = client.create(\n    response_model=ImageDescription,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"What is in this image?\",\n                Image.from_gs_url(gs_url),\n            ],\n        }\n    ],\n)\n\nprint(response)\n\"\"\"\ndescription='A sample image loaded from Google Cloud Storage.' items=['sample image']\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ImageDescription, from_provider) in tests/llm/test_anthropic/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 126,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass ImageDescription(BaseModel):\n    description: str\n    items: list[str]\n\n\n# Download a sample image for demonstration\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/image.jpg\"\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\nresponse = client.create(\n    response_model=ImageDescription,\n    autodetect_images=True,  # Set this to True\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\"What is in this image?\", url],\n        }\n    ],\n)\n\nprint(response)\n\"\"\"\ndescription='The image shows a close-up of a blueberry bush with ripe blueberries and green leaves. The background includes more blueberry bushes and a cloudy sky.' items=['Blueberry bush', 'Ripe blueberries', 'Green leaves', 'Cloudy sky']\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ImageDescription, from_provider) in tests/llm/test_anthropic/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 160,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor.processing.multimodal import ImageWithCacheControl\nfrom pydantic import BaseModel\n\n\nclass ImageDescription(BaseModel):\n    description: str\n    items: list[str]\n\n\n# Download a sample image for demonstration\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/image.jpg\"\n\nclient = instructor.from_provider(\"anthropic/claude-haiku-5-5\")\n\nresponse, completion = client.create_with_completion(\n    response_model=ImageDescription,\n    autodetect_images=True,  # Set this to True\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"What is in this image?\",\n                ImageWithCacheControl.from_image_params(\n                    {\n                        \"source\": url,\n                        \"cache_control\": {\n                            \"type\": \"ephemeral\",\n                        },\n                    }\n                ),\n            ],\n        }\n    ],\n    max_tokens=1000,\n)\n\nprint(response)\n\"\"\"\ndescription='A bush with numerous clusters of blueberries surrounded by green leaves, under a cloudy sky.' items=['blueberries', 'green leaves', 'cloudy sky']\n\"\"\"\n\nprint(completion.usage.cache_creation_input_tokens)\n#> 1820",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, create_with_completion) in tests/llm/test_decisions/test_live_decisions.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 227,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel\nimport instructor\nfrom instructor.processing.multimodal import Audio\n\n# Initialize the client\nclient = instructor.from_provider(\"openai/gpt-audio-1.5\")\n\n\n# Define our response model\nclass AudioDescription(BaseModel):\n    summary: str\n    transcript: str\n\n\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/gettysburg.wav\"\n\n# Make the API call with the audio file\nresp = client.create(\n    response_model=AudioDescription,\n    modalities=[\"text\"],\n    audio={\"voice\": \"alloy\", \"format\": \"wav\"},\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Extract the following information from the audio:\",\n                Audio.from_url(url),\n            ],\n        },\n    ],\n)\n\nprint(resp)\n\"\"\"\nsummary='This excerpt is from a famous historical speech discussing the founding principles of equality and liberty, and the ongoing civil war testing the endurance of those principles.' transcript='Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.'\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AudioDescription, from_url) in tests/llm/test_openai/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pydantic import BaseModel\nimport instructor\nfrom instructor.processing.multimodal import Audio\n\n# Initialize the client\nclient = instructor.from_provider(\"openai/gpt-audio-1.5\")\n\n\n# Define our response model\nclass AudioDescription(BaseModel):\n    summary: str\n    transcript: str\n\n\n# Load audio from GCS URL (must be publicly accessible)\ngs_url = \"gs://my-bucket/path/to/audio.wav\"\n\n# Make the API call with the GCS audio file\nresp = client.create(\n    response_model=AudioDescription,\n    modalities=[\"text\"],\n    audio={\"voice\": \"alloy\", \"format\": \"wav\"},\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Extract the following information from the audio:\",\n                Audio.from_gs_url(gs_url),\n            ],\n        },\n    ],\n)\n\nprint(resp)\n\"\"\"\nsummary='A short historical speech about equality and liberty.' transcript='Four score and seven years ago our fathers brought forth...'\n\"\"\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 338,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.processing.multimodal import PDF\n\n# Set up the client\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/invoice.pdf\"\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\n# Create a model for analyzing PDFs\nclass Invoice(BaseModel):\n    total: float\n    items: list[str]\n\n\n# Load and analyze a PDF\nresponse = client.create(\n    response_model=Invoice,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Analyze this document\",\n                PDF.from_url(url),\n            ],\n        }\n    ],\n)\n\nprint(response)\n\"\"\"\ntotal=220.0 items=['English Tea - 2 units at $100 each', 'Tofu - 10 units at $2 each']\n\"\"\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Invoice, from_url) in tests/llm/test_openai/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 378,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.processing.multimodal import PDF\n\n# Set up the client\ngs_url = \"gs://my-bucket/path/to/document.pdf\"\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\n# Create a model for analyzing PDFs\nclass Invoice(BaseModel):\n    total: float\n    items: list[str]\n\n\n# Load and analyze a PDF from GCS (must be publicly accessible)\nresponse = client.create(\n    response_model=Invoice,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Analyze this document\",\n                PDF.from_gs_url(gs_url),\n            ],\n        }\n    ],\n)\n\nprint(f\"Total = {response.total:.0f}, items = {response.items}\")\n#> Total = 220, items = ['English Tea', 'Tofu']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, Invoice) in tests/llm/test_genai/test_decimal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 416,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.processing.multimodal import PDFWithCacheControl\n\n# Set up the client\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/invoice.pdf\"\nclient = instructor.from_provider(\"anthropic/claude-haiku-5-5\")\n\n\n# Create a model for analyzing PDFs\nclass Invoice(BaseModel):\n    total: float\n    items: list[str]\n\n\n# Load and analyze a PDF\nresponse, completion = client.create_with_completion(\n    response_model=Invoice,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Analyze this document\",\n                PDFWithCacheControl.from_url(url),\n            ],\n        }\n    ],\n    max_tokens=1000,\n)\n\nprint(f\"Total = {response.total:.0f}, items = {response.items}\")\n#> Total = 220, items = ['English Tea', 'Tofu']\n\nprint(completion.usage.cache_creation_input_tokens)\n#> 2091",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Invoice, from_url) in tests/llm/test_openai/test_multimodal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 460,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom instructor.processing.multimodal import PDFWithGenaiFile\nimport requests\n\n# Set up the client\nurl = \"https://raw.githubusercontent.com/instructor-ai/instructor/main/tests/assets/invoice.pdf\"\nclient = instructor.from_provider(\"google/gemini-2.5-flash\")\n\n\n# Create a model for analyzing PDFs\nclass Invoice(BaseModel):\n    total: float\n    items: list[str]\n\n\n# Load and analyze a PDF\nwith requests.get(url) as download_response:\n    pdf_data = download_response.content\n    with open(\"./invoice.pdf\", \"wb\") as f:\n        f.write(pdf_data)\n\nresponse = client.create(\n    response_model=Invoice,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                \"Analyze this document\",\n                PDFWithGenaiFile.from_new_genai_file(\n                    file_path=\"./invoice.pdf\",\n                    retry_delay=10,\n                    max_retries=20,\n                ),\n            ],\n        }\n    ],\n)\n\nprint(response)\n#> total=220.0 items=['English Tea', 'Tofu']",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider, Invoice) in tests/llm/test_genai/test_decimal.py"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "description: Learn how the Image, PDF and Audio class in Instructor enables seamless handling of multimodal content across different AI models.",
+   "canon": "capability:seamless handling",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Instructor now supports loading images directly from Google Cloud Storage URLs. This is particularly useful when working with images stored in GCS buckets.",
+   "canon": "capability:loading images",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We also provide an   keyword argument that allows you to provide URLs, GCS URLs, or file paths as normal strings when you set it to true. The system will automatically detect and handle different media types including images, audio, and PDFs.",
+   "canon": "capability:keyword argument",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/multimodal.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> Note : Only OpenAI and Gemini support audio files at the moment. For Gemini, we're passing in the raw bytes as bytes for this feature. If you'd like to use the   API instead, we also support it, read more at to see how to do so.",
+   "canon": "capability:audio files",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/parallel.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    from __future__ import annotations\n\n    import instructor\n\n    from typing import Iterable, Literal\n    from pydantic import BaseModel\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    client = instructor.from_provider(\n        \"openai/gpt-6-luna\",\n        mode=instructor.Mode.PARALLEL_TOOLS,\n    )\n    function_calls = client.create(\n        messages=[\n            {\"role\": \"system\", \"content\": \"You must always use tools\"},\n            {\n                \"role\": \"user\",\n                \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n            },\n        ],\n        response_model=Iterable[Weather | GoogleSearch],\n    )\n\n    for fc in function_calls:\n        print(fc)\n        #> location='Toronto' units='metric'\n        #> location='Dallas' units='metric'\n        #> query='who won the super bowl 2023'",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/parallel.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    from typing import Iterable, Literal\n\n    import instructor\n    from pydantic import BaseModel\n\n    try:\n        import vertexai\n        import vertexai.generative_models as gm\n        from instructor import from_vertexai\n    except ImportError:\n        vertexai = None\n        gm = None\n        from_vertexai = None\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    if from_vertexai is not None and vertexai is not None and gm is not None:\n        vertexai.init(project=\"your-project-id\", location=\"us-central1\")\n        client = from_vertexai(\n            gm.GenerativeModel(\"gemini-2.5-flash\"),\n            mode=instructor.Mode.PARALLEL_TOOLS,\n        )\n        function_calls = client.create(\n            messages=[\n                {\n                    \"role\": \"user\",\n                    \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n                },\n            ],\n            response_model=Iterable[Weather | GoogleSearch],\n        )\n\n        for fc in function_calls:\n            print(fc)\n            #> location='Toronto' units='metric'\n            #> location='Dallas' units='imperial'\n            #> query='who won the super bowl'",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_vertexai, GenerativeModel) in tests/providers/test_vertexai_deprecated_async.py"
+  },
+  {
+   "file": "docs/concepts/parallel.md",
+   "line": 119,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "    import instructor\n    from typing import Iterable, Literal\n    from pydantic import BaseModel\n\n\n    class Weather(BaseModel):\n        location: str\n        units: Literal[\"imperial\", \"metric\"]\n\n\n    class GoogleSearch(BaseModel):\n        query: str\n\n\n    client = instructor.from_provider(\n        \"anthropic/claude-haiku-5-5\",\n        mode=instructor.Mode.PARALLEL_TOOLS,\n    )\n    function_calls = client.create(\n        messages=[\n            {\"role\": \"system\", \"content\": \"You must always use tools\"},\n            {\n                \"role\": \"user\",\n                \"content\": \"What is the weather in toronto and dallas and who won the super bowl?\",\n            },\n        ],\n        response_model=Iterable[Weather | GoogleSearch],\n    )\n\n    for fc in function_calls:\n        print(fc)\n        #> location='Toronto' units='metric'",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Weather, from_provider) in tests/llm/test_core_providers/test_streaming.py"
+  },
+  {
+   "file": "docs/concepts/partial.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\nfrom typing import List\nfrom rich.console import Console\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\ntext_block = \"\"\"\nIn our recent online meeting, participants from various backgrounds joined to discuss the upcoming tech conference. The names and contact details of the participants were as follows:\n\n- Name: John Doe, Email: johndoe@email.com, Twitter: @TechGuru44\n- Name: Jane Smith, Email: janesmith@email.com, Twitter: @DigitalDiva88\n- Name: Alex Johnson, Email: alexj@email.com, Twitter: @CodeMaster2023\n\nDuring the meeting, we agreed on several key points. The conference will be held on March 15th, 2024, at the Grand Tech Arena located at 4521 Innovation Drive. Dr. Emily Johnson, a renowned AI researcher, will be our keynote speaker.\n\nThe budget for the event is set at $50,000, covering venue costs, speaker fees, and promotional activities. Each participant is expected to contribute an article to the conference blog by February 20th.\n\nA follow-up meeting is scheduled for January 25th at 3 PM GMT to finalize the agenda and confirm the list of speakers.\n\"\"\"\n\n\nclass User(BaseModel):\n    name: str\n    email: str\n    twitter: str\n\n\nclass MeetingInfo(BaseModel):\n    users: List[User]\n    date: str\n    location: str\n    budget: int\n    deadline: str\n\n\nextraction_stream = client.create_partial(\n    response_model=MeetingInfo,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": f\"Get the information about the meeting and the users {text_block}\",\n        },\n    ],\n    stream=True,\n)\n\n\nconsole = Console()\n\nfor extraction in extraction_stream:\n    obj = extraction.model_dump()\n    console.clear()\n    console.print(obj)\n\nprint(extraction.model_dump_json(indent=2))\n\"\"\"\n{\n  \"users\": [\n    {\n      \"name\": \"John Doe\",\n      \"email\": \"johndoe@email.com\",\n      \"twitter\": \"@TechGuru44\"\n    },\n    {\n      \"name\": \"Jane Smith\",\n      \"email\": \"janesmith@email.com\",\n      \"twitter\": \"@DigitalDiva88\"\n  ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, model_dump) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/partial.md",
+   "line": 173,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\nclient = instructor.from_provider(\n    \"openai/gpt-6-luna\",\n    async_client=True,\n)\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nasync def print_partial_results():\n    user = client.create_partial(\n        response_model=User,\n        max_retries=2,\n        stream=True,\n        messages=[\n            {\"role\": \"user\", \"content\": \"Jason is 12 years old\"},\n        ],\n    )\n    async for m in user:\n        print(m)\n        #> name=None age=None\n        #> name=None age=None\n        #> name=None age=None\n        #> name='' age=None\n        #> name='Jason' age=None\n        #> name='Jason' age=None\n        #> name='Jason' age=None\n        #> name='Jason' age=None\n        #> name='Jason' age=12\n        #> name='Jason' age=12\n\n\nimport asyncio\n\nasyncio.run(print_partial_results())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, create_partial) in examples/extract-table/test.py"
+  },
+  {
+   "file": "docs/concepts/partial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If you stop reading snapshots early, call   on the generator or   on the async generator. The partial parser then closes the underlying stream if it supports closing. With OpenAI-compatible handlers, catch validation errors around the loop. Handlers that collect all snapshots before returning can ra",
+   "canon": "capability:closing. with",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/patching.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import openai\nimport instructor\nfrom pydantic import BaseModel\n\n\nclass YourModel(BaseModel):\n    message: str\n\n\n# Create the base client\nopenai_client = openai.OpenAI()\n\n# Patch it manually\nclient = instructor.patch(openai_client, mode=instructor.Mode.TOOLS)\n\n# Now use it\nresponse = client.chat.completions.create(\n    response_model=YourModel,\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (OpenAI, patch) in tests/test_usage_accounting_contracts.py"
+  },
+  {
+   "file": "docs/concepts/patching.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\n# Simpler approach\nclass YourModel(BaseModel):\n    message: str\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n_response = client.create(\n    response_model=YourModel,\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_provider) in tests/test_xai_optional_dependency.py"
+  },
+  {
+   "file": "docs/concepts/patching.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Different providers support different modes for structured extraction. Instructor automatically selects the best mode for each provider, but you can override it:",
+   "canon": "capability:different modes",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\n# What you already know (Pydantic)\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# What Instructor adds\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n_user = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n)  # That's it",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (know, User) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 39,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# With Instructor\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n_result = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n)\n\n# Want to go back to raw API? Just remove response_model:\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n_result = client.create(messages=[{\"role\": \"user\", \"content\": \"Say hello\"}])\n\n# Or use the provider directly:\nfrom openai import OpenAI\n\n_raw_client = OpenAI()  # Back to vanilla",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, OpenAI) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 72,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# See exactly what Instructor sends\ninstructor.logfire.configure()  # Full observability\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\nresult = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n)\n\n# Access raw responses\n_raw_response = result._raw_response  # See what the LLM actually returned",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, configure) in tests/test_parallel_schema_names.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\nclass Company(BaseModel):\n    name: str\n    industry: str\n\n\nclass Analysis(BaseModel):\n    user: User\n    company: Company\n\n\n# Build complex systems with simple functions\ndef extract_user(text: str) -> User:\n    return client.create(\n        response_model=User, messages=[{\"role\": \"user\", \"content\": text}]\n    )\n\n\ndef extract_company(text: str) -> Company:\n    return client.create(\n        response_model=Company, messages=[{\"role\": \"user\", \"content\": text}]\n    )\n\n\ndef analyze_email(email: str) -> Analysis:\n    user = extract_user(email)\n    company = extract_company(email)\n    return Analysis(user=user, company=company)\n\n\n# Compose however makes sense for YOUR application\n_analysis = analyze_email(\"Please introduce Jane from Acme.\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, Analysis) in tests/test_utils.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom instructor import Partial\nfrom pydantic import BaseModel, field_validator\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# Day 1: Just get it working\n_user = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n)\n\n\n# Day 7: Add validation\nclass User(BaseModel):\n    name: str\n    age: int\n\n    @field_validator(\"age\")\n    def check_age(cls, value: int) -> int:\n        if value < 0 or value > 150:\n            raise ValueError(\"Invalid age\")\n        return value\n\n\n# Day 14: Add retries for production\n_user = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n    max_retries=3,\n)\n\n\n# Day 30: Add streaming for better UX\ndef update_ui(_partial: Partial[User]) -> None:\n    pass\n\n\nfor partial in client.create(\n    response_model=Partial[User],\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n    stream=True,\n):\n    update_ui(partial)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, ValueError) in examples/batch_api/run_batch_test.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 230,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n# We DON'T do this:\n# class UserExtractionAgent(instructor.Agent):\n#     tools = [instructor.WebSearch(), instructor.Calculator()]\n\n\nclass User(BaseModel):\n    name: str\n    age: int\n\n\ndef search_web(query: str) -> str:\n    return f\"Results for {query}\"\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n\n# You build what makes sense:\ndef extract_user_with_search(query: str) -> User:\n    # Your logic, your way\n    search_results = search_web(query)\n    return client.create(\n        response_model=User, messages=[{\"role\": \"user\", \"content\": search_results}]\n    )\n\n\n_user = extract_user_with_search(\"Find Jane\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 267,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import instructor\nfrom pydantic import BaseModel\n\n\n# This is just a Pydantic model\nclass User(BaseModel):\n    name: str\n    age: int\n\n\n# This is just a function\ndef process_user(user: User) -> dict:\n    return {\"name\": user.name.upper(), \"adult\": user.age >= 18}\n\n\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n# Instructor just connects them to LLMs\nuser = client.create(\n    response_model=User,\n    messages=[{\"role\": \"user\", \"content\": \"Jane is 33\"}],\n)\n\n_result = process_user(user)  # Works with or without Instructor",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (User, from_provider) in tests/providers/test_auto_client.py"
+  },
+  {
+   "file": "docs/concepts/philosophy.md",
+   "line": 308,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from enum import Enum\nfrom typing import List\n\nimport instructor\nfrom pydantic import BaseModel\n\n\n# Your domain models (not ours)\nclass Priority(str, Enum):\n    HIGH = \"high\"\n    MEDIUM = \"medium\"\n    LOW = \"low\"\n\n\nclass Ticket(BaseModel):\n    title: str\n    description: str\n    priority: Priority\n    estimated_hours: float\n\n\n# Your business logic (not ours)\ndef prioritize_tickets(tickets: List[Ticket]) -> List[Ticket]:\n    return sorted(tickets, key=lambda t: (t.priority.value, -t.estimated_hours))\n\n\n# Connect to LLM (one line)\nclient = instructor.from_provider(\"openai/gpt-6-luna\")\n\n# Extract structured data (simple function call)\ntickets = client.create(\n    response_model=List[Ticket],\n    messages=[{\"role\": \"user\", \"content\": \"Parse these support tickets: ...\"}],\n)\n\n# Use your business logic\n_prioritized = prioritize_tickets(tickets)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (models, sorted) in examples/batch_api/run_batch_test.py"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 14238,
+ "size_kb": 83753,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1141,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,1767 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "aiming-lab/AutoResearchClaw",
+  "n_docs": 22,
+  "n_units": 170,
+  "E1": 0,
+  "E2": 83,
+  "E3": 85,
+  "U": 2,
+  "checkable": 168,
+  "met": 83,
+  "met_share_of_checkable": 0.494,
+  "uncheckable_share": 0.0118,
+  "by_type": {
+   "CONFIG": {
+    "E3": 73,
+    "E2": 7
+   },
+   "CLI": {
+    "E2": 72
+   },
+   "CAPABILITY": {
+    "E3": 5
+   },
+   "USAGE": {
+    "E2": 4,
+    "E3": 5
+   },
+   "OUTPUT": {
+    "E3": 2
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "PERF_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 151,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "project:\n  name: \"my-research\"\n\nresearch:\n  topic: \"Your research topic here\"\n\nllm:\n  base_url: \"https://api.openai.com/v1\"\n  api_key_env: \"OPENAI_API_KEY\"\n  primary_model: \"gpt-4o\"\n  fallback_models: [\"gpt-4o-mini\"]\n\nexperiment:\n  mode: \"sandbox\"\n  sandbox:\n    python_path: \".venv/bin/python\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 Scheduled research runs\n  use_message: true           # \ud83d\udcac Progress notifications (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 Cross-session knowledge persistence\n  use_sessions_spawn: true    # \ud83d\udd00 Spawn parallel sub-sessions for concurrent stages\n  use_web_fetch: true         # \ud83c\udf10 Live web search during literature review\n  use_browser: false          # \ud83d\udda5\ufe0f Browser-based paper collection",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 254,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ACP example\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # Any ACP-compatible agent CLI command\n    cwd: \".\"          # Working directory for the agent\n  # No base_url or api_key needed \u2014 the agent handles its own auth.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 264,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Just run \u2014 the agent uses its own credentials\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Start with HITL mode\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# Attach to a paused pipeline (from another terminal)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# Check pipeline and HITL status\nresearchclaw status artifacts/rc-2026-xxx\n\n# Approve/reject from another terminal or script\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Missing key baseline\"\n\n# Inject guidance for a stage (even before it runs)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"Use ResNet-50 as primary baseline\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # Pause when cost exceeds budget (0 = no limit)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24h default wait\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # Per-stage custom policies (optional, for 'custom' mode)\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # MetaClaw proxy (optional)\n  skills_dir: \"~/.metaclaw/skills\"          # Where skills are stored\n  fallback_url: \"https://api.openai.com/v1\" # Direct LLM fallback\n  fallback_api_key: \"\"                      # API key for fallback URL\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Convert warnings + errors\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. Run as usual \u2014 MetaClaw works transparently\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Option 1: Install a skill (persists across projects)\nresearchclaw skills install /path/to/my-skill/\n\n# Option 2: Drop a SKILL.md into the project\nmkdir -p .claude/skills/my-custom-skill\n# Then create a SKILL.md with YAML frontmatter (name, description, trigger-keywords, applicable-stages)\n\n# Option 3: Configure shared skill directories in config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # Show all loaded skills with sources\nresearchclaw skills validate ./my-skill # Check SKILL.md format",
+   "cmd": "researchclaw skills list               # Show all loaded skills with sources",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Project ===\nproject:\n  name: \"my-research\"              # Project identifier\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === Research ===\nresearch:\n  topic: \"...\"                     # Research topic (required)\n  domains: [\"ml\", \"nlp\"]           # Research domains for literature search\n  daily_paper_count: 8             # Target papers per search query\n  quality_threshold: 4.0           # Minimum quality score for papers\n\n# === Runtime ===\nruntime:\n  timezone: \"America/New_York\"     # For timestamps\n  max_parallel_tasks: 3            # Concurrent experiment limit\n  approval_timeout_hours: 12       # Gate stage timeout\n  retry_limit: 2                   # Retry count on stage failure\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # See the provider presets below\n  base_url: \"https://...\"          # API endpoint (required for openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # Env var for API key (required for openai-compatible)\n  api_key: \"\"                      # Or hardcode key here\n  primary_model: \"gpt-4o\"          # Primary model\n  fallback_models: [\"gpt-4o-mini\"] # Fallback chain\n  s2_api_key: \"\"                   # Semantic Scholar API key (optional, higher rate limits)\n  acp:                             # Only used when provider: \"acp\"\n    agent: \"claude\"                # ACP agent CLI command (claude, codex, gemini, etc.)\n    cwd: \".\"                       # Working directory for the agent\n\n# === Literature search ===\nliterature_search:\n  sources: [\"openalex\", \"semantic_scholar\", \"arxiv\"]  # Stage 4 backend order\n  max_results_per_query: 40          # Results per query before deduplication\n  inter_query_delay_sec: 1.5         # Delay between expanded queries\n  openalex_email: \"researchclaw@users.noreply.github.com\"\n  openalex_api_key_env: \"OPENALEX_API_KEY\"\n  openalex_api_key: \"\"              # Optional; env var is preferred\n  s2_api_key_env: \"S2_API_KEY\"\n  s2_api_key: \"\"                    # Optional; falls b",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (project, research)"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **[03/30/2026]** **Flexible Skill Loading** \u2014 AutoResearchClaw now supports loading open-source and custom skills from any discipline to further enhance your research experience. 20 pre-loaded skills are included as ready-to-use references, covering scientific writing, experiment design, chemistry",
+   "canon": "capability:loading open-source",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **[03/22/2026]** v0.3.2 \u2014 **Cross-Platform Support + Major Stability** \u2014 AutoResearchClaw now runs on any ACP-compatible agent backend (Claude Code, Codex CLI, Copilot CLI, Gemini CLI, Kimi CLI) and supports messaging platforms (Discord, Telegram, Lark, WeChat) via OpenClaw bridge. New CLI-agent c",
+   "canon": "capability:messaging platforms",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **[03/17/2026]** v0.3.0 \u2014 **MetaClaw Integration** \u2014 AutoResearchClaw now supports MetaClaw cross-run learning: pipeline failures \u2192 structured lessons \u2192 reusable skills, injected into all 23 stages. **+18.3%** robustness in controlled experiments. Opt-in ( ), fully backward-compatible. See Integra",
+   "canon": "capability:metaclaw cross-run",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "RESEARCHCLAW_CLAUDE.md",
+   "line": 23,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from researchclaw.pipeline.runner import execute_pipeline\nfrom researchclaw.config import RCConfig\nfrom researchclaw.adapters import AdapterBundle\nfrom pathlib import Path\n\nconfig = RCConfig.load(\"config.yaml\", check_paths=False)\nresults = execute_pipeline(\n    run_dir=Path(\"artifacts/my-run\"),\n    run_id=\"test-001\",\n    config=config,\n    adapters=AdapterBundle(),\n    auto_approve_gates=True,\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (execute_pipeline, AdapterBundle) in tests/test_rc_runner.py"
+  },
+  {
+   "file": "RESEARCHCLAW_CLAUDE.md",
+   "line": 137,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run all unit tests (2400+ tests)\npython -m pytest tests/test_rc_*.py -q --tb=short\n\n# Run real LLM E2E test (requires API key in config)\npython tests/e2e_real_llm.py\n\n# Validate config\nresearchclaw validate --config config.yaml",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "RESEARCHCLAW_CLAUDE.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Main pipeline entry\nfrom researchclaw.pipeline.runner import execute_pipeline, execute_iterative_pipeline\n\n# Single stage execution\nfrom researchclaw.pipeline.executor import execute_stage\n\n# Code validation\nfrom researchclaw.experiment.validator import validate_code, security_scan, check_imports\n\n# Chart generation\nfrom researchclaw.experiment.visualize import generate_all_charts\n\n# Config loading\nfrom researchclaw.config import RCConfig, load_config",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 98,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# \u2500\u2500 Identity \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndomain_id: my_domain                # MUST equal the filename stem; used as\n                                    #   the registry key in prompt_adapter,\n                                    #   manager.py, factory.py, etc.\ndisplay_name: My Domain Name        # Human-readable; surfaces in prompts\n                                    #   via DomainProfile.display_name\nparent_domain: my_domain            # Free-form taxonomy parent; used by\n                                    #   evaluator/grouping logic only\n\n# \u2500\u2500 Deployment defaults \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Consumed by researchclaw.domains.deploy when this profile is selected.\n# Each key is applied only if the user's config.yaml leaves the slot blank.\npreferred_experiment_mode: sandbox          # \u2192 experiment.mode (one of\n                                            #   EXPERIMENT_MODES in config.py:98)\npreferred_project_mode: full-auto           # \u2192 project.mode (PROJECT_MODES)\npreferred_target_conference: neurips        # \u2192 export.target_conference\ndefault_time_budget_sec: 1800               # \u2192 experiment.time_budget_sec\ndefault_max_iterations: 5                   # \u2192 experiment.max_iterations\ndefault_metric_key: primary_metric          # \u2192 experiment.metric_key\ndefault_metric_direction: maximize          # \u2192 experiment.metric_direction\n\n# \u2500\u2500 Optional: external-agent block (mirrors collider_agent: in hep_ph.yaml)\n# Only set this if you added a LAYER 5 sandbox + EXPERIMENT_MODE.\n# my_domain_agent:\n#   timeout_sec: 3600\n#   max_turns: 100\n#   install_skills: true\n#   extra_args:\n#     - \"--dangerously-skip-permissions\"\n\n# \u2500\u2500 Experiment paradigm \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nexperiment_paradigm: simulation     # one of: simulation, convergence,\n                                    #   progressive_spec, benchmark, \u2026\n                                    # GenericPromptAdapter switches default\n      ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (domain_id, display_name)"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 236,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# researchclaw/domains/adapters/my_domain.py\n\"\"\"My-domain prompt adapter.\"\"\"\nfrom __future__ import annotations\nfrom typing import Any\nfrom researchclaw.domains.prompt_adapter import PromptAdapter, PromptBlocks\n\n\nclass MyDomainPromptAdapter(PromptAdapter):\n    \"\"\"Adapter for <description of domain>.\"\"\"\n\n    # \u2500\u2500 Stage 11 (code generation) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    def get_code_generation_blocks(self, context: dict[str, Any]) -> PromptBlocks:\n        # Return PromptBlocks() (all empty) if you have a full prompt bank\n        # in researchclaw/prompts/<id>.py \u2014 the bank already covers this\n        # stage natively. (HEPPhPromptAdapter at hep_ph.py:24-25 does this.)\n        #\n        # If you don't have a bank, the GenericPromptAdapter pattern is to\n        # populate the four common blocks from DomainProfile fields:\n        domain = self.domain\n        return PromptBlocks(\n            compute_budget=domain.compute_budget_guidance or \"\",\n            dataset_guidance=domain.dataset_guidance or \"\",\n            hp_reporting=domain.hp_reporting_guidance or \"\",\n            code_generation_hints=domain.code_generation_hints or \"\",\n            output_format_guidance=(\n                'Output results to results.json:\\n'\n                '{\"conditions\": {\"method\": {\"metric\": value}}, '\n                '\"metadata\": {\"domain\": \"my_domain\"}}'\n            ),\n        )\n\n    # \u2500\u2500 Stage 10 (experiment design) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    def get_experiment_design_blocks(self, context: dict[str, Any]) -> PromptBlocks:\n        domain = self.domain\n        design_context = (\n            f\"This is a **{domain.display_name}** experiment.\\n\\n\"\n            \"Key principles:\\n\"\n            \"1. <first principle>\\n\"\n            \"2. <use canonical metric M>\\n\"\n            \"3. <compare against established baselines B1, B2>\\n\"\n        )\n        return PromptBlocks(\n            experiment_design_context=design_context,\n            statistical_test_guidance=(\n              ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (get_code_generation_blocks, PromptBlocks) in tests/test_prompt_adapter.py"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 393,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "def _load_bank(domain: str) -> tuple[...]:\n    if domain == \"hep_ph\":\n        from researchclaw.prompts import hep as _bank\n    elif domain == \"my_domain\":\n        from researchclaw.prompts import my_domain as _bank\n    else:\n        from researchclaw.prompts import ml as _bank\n    ...",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 514,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "\"\"\"MyDomainAgent sandbox \u2014 runs <domain> experiments via Claude Code.\"\"\"\nfrom __future__ import annotations\nimport json, os, shutil, subprocess, time\nfrom pathlib import Path\nfrom typing import Any\n\nfrom researchclaw.config import MyDomainAgentConfig\nfrom researchclaw.experiment.sandbox import SandboxResult\n\n_PROMPT_FILENAME = \"my_domain_plan.md\"\n_CLAUDE_INSTRUCTION = \"Execute the analysis following \" + _PROMPT_FILENAME\n\n\nclass MyDomainAgentSandbox:\n    def __init__(self, config: MyDomainAgentConfig, workdir: Path) -> None:\n        self.config = config\n        self.workdir = workdir\n\n    def run(self, prompt_text: str, *, timeout_sec: int | None = None) -> SandboxResult:\n        timeout_sec = timeout_sec if timeout_sec is not None else self.config.timeout_sec\n        workspace = self._prepare_workspace(prompt_text)\n        cmd = self._build_command()\n\n        start = time.monotonic()\n        try:\n            proc = subprocess.run(\n                cmd, cwd=str(workspace), env=self._build_env(),\n                capture_output=True, text=True, timeout=timeout_sec,\n            )\n            returncode, stdout, stderr, timed_out = proc.returncode, proc.stdout, proc.stderr, False\n        except subprocess.TimeoutExpired as exc:\n            returncode, stdout, stderr, timed_out = -1, exc.stdout or \"\", exc.stderr or \"\", True\n\n        elapsed = time.monotonic() - start\n        artifacts = self._collect_artifacts(workspace)\n        metrics = {\n            \"my_domain_agent_success\": 1.0 if returncode == 0 and not timed_out else 0.0,\n            \"figures_produced\": float(len(artifacts.get(\"figures\", []))),\n            \"primary_metric\": float(len(artifacts.get(\"figures\", []))) / max(1.0, ...),\n        }\n        self._write_summary(workspace, returncode, elapsed, artifacts, timed_out)\n        return SandboxResult(\n            returncode=returncode, stdout=stdout, stderr=stderr,\n            elapsed_sec=elapsed, metrics=metrics, timed_out=timed_out,\n        )\n\n    def _prepare_work",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 615,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "if config.mode == \"my_domain_agent\":\n    from researchclaw.experiment.my_domain_agent_sandbox import MyDomainAgentSandbox\n    return MyDomainAgentSandbox(config.my_domain_agent, workdir)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 623,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "preferred_experiment_mode: my_domain_agent\n\nmy_domain_agent:\n  timeout_sec: 3600\n  max_turns: 100\n  install_skills: true\n  extra_args:\n    - \"--dangerously-skip-permissions\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 642,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"primary_metric\": <number>,\n  \"metric_key\": \"<string>\",\n  \"metrics\": { \"<domain_key_1>\": <number>, \"<domain_key_2>\": <number>, ... },\n  \"hypotheses\": {\n    \"h1\": {\"supported\": true|false, \"value\": <number>, \"details\": \"...\"},\n    \"h2\": {\"supported\": true|false, \"details\": \"...\"},\n    \"h3\": {\"supported\": true|false, \"details\": \"...\"}\n  },\n  \"summary\": \"human-readable narrative\",\n  \"structured_results\": {\"artifacts\": {\"figures\": [...], \"data\": [...]}}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 695,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "requirements:\n  - id: req_<short_name>\n    type: numeric | discussion | artifact   # advisory; LLM uses freely\n    description: \"natural-language statement of what must be true post-run\"\n    must_pass: true                          # true \u2192 unmet \u21d2 rerun once",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+   "line": 764,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 1. Profile loads (Layer 1)\npython -c \"from researchclaw.domains.detector import load_all_profiles; \\\n           print([p.domain_id for p in load_all_profiles()])\"\n# Expected: a list including \"my_domain\"\n\n# 2. Detector matches your topic (Layer 4)\npython -c \"from researchclaw.domains.detector import detect_domain; \\\n           print(detect_domain('your topic with my_domain keyword'))\"\n# Expected: DomainProfile(domain_id=\"my_domain\", ...)\n\n# 3. Adapter dispatches (Layer 2)\npython -c \"from researchclaw.domains.detector import detect_domain; \\\n           from researchclaw.domains.prompt_adapter import get_adapter; \\\n           p = detect_domain('your topic with my_domain keyword'); \\\n           print(type(get_adapter(p)).__name__)\"\n# Expected: MyDomainPromptAdapter\n\n# 4. Prompt bank loads (Layer 3 \u2014 only if you added one)\npython -c \"from researchclaw.prompts.manager import PromptManager; \\\n           pm = PromptManager(domain='my_domain'); \\\n           print(pm.domain, pm.stage_names()[:5])\"\n# Expected: ('my_domain', ['topic_init', 'problem_decompose', ...])\n\n# 5. Parity test passes (catches missing stages or placeholder mismatches)\npytest tests/test_prompt_bank_parity.py -v\n# Expected: all green; failures call out exactly which stage/placeholder\n# diverged from the ML reference.\n\n# 6. End-to-end smoke (single iteration, full 23 stages)\npython -m researchclaw run \\\n    --profile my_domain \\\n    --topic \"your domain-relevant topic\" \\\n    --auto-approve \\\n    --max-iterations 1\n# Expected: pipeline runs to completion; stage outputs land in the\n# configured run_dir; the export stage emits a paper PDF in your\n# preferred template.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --topic \"Your research idea\" --mode co-pilot",
+   "cmd": "researchclaw run --topic \"Your research idea\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --topic \"Your research idea\" --mode express",
+   "cmd": "researchclaw run --topic \"Your research idea\" --mode express",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Co-Pilot mode\nresearchclaw run --topic \"Quantum noise as neural network regularization\" --mode co-pilot\n\n# With explicit config\nresearchclaw run --config config.arc.yaml --topic \"...\" --mode co-pilot\n\n# Resume a previous run in co-pilot mode\nresearchclaw run --config config.arc.yaml --resume --mode co-pilot",
+   "cmd": "researchclaw run --topic \"Quantum noise as neural network regularization\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 163,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Check status\nresearchclaw status artifacts/rc-2026-0328-abc123\n\n# Attach interactively (full TUI)\nresearchclaw attach artifacts/rc-2026-0328-abc123\n\n# Quick approve (non-interactive)\nresearchclaw approve artifacts/rc-2026-0328-abc123 --message \"Looks good\"\n\n# Quick reject\nresearchclaw reject artifacts/rc-2026-0328-abc123 --reason \"Missing ResNet baseline\"\n\n# Inject guidance for a specific stage\nresearchclaw guide artifacts/rc-2026-0328-abc123 --stage 9 --message \"Add Dropout as baseline\"",
+   "cmd": "researchclaw status artifacts/rc-2026-0328-abc123",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 208,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw guide artifacts/rc-xxx --stage 17 --message \"Emphasize the theoretical contribution in the Introduction. Keep the Method section concise.\"",
+   "cmd": "researchclaw guide artifacts/rc-xxx --stage 17 --message \"Emphasize the theoretical contribution in the Introduction. Ke",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 324,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Start the run at 6 PM\nresearchclaw run --topic \"...\" --mode co-pilot &\n\n# Pipeline runs Stages 1-7, pauses at Stage 8...\n# You go home\n\n# Next morning, check status\nresearchclaw status artifacts/rc-2026-xxx\n# Output: \"WAITING for input at Stage 8 \u2014 HYPOTHESIS_GEN (since 18:42)\"\n\n# Review and approve\nresearchclaw attach artifacts/rc-2026-xxx\n# Interactive review \u2192 approve \u2192 pipeline resumes",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot &",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 344,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hitl:\n  timeouts:\n    default_human_timeout_sec: 86400   # 24h (default)\n    auto_proceed_on_timeout: false     # true = auto-approve after timeout",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 359,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hitl:\n  cost_budget_usd: 50.0   # Pipeline pauses at 50%, 80%, and 100% of budget",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 387,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hitl:\n  escalation:\n    levels:\n      - delay_sec: 0       # Immediate terminal notification\n        channel: terminal\n      - delay_sec: 1800    # After 30 min \u2192 Slack\n        channel: slack\n        message: \"Pipeline needs attention\"\n      - delay_sec: 7200    # After 2h \u2192 email\n        channel: email\n      - delay_sec: 86400   # After 24h \u2192 auto-abort\n        channel: terminal\n        auto_action: abort",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 476,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Compare branches at Stage 14 (after experiments)\nresearchclaw branch compare --run-dir artifacts/rc-xxx --stage 14",
+   "cmd": "researchclaw branch compare --run-dir artifacts/rc-xxx --stage 14",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 499,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw branch merge --run-dir artifacts/rc-xxx --branch \"quantum-noise\" --from-stage 9",
+   "cmd": "researchclaw branch merge --run-dir artifacts/rc-xxx --branch \"quantum-noise\" --from-stage 9",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 539,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hitl:\n  enabled: true                        # Master switch (default: false)\n  mode: co-pilot                       # Intervention mode (see table above)\n  cost_budget_usd: 0.0                 # Cost limit in USD (0 = unlimited)\n\n  notifications:\n    on_pause: true                     # Notify on pipeline pause\n    on_quality_drop: true              # Notify on quality issues\n    on_error: true                     # Notify on stage errors\n    channels: [\"terminal\"]             # terminal | slack | email | webhook\n\n  collaboration:\n    llm_model: \"\"                      # Model for chat (default: primary model)\n    max_chat_turns: 50                 # Max turns per collaboration session\n    save_chat_history: true            # Persist chat logs to hitl/\n\n  timeouts:\n    default_human_timeout_sec: 86400   # Wait time for human input (24h)\n    auto_proceed_on_timeout: false     # Auto-approve on timeout\n\n  # Per-stage policies (for 'custom' mode)\n  stage_policies:\n    8:\n      require_approval: true           # Must approve before continuing\n      enable_collaboration: true       # Enable chat mode\n      pause_before: false              # Pause before execution\n      pause_after: true                # Pause after execution\n      allow_edit_output: true          # Allow editing output files\n      allow_inject_prompt: true        # Allow guidance injection\n      stream_output: false             # Stream LLM output in real-time\n      min_quality_score: 0.0           # Pause if quality below threshold\n      max_auto_retries: 2              # Auto-retry count before pausing\n      human_timeout_sec: 86400         # Per-stage timeout override\n      auto_proceed_on_timeout: false   # Per-stage auto-proceed override",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/HITL_GUIDE.md",
+   "line": 596,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --resume --output artifacts/rc-xxx --mode step-by-step",
+   "cmd": "researchclaw run --resume --output artifacts/rc-xxx --mode step-by-step",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 \u0639\u0645\u0644\u064a\u0627\u062a \u062a\u0634\u063a\u064a\u0644 \u0628\u062d\u062b \u0645\u062c\u062f\u0648\u0644\u0629\n  use_message: true           # \ud83d\udcac \u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u0642\u062f\u0645 (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 \u0627\u0633\u062a\u0645\u0631\u0627\u0631\u064a\u0629 \u0627\u0644\u0645\u0639\u0631\u0641\u0629 \u0639\u0628\u0631 \u0627\u0644\u062c\u0644\u0633\u0627\u062a\n  use_sessions_spawn: true    # \ud83d\udd00 \u0625\u0637\u0644\u0627\u0642 \u062c\u0644\u0633\u0627\u062a \u0641\u0631\u0639\u064a\u0629 \u0645\u062a\u0648\u0627\u0632\u064a\u0629 \u0644\u0644\u0645\u0631\u0627\u062d\u0644 \u0627\u0644\u0645\u062a\u0632\u0627\u0645\u0646\u0629\n  use_web_fetch: true         # \ud83c\udf10 \u0628\u062d\u062b \u0648\u064a\u0628 \u0645\u0628\u0627\u0634\u0631 \u0623\u062b\u0646\u0627\u0621 \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0623\u062f\u0628\u064a\u0627\u062a\n  use_browser: false          # \ud83d\udda5\ufe0f \u062c\u0645\u0639 \u0627\u0644\u0623\u0648\u0631\u0627\u0642 \u0639\u0628\u0631 \u0627\u0644\u0645\u062a\u0635\u0641\u062d",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 \u0645\u062b\u0627\u0644 ACP\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # \u0623\u064a \u0623\u0645\u0631 CLI \u0644\u0648\u0643\u064a\u0644 \u0645\u062a\u0648\u0627\u0641\u0642 \u0645\u0639 ACP\n    cwd: \".\"          # \u062f\u0644\u064a\u0644 \u0627\u0644\u0639\u0645\u0644 \u0644\u0644\u0648\u0643\u064a\u0644\n  # \u0644\u0627 \u062d\u0627\u062c\u0629 \u0644\u0640 base_url \u0623\u0648 api_key \u2014 \u0627\u0644\u0648\u0643\u064a\u0644 \u064a\u062f\u064a\u0631 \u0645\u0635\u0627\u062f\u0642\u062a\u0647 \u0628\u0646\u0641\u0633\u0647.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u0641\u0642\u0637 \u0634\u063a\u0651\u0644 \u2014 \u0627\u0644\u0648\u0643\u064a\u0644 \u064a\u0633\u062a\u062e\u062f\u0645 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0639\u062a\u0645\u0627\u062f\u0647 \u0627\u0644\u062e\u0627\u0635\u0629\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u0627\u0644\u0628\u062f\u0621 \u0628\u0648\u0636\u0639 HITL\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u062e\u0637 \u0623\u0646\u0627\u0628\u064a\u0628 \u0645\u062a\u0648\u0642\u0641 (\u0645\u0646 \u0637\u0631\u0641\u064a\u0629 \u0623\u062e\u0631\u0649)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u062d\u0627\u0644\u0629 \u062e\u0637 \u0627\u0644\u0623\u0646\u0627\u0628\u064a\u0628 \u0648 HITL\nresearchclaw status artifacts/rc-2026-xxx\n\n# \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629/\u0627\u0644\u0631\u0641\u0636 \u0645\u0646 \u0637\u0631\u0641\u064a\u0629 \u0623\u062e\u0631\u0649 \u0623\u0648 \u0633\u0643\u0631\u064a\u0628\u062a\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Missing key baseline\"\n\n# \u062d\u0642\u0646 \u062a\u0648\u062c\u064a\u0647 \u0644\u0645\u0631\u062d\u0644\u0629 (\u062d\u062a\u0649 \u0642\u0628\u0644 \u062a\u0634\u063a\u064a\u0644\u0647\u0627)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"Use ResNet-50 as primary baseline\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # \u062a\u0648\u0642\u0641 \u0639\u0646\u062f \u062a\u062c\u0627\u0648\u0632 \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0644\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629 (0 = \u0628\u0644\u0627 \u062d\u062f)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24 \u0633\u0627\u0639\u0629 \u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0641\u062a\u0631\u0627\u0636\u064a\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # \u0633\u064a\u0627\u0633\u0627\u062a \u0645\u062e\u0635\u0635\u0629 \u0644\u0643\u0644 \u0645\u0631\u062d\u0644\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u060c \u0644\u0648\u0636\u0639 'custom')\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # \u0648\u0643\u064a\u0644 MetaClaw (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)\n  skills_dir: \"~/.metaclaw/skills\"          # \u0623\u064a\u0646 \u062a\u064f\u062e\u0632\u0651\u0646 \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a\n  fallback_url: \"https://api.openai.com/v1\" # \u0628\u062f\u064a\u0644 LLM \u0645\u0628\u0627\u0634\u0631\n  fallback_api_key: \"\"                      # \u0645\u0641\u062a\u0627\u062d API \u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u062f\u064a\u0644\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # \u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u062a\u062d\u0630\u064a\u0631\u0627\u062a + \u0627\u0644\u0623\u062e\u0637\u0627\u0621\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. \u0634\u063a\u0651\u0644 \u0643\u0627\u0644\u0645\u0639\u062a\u0627\u062f \u2014 MetaClaw \u064a\u0639\u0645\u0644 \u0628\u0634\u0641\u0627\u0641\u064a\u0629\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u0627\u0644\u062e\u064a\u0627\u0631 1: \u062a\u062b\u0628\u064a\u062a \u0645\u0647\u0627\u0631\u0629 (\u062a\u0628\u0642\u0649 \u0639\u0628\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639)\nresearchclaw skills install /path/to/my-skill/\n\n# \u0627\u0644\u062e\u064a\u0627\u0631 2: \u0636\u0639 SKILL.md \u0641\u064a \u0627\u0644\u0645\u0634\u0631\u0648\u0639\nmkdir -p .claude/skills/my-custom-skill\n# \u062b\u0645 \u0623\u0646\u0634\u0626 SKILL.md \u0645\u0639 \u0628\u064a\u0627\u0646\u0627\u062a YAML \u0648\u0635\u0641\u064a\u0629 (name\u060c description\u060c trigger-keywords\u060c applicable-stages)\n\n# \u0627\u0644\u062e\u064a\u0627\u0631 3: \u0647\u064a\u0651\u0626 \u0645\u062c\u0644\u062f\u0627\u062a \u0645\u0647\u0627\u0631\u0627\u062a \u0645\u0634\u062a\u0631\u0643\u0629 \u0641\u064a config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # \u0639\u0631\u0636 \u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u064f\u062d\u0645\u0651\u0644\u0629 \u0645\u0639 \u0627\u0644\u0645\u0635\u0627\u062f\u0631\nresearchclaw skills validate ./my-skill # \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u062a\u0646\u0633\u064a\u0642 SKILL.md",
+   "cmd": "researchclaw skills list               # \u0639\u0631\u0636 \u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u064f\u062d\u0645\u0651\u0644\u0629 \u0645\u0639 \u0627\u0644\u0645\u0635\u0627\u062f\u0631",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_AR.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u0627\u0644\u0645\u0634\u0631\u0648\u0639 ===\nproject:\n  name: \"my-research\"              # \u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0634\u0631\u0648\u0639\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === \u0627\u0644\u0628\u062d\u062b ===\nresearch:\n  topic: \"...\"                     # \u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0628\u062d\u062b (\u0645\u0637\u0644\u0648\u0628)\n  domains: [\"ml\", \"nlp\"]           # \u0645\u062c\u0627\u0644\u0627\u062a \u0627\u0644\u0628\u062d\u062b \u0644\u0644\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0623\u062f\u0628\u064a\u0627\u062a\n  daily_paper_count: 8             # \u0639\u062f\u062f \u0627\u0644\u0623\u0648\u0631\u0627\u0642 \u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641 \u0644\u0643\u0644 \u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0628\u062d\u062b\n  quality_threshold: 4.0           # \u0627\u0644\u062d\u062f \u0627\u0644\u0623\u062f\u0646\u0649 \u0644\u062f\u0631\u062c\u0629 \u062c\u0648\u062f\u0629 \u0627\u0644\u0623\u0648\u0631\u0627\u0642\n\n# === \u0648\u0642\u062a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 ===\nruntime:\n  timezone: \"America/New_York\"     # \u0644\u0644\u0637\u0648\u0627\u0628\u0639 \u0627\u0644\u0632\u0645\u0646\u064a\u0629\n  max_parallel_tasks: 3            # \u062d\u062f \u0627\u0644\u062a\u062c\u0627\u0631\u0628 \u0627\u0644\u0645\u062a\u0632\u0627\u0645\u0646\u0629\n  approval_timeout_hours: 12       # \u0645\u0647\u0644\u0629 \u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u0628\u0648\u0627\u0628\u0629\n  retry_limit: 2                   # \u0639\u062f\u062f \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0639\u0646\u062f \u0641\u0634\u0644 \u0627\u0644\u0645\u0631\u062d\u0644\u0629\n\n# === \u0646\u0645\u0648\u0630\u062c \u0627\u0644\u0644\u063a\u0629 ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # \u0646\u0642\u0637\u0629 \u0646\u0647\u0627\u064a\u0629 API (\u0645\u0637\u0644\u0648\u0628 \u0644\u0640 openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # \u0645\u062a\u063a\u064a\u0631 \u0628\u064a\u0626\u0629 \u0644\u0645\u0641\u062a\u0627\u062d API (\u0645\u0637\u0644\u0648\u0628 \u0644\u0640 openai-compatible)\n  api_key: \"\"                      # \u0623\u0648 \u0636\u0639 \u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0647\u0646\u0627 \u0645\u0628\u0627\u0634\u0631\u0629\n  primary_model: \"gpt-4o\"          # \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0627\u0644\u0623\u0633\u0627\u0633\u064a\n  fallback_models: [\"gpt-4o-mini\"] # \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0646\u0645\u0627\u0630\u062c \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629\n  s2_api_key: \"\"                   # \u0645\u0641\u062a\u0627\u062d Semantic Scholar API (\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u060c \u062d\u062f\u0648\u062f \u0645\u0639\u062f\u0644 \u0623\u0639\u0644\u0649)\n  acp:                             # \u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u0641\u0642\u0637 \u0639\u0646\u062f provider: \"acp\"\n    agent: \"claude\"                # \u0623\u0645\u0631 CLI \u0644\u0648\u0643\u064a\u0644 ACP (claude\u060c codex\u060c gemini\u060c \u0625\u0644\u062e)\n    cwd: \".\"                       # \u062f\u0644\u064a\u0644 \u0627\u0644\u0639\u0645\u0644 \u0644\u0644\u0648\u0643\u064a\u0644\n\n# === \u0627\u0644\u062a\u062c\u0627\u0631\u0628 ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # \u0623\u0642\u0635\u0649 \u0648\u0642\u062a \u062a\u0646\u0641\u064a\u0630 \u0644\u0643\u0644 \u062a\u0634\u063a\u064a\u0644 (\u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a: 300 \u062b\u0627\u0646\u064a\u0629)\n  max_iterations: 10               # \u0623\u0642\u0635\u0649 \u0639\u062f\u062f \u062a\u0643\u0631\u0627\u0631\u0627\u062a \u0627\u0644\u062a\u062d\u0633\u064a\u0646\n  metric_key: \"val_loss\"           # \u0627\u0633\u0645 \u0627\u0644\u0645\u0642\u064a\u0627\u0633 \u0627\u0644\u0623\u0633\u0627\u0633\u064a\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    python_path: \".venv/bin/python\"\n    gpu_required: false\n    allowed_imports: [math, random, json, csv, numpy, torch, sklear",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 \u5b9a\u65f6\u7814\u7a76\u4efb\u52a1\n  use_message: true           # \ud83d\udcac \u8fdb\u5ea6\u901a\u77e5\uff08Discord/Slack/Telegram\uff09\n  use_memory: true            # \ud83e\udde0 \u8de8\u4f1a\u8bdd\u77e5\u8bc6\u6301\u4e45\u5316\n  use_sessions_spawn: true    # \ud83d\udd00 \u4e3a\u5e76\u884c\u9636\u6bb5\u6d3e\u751f\u5b50\u4f1a\u8bdd\n  use_web_fetch: true         # \ud83c\udf10 \u6587\u732e\u68c0\u7d22\u4e2d\u7684\u5b9e\u65f6\u7f51\u7edc\u641c\u7d22\n  use_browser: false          # \ud83d\udda5\ufe0f \u57fa\u4e8e\u6d4f\u89c8\u5668\u7684\u8bba\u6587\u91c7\u96c6",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ACP \u793a\u4f8b\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # \u4efb\u4f55 ACP \u517c\u5bb9\u7684 Agent CLI \u547d\u4ee4\n    cwd: \".\"          # Agent \u7684\u5de5\u4f5c\u76ee\u5f55\n  # \u65e0\u9700 base_url \u6216 api_key \u2014 Agent \u81ea\u884c\u5904\u7406\u8ba4\u8bc1\u3002",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u76f4\u63a5\u8fd0\u884c \u2014 Agent \u4f7f\u7528\u81ea\u5df1\u7684\u51ed\u636e\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u4ee5 HITL \u6a21\u5f0f\u542f\u52a8\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# \u9644\u52a0\u5230\u6682\u505c\u7684\u6d41\u6c34\u7ebf\uff08\u4ece\u53e6\u4e00\u4e2a\u7ec8\u7aef\uff09\nresearchclaw attach artifacts/rc-2026-xxx\n\n# \u68c0\u67e5\u6d41\u6c34\u7ebf\u548c HITL \u72b6\u6001\nresearchclaw status artifacts/rc-2026-xxx\n\n# \u4ece\u53e6\u4e00\u4e2a\u7ec8\u7aef\u6216\u811a\u672c\u5ba1\u6279/\u62d2\u7edd\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"\u7f3a\u5c11\u5173\u952e\u57fa\u7ebf\"\n\n# \u4e3a\u67d0\u4e2a\u9636\u6bb5\u6ce8\u5165\u5f15\u5bfc\uff08\u751a\u81f3\u5728\u5b83\u8fd0\u884c\u4e4b\u524d\uff09\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"\u4f7f\u7528 ResNet-50 \u4f5c\u4e3a\u4e3b\u8981\u57fa\u7ebf\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # \u8d85\u51fa\u9884\u7b97\u65f6\u6682\u505c\uff080 = \u65e0\u9650\u5236\uff09\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # \u9ed8\u8ba4\u7b49\u5f85 24 \u5c0f\u65f6\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # \u9010\u9636\u6bb5\u81ea\u5b9a\u4e49\u7b56\u7565\uff08\u53ef\u9009\uff0c\u7528\u4e8e 'custom' \u6a21\u5f0f\uff09\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # MetaClaw \u4ee3\u7406\uff08\u53ef\u9009\uff09\n  skills_dir: \"~/.metaclaw/skills\"          # \u6280\u80fd\u5b58\u50a8\u4f4d\u7f6e\n  fallback_url: \"https://api.openai.com/v1\" # \u76f4\u8fde LLM \u56de\u9000\n  fallback_api_key: \"\"                      # \u56de\u9000 URL \u7684 API key\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # \u8f6c\u6362 warning + error\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. \u7167\u5e38\u8fd0\u884c \u2014 MetaClaw \u900f\u660e\u8fd0\u4f5c\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u65b9\u5f0f 1\uff1a\u5b89\u88c5\u6280\u80fd\uff08\u8de8\u9879\u76ee\u6301\u4e45\u5316\uff09\nresearchclaw skills install /path/to/my-skill/\n\n# \u65b9\u5f0f 2\uff1a\u5c06 SKILL.md \u653e\u5165\u9879\u76ee\u4e2d\nmkdir -p .claude/skills/my-custom-skill\n# \u7136\u540e\u521b\u5efa\u4e00\u4e2a\u5e26\u6709 YAML frontmatter \u7684 SKILL.md\uff08name\u3001description\u3001trigger-keywords\u3001applicable-stages\uff09\n\n# \u65b9\u5f0f 3\uff1a\u5728 config.arc.yaml \u4e2d\u914d\u7f6e\u5171\u4eab\u6280\u80fd\u76ee\u5f55\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # \u663e\u793a\u6240\u6709\u5df2\u52a0\u8f7d\u7684\u6280\u80fd\u53ca\u6765\u6e90\nresearchclaw skills validate ./my-skill # \u68c0\u67e5 SKILL.md \u683c\u5f0f",
+   "cmd": "researchclaw skills list               # \u663e\u793a\u6240\u6709\u5df2\u52a0\u8f7d\u7684\u6280\u80fd\u53ca\u6765\u6e90",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_CN.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u9879\u76ee ===\nproject:\n  name: \"my-research\"              # \u9879\u76ee\u6807\u8bc6\u7b26\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === \u7814\u7a76 ===\nresearch:\n  topic: \"...\"                     # \u7814\u7a76\u4e3b\u9898\uff08\u5fc5\u586b\uff09\n  domains: [\"ml\", \"nlp\"]           # \u6587\u732e\u641c\u7d22\u7684\u7814\u7a76\u9886\u57df\n  daily_paper_count: 8             # \u6bcf\u4e2a\u641c\u7d22\u67e5\u8be2\u7684\u76ee\u6807\u8bba\u6587\u6570\n  quality_threshold: 4.0           # \u8bba\u6587\u6700\u4f4e\u8d28\u91cf\u5206\n\n# === \u8fd0\u884c\u65f6 ===\nruntime:\n  timezone: \"America/New_York\"     # \u7528\u4e8e\u65f6\u95f4\u6233\n  max_parallel_tasks: 3            # \u5e76\u53d1\u5b9e\u9a8c\u9650\u5236\n  approval_timeout_hours: 12       # \u95e8\u63a7\u9636\u6bb5\u8d85\u65f6\n  retry_limit: 2                   # \u9636\u6bb5\u5931\u8d25\u91cd\u8bd5\u6b21\u6570\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # API \u7aef\u70b9\uff08openai-compatible \u5fc5\u586b\uff09\n  api_key_env: \"OPENAI_API_KEY\"    # API key \u73af\u5883\u53d8\u91cf\uff08openai-compatible \u5fc5\u586b\uff09\n  api_key: \"\"                      # \u6216\u76f4\u63a5\u586b\u5199 key\n  primary_model: \"gpt-4o\"          # \u4e3b\u6a21\u578b\n  fallback_models: [\"gpt-4o-mini\"] # \u56de\u9000\u94fe\n  s2_api_key: \"\"                   # Semantic Scholar API key\uff08\u53ef\u9009\uff0c\u66f4\u9ad8\u901f\u7387\u9650\u5236\uff09\n  acp:                             # \u4ec5\u5728 provider: \"acp\" \u65f6\u4f7f\u7528\n    agent: \"claude\"                # ACP Agent CLI \u547d\u4ee4\uff08claude, codex, gemini \u7b49\uff09\n    cwd: \".\"                       # Agent \u7684\u5de5\u4f5c\u76ee\u5f55\n\n# === \u5b9e\u9a8c ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # \u6bcf\u6b21\u8fd0\u884c\u6700\u5927\u6267\u884c\u65f6\u95f4\uff08\u9ed8\u8ba4\uff1a300 \u79d2\uff09\n  max_iterations: 10               # \u6700\u5927\u4f18\u5316\u8fed\u4ee3\u6b21\u6570\n  metric_key: \"val_loss\"           # \u4e3b\u6307\u6807\u540d\u79f0\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    python_path: \".venv/bin/python\"\n    gpu_required: false\n    allowed_imports: [math, random, json, csv, numpy, torch, sklearn]\n    max_memory_mb: 4096\n  docker:\n    image: \"researchclaw/experiment:latest\"\n    network_policy: \"setup_only\"   # none | setup_only | pip_only | full\n    gpu_enabled: true\n    memory_limit_mb: 8192\n    auto_install_deps: true        # \u81ea\u52a8\u68c0\u6d4b import \u2192 requirements.txt\n  ssh_remote:\n    host: \"\"                       # GPU \u670d\u52a1\u5668\u4e3b\u673a\u540d\n    gpu_ids: []    ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (project, research)"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 Geplante Forschungsdurchlaeufe\n  use_message: true           # \ud83d\udcac Fortschrittsbenachrichtigungen (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 Sitzungsuebergreifende Wissenspersistenz\n  use_sessions_spawn: true    # \ud83d\udd00 Parallele Sub-Sessions fuer gleichzeitige Stufen\n  use_web_fetch: true         # \ud83c\udf10 Live-Websuche waehrend der Literaturrecherche\n  use_browser: false          # \ud83d\udda5\ufe0f Browserbasierte Paper-Sammlung",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ACP-Beispiel\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # Jeder ACP-kompatible Agent-CLI-Befehl\n    cwd: \".\"          # Arbeitsverzeichnis fuer den Agenten\n  # Kein base_url oder api_key noetig \u2014 der Agent verwaltet seine eigene Authentifizierung.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Einfach ausfuehren \u2014 der Agent verwendet seine eigenen Anmeldedaten\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Mit HITL-Modus starten\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# An eine pausierte Pipeline anhaengen (von einem anderen Terminal)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# Pipeline- und HITL-Status pruefen\nresearchclaw status artifacts/rc-2026-xxx\n\n# Von einem anderen Terminal oder Skript genehmigen/ablehnen\nresearchclaw approve artifacts/rc-2026-xxx --message \"Sieht gut aus\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Wichtige Baseline fehlt\"\n\n# Anleitung fuer eine Stufe einfuegen (auch bevor sie laeuft)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"ResNet-50 als primaere Baseline verwenden\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # Pausieren wenn Kosten das Budget ueberschreiten (0 = kein Limit)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24h Standard-Wartezeit\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # Stufenspezifische benutzerdefinierte Richtlinien (optional, fuer 'custom'-Modus)\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # MetaClaw-Proxy (optional)\n  skills_dir: \"~/.metaclaw/skills\"          # Wo Skills gespeichert werden\n  fallback_url: \"https://api.openai.com/v1\" # Direkter LLM-Fallback\n  fallback_api_key: \"\"                      # API-Schluessel fuer Fallback-URL\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Warnungen + Fehler konvertieren\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. Wie gewohnt ausfuehren \u2014 MetaClaw arbeitet transparent\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Option 1: Skill installieren (projektuebergreifend persistent)\nresearchclaw skills install /path/to/my-skill/\n\n# Option 2: SKILL.md ins Projekt legen\nmkdir -p .claude/skills/my-custom-skill\n# Dann eine SKILL.md mit YAML-Frontmatter erstellen (name, description, trigger-keywords, applicable-stages)\n\n# Option 3: Gemeinsame Skill-Verzeichnisse in config.arc.yaml konfigurieren\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # Alle geladenen Skills mit Quellen anzeigen\nresearchclaw skills validate ./my-skill # SKILL.md-Format pruefen",
+   "cmd": "researchclaw skills list               # Alle geladenen Skills mit Quellen anzeigen",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_DE.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Projekt ===\nproject:\n  name: \"my-research\"              # Projektbezeichner\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === Forschung ===\nresearch:\n  topic: \"...\"                     # Forschungsthema (erforderlich)\n  domains: [\"ml\", \"nlp\"]           # Forschungsdomaenen fuer Literatursuche\n  daily_paper_count: 8             # Ziel-Paperzahl pro Suchabfrage\n  quality_threshold: 4.0           # Mindestqualitaetswert fuer Paper\n\n# === Laufzeit ===\nruntime:\n  timezone: \"America/New_York\"     # Fuer Zeitstempel\n  max_parallel_tasks: 3            # Limit gleichzeitiger Experimente\n  approval_timeout_hours: 12       # Gate-Stufen-Timeout\n  retry_limit: 2                   # Wiederholungsanzahl bei Stufenfehler\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # API-Endpunkt (erforderlich fuer openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # Umgebungsvariable fuer API-Schluessel (erforderlich fuer openai-compatible)\n  api_key: \"\"                      # Oder Schluessel direkt eintragen\n  primary_model: \"gpt-4o\"          # Primaeres Modell\n  fallback_models: [\"gpt-4o-mini\"] # Fallback-Kette\n  s2_api_key: \"\"                   # Semantic Scholar API-Schluessel (optional, hoehere Rate-Limits)\n  acp:                             # Nur verwendet wenn provider: \"acp\"\n    agent: \"claude\"                # ACP-Agent-CLI-Befehl (claude, codex, gemini, etc.)\n    cwd: \".\"                       # Arbeitsverzeichnis fuer den Agenten\n\n# === Experiment ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # Max. Ausfuehrungszeit pro Durchlauf (Standard: 300s)\n  max_iterations: 10               # Max. Optimierungsiterationen\n  metric_key: \"val_loss\"           # Primaerer Metrikname\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    python_path: \".",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 Ejecuciones de investigacion programadas\n  use_message: true           # \ud83d\udcac Notificaciones de progreso (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 Persistencia de conocimiento entre sesiones\n  use_sessions_spawn: true    # \ud83d\udd00 Generar sub-sesiones paralelas para etapas concurrentes\n  use_web_fetch: true         # \ud83c\udf10 Busqueda web en vivo durante la revision de literatura\n  use_browser: false          # \ud83d\udda5\ufe0f Recopilacion de articulos basada en navegador",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ejemplo ACP\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # Cualquier comando CLI de agente compatible con ACP\n    cwd: \".\"          # Directorio de trabajo para el agente\n  # No se necesita base_url ni api_key \u2014 el agente gestiona su propia autenticacion.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Solo ejecuta \u2014 el agente usa sus propias credenciales\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Iniciar con modo HITL\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# Conectarse a un pipeline pausado (desde otra terminal)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# Verificar el estado del pipeline y HITL\nresearchclaw status artifacts/rc-2026-xxx\n\n# Aprobar/rechazar desde otra terminal o script\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Falta baseline clave\"\n\n# Inyectar guia para una etapa (incluso antes de que se ejecute)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"Usar ResNet-50 como baseline principal\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # Pausar cuando el costo exceda el presupuesto (0 = sin limite)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24h de espera por defecto\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # Politicas personalizadas por etapa (opcional, para modo 'custom')\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # Proxy MetaClaw (opcional)\n  skills_dir: \"~/.metaclaw/skills\"          # Donde se almacenan las habilidades\n  fallback_url: \"https://api.openai.com/v1\" # Fallback directo al LLM\n  fallback_api_key: \"\"                      # Clave API para la URL de fallback\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Convertir advertencias + errores\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. Ejecuta como siempre \u2014 MetaClaw funciona de forma transparente\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Opcion 1: Instalar una habilidad (persiste entre proyectos)\nresearchclaw skills install /path/to/my-skill/\n\n# Opcion 2: Coloca un SKILL.md en el proyecto\nmkdir -p .claude/skills/my-custom-skill\n# Luego crea un SKILL.md con frontmatter YAML (name, description, trigger-keywords, applicable-stages)\n\n# Opcion 3: Configura directorios de habilidades compartidos en config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # Muestra todas las habilidades cargadas con sus fuentes\nresearchclaw skills validate ./my-skill # Verifica el formato de SKILL.md",
+   "cmd": "researchclaw skills list               # Muestra todas las habilidades cargadas con sus fuentes",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Proyecto ===\nproject:\n  name: \"my-research\"              # Identificador del proyecto\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === Investigacion ===\nresearch:\n  topic: \"...\"                     # Tema de investigacion (requerido)\n  domains: [\"ml\", \"nlp\"]           # Dominios de investigacion para busqueda de literatura\n  daily_paper_count: 8             # Articulos objetivo por consulta de busqueda\n  quality_threshold: 4.0           # Puntuacion minima de calidad para articulos\n\n# === Tiempo de ejecucion ===\nruntime:\n  timezone: \"America/New_York\"     # Para marcas de tiempo\n  max_parallel_tasks: 3            # Limite de experimentos concurrentes\n  approval_timeout_hours: 12       # Timeout de etapas con compuerta\n  retry_limit: 2                   # Numero de reintentos por fallo de etapa\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # Endpoint de API (requerido para openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # Variable de entorno para la clave API (requerido para openai-compatible)\n  api_key: \"\"                      # O codifica la clave aqui directamente\n  primary_model: \"gpt-4o\"          # Modelo principal\n  fallback_models: [\"gpt-4o-mini\"] # Cadena de fallback\n  s2_api_key: \"\"                   # Clave API de Semantic Scholar (opcional, mayores limites de tasa)\n  acp:                             # Solo se usa cuando provider: \"acp\"\n    agent: \"claude\"                # Comando CLI del agente ACP (claude, codex, gemini, etc.)\n    cwd: \".\"                       # Directorio de trabajo para el agente\n\n# === Experimento ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # Tiempo maximo de ejecucion por corrida (por defecto: 300s)\n  max_iterations: 10               # Maximo de iteraciones de optimizacion\n  metric_key: \"val_loss\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_ES.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- **[04/01/2026]** **v0.4.0** \u2014 **Sistema Co-Piloto Human-in-the-Loop** \u2014 AutoResearchClaw ya no es puramente autonomo. El nuevo sistema HITL agrega 6 modos de intervencion ( ,  ,  ,  ,  ,  ), politicas por etapa y colaboracion profunda humano-IA. Incluye: Taller de Ideas para co-creacion de hipotes",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 Executions de recherche planifiees\n  use_message: true           # \ud83d\udcac Notifications de progression (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 Persistance des connaissances inter-sessions\n  use_sessions_spawn: true    # \ud83d\udd00 Lancement de sous-sessions paralleles pour les etapes concurrentes\n  use_web_fetch: true         # \ud83c\udf10 Recherche web en direct pendant la revue de litterature\n  use_browser: false          # \ud83d\udda5\ufe0f Collecte d'articles via navigateur",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 exemple ACP\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # N'importe quel agent CLI compatible ACP\n    cwd: \".\"          # Repertoire de travail pour l'agent\n  # Pas besoin de base_url ou api_key \u2014 l'agent gere sa propre authentification.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Executez simplement \u2014 l'agent utilise ses propres identifiants\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Demarrer en mode HITL\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# S'attacher a un pipeline en pause (depuis un autre terminal)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# Verifier l'etat du pipeline et du HITL\nresearchclaw status artifacts/rc-2026-xxx\n\n# Approuver/rejeter depuis un autre terminal ou script\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Reference cle manquante\"\n\n# Injecter un guidage pour une etape (meme avant son execution)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"Utiliser ResNet-50 comme reference principale\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # Pause quand le cout depasse le budget (0 = pas de limite)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24h d'attente par defaut\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # Politiques personnalisees par etape (optionnel, pour le mode 'custom')\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # Proxy MetaClaw (optionnel)\n  skills_dir: \"~/.metaclaw/skills\"          # Ou les competences sont stockees\n  fallback_url: \"https://api.openai.com/v1\" # Repli direct vers le LLM\n  fallback_api_key: \"\"                      # Cle API pour l'URL de repli\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Convertir avertissements + erreurs\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. Executez comme d'habitude \u2014 MetaClaw fonctionne de maniere transparente\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Option 1 : Installer une competence (persiste entre les projets)\nresearchclaw skills install /path/to/my-skill/\n\n# Option 2 : Deposer un SKILL.md dans le projet\nmkdir -p .claude/skills/my-custom-skill\n# Puis creer un SKILL.md avec frontmatter YAML (name, description, trigger-keywords, applicable-stages)\n\n# Option 3 : Configurer des repertoires de competences partages dans config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # Afficher toutes les competences chargees avec leurs sources\nresearchclaw skills validate ./my-skill # Verifier le format du SKILL.md",
+   "cmd": "researchclaw skills list               # Afficher toutes les competences chargees avec leurs sources",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_FR.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Projet ===\nproject:\n  name: \"my-research\"              # Identifiant du projet\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === Recherche ===\nresearch:\n  topic: \"...\"                     # Sujet de recherche (requis)\n  domains: [\"ml\", \"nlp\"]           # Domaines de recherche pour la revue de litterature\n  daily_paper_count: 8             # Nombre cible d'articles par requete de recherche\n  quality_threshold: 4.0           # Score qualite minimum pour les articles\n\n# === Execution ===\nruntime:\n  timezone: \"America/New_York\"     # Pour les horodatages\n  max_parallel_tasks: 3            # Limite d'experiences concurrentes\n  approval_timeout_hours: 12       # Timeout des etapes de validation\n  retry_limit: 2                   # Nombre de tentatives en cas d'echec d'etape\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # Point d'acces API (requis pour openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # Variable d'env pour la cle API (requis pour openai-compatible)\n  api_key: \"\"                      # Ou cle en dur ici\n  primary_model: \"gpt-4o\"          # Modele principal\n  fallback_models: [\"gpt-4o-mini\"] # Chaine de repli\n  s2_api_key: \"\"                   # Cle API Semantic Scholar (optionnel, limites de debit plus elevees)\n  acp:                             # Utilise uniquement quand provider: \"acp\"\n    agent: \"claude\"                # Commande CLI de l'agent ACP (claude, codex, gemini, etc.)\n    cwd: \".\"                       # Repertoire de travail pour l'agent\n\n# === Experience ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # Temps d'execution max par lancement (defaut : 300s)\n  max_iterations: 10               # Iterations d'optimisation max\n  metric_key: \"val_loss\"           # Nom de la metrique principale\n  metric_direction: \"minimi",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 \u30b9\u30b1\u30b8\u30e5\u30fc\u30eb\u5b9f\u884c\n  use_message: true           # \ud83d\udcac \u9032\u6357\u901a\u77e5\uff08Discord/Slack/Telegram\uff09\n  use_memory: true            # \ud83e\udde0 \u30bb\u30c3\u30b7\u30e7\u30f3\u9593\u306e\u77e5\u8b58\u6c38\u7d9a\u5316\n  use_sessions_spawn: true    # \ud83d\udd00 \u4e26\u5217\u30b5\u30d6\u30bb\u30c3\u30b7\u30e7\u30f3\u306e\u751f\u6210\n  use_web_fetch: true         # \ud83c\udf10 \u6587\u732e\u30ec\u30d3\u30e5\u30fc\u4e2d\u306e\u30e9\u30a4\u30d6Web\u691c\u7d22\n  use_browser: false          # \ud83d\udda5\ufe0f \u30d6\u30e9\u30a6\u30b6\u30d9\u30fc\u30b9\u306e\u8ad6\u6587\u53ce\u96c6",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ACP\u4f8b\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # \u4efb\u610f\u306eACP\u4e92\u63db\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8CLI\u30b3\u30de\u30f3\u30c9\n    cwd: \".\"          # \u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306e\u4f5c\u696d\u30c7\u30a3\u30ec\u30af\u30c8\u30ea\n  # base_url\u3084api_key\u306f\u4e0d\u8981 \u2014 \u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u304c\u72ec\u81ea\u306e\u8a8d\u8a3c\u3092\u51e6\u7406\u3057\u307e\u3059\u3002",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u305d\u306e\u307e\u307e\u5b9f\u884c \u2014 \u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306f\u72ec\u81ea\u306e\u8a8d\u8a3c\u60c5\u5831\u3092\u4f7f\u7528\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# HITL\u30e2\u30fc\u30c9\u3067\u958b\u59cb\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# \u4e00\u6642\u505c\u6b62\u4e2d\u306e\u30d1\u30a4\u30d7\u30e9\u30a4\u30f3\u306b\u30a2\u30bf\u30c3\u30c1\uff08\u5225\u306e\u30bf\u30fc\u30df\u30ca\u30eb\u304b\u3089\uff09\nresearchclaw attach artifacts/rc-2026-xxx\n\n# \u30d1\u30a4\u30d7\u30e9\u30a4\u30f3\u3068HITL\u306e\u30b9\u30c6\u30fc\u30bf\u30b9\u3092\u78ba\u8a8d\nresearchclaw status artifacts/rc-2026-xxx\n\n# \u5225\u306e\u30bf\u30fc\u30df\u30ca\u30eb\u3084\u30b9\u30af\u30ea\u30d7\u30c8\u304b\u3089\u627f\u8a8d/\u5374\u4e0b\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"\u91cd\u8981\u306a\u30d9\u30fc\u30b9\u30e9\u30a4\u30f3\u304c\u4e0d\u8db3\"\n\n# \u30b9\u30c6\u30fc\u30b8\u3078\u306e\u30ac\u30a4\u30c0\u30f3\u30b9\u3092\u6ce8\u5165\uff08\u5b9f\u884c\u524d\u3067\u3082\u53ef\u80fd\uff09\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"ResNet-50\u3092\u30d7\u30e9\u30a4\u30de\u30ea\u30d9\u30fc\u30b9\u30e9\u30a4\u30f3\u3068\u3057\u3066\u4f7f\u7528\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # \u30b3\u30b9\u30c8\u304c\u4e88\u7b97\u3092\u8d85\u3048\u305f\u3089\u4e00\u6642\u505c\u6b62\uff080 = \u5236\u9650\u306a\u3057\uff09\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # \u30c7\u30d5\u30a9\u30eb\u30c824\u6642\u9593\u5f85\u6a5f\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # \u30b9\u30c6\u30fc\u30b8\u3054\u3068\u306e\u30ab\u30b9\u30bf\u30e0\u30dd\u30ea\u30b7\u30fc\uff08\u30aa\u30d7\u30b7\u30e7\u30f3\u3001'custom'\u30e2\u30fc\u30c9\u7528\uff09\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # MetaClaw\u30d7\u30ed\u30ad\u30b7\uff08\u30aa\u30d7\u30b7\u30e7\u30f3\uff09\n  skills_dir: \"~/.metaclaw/skills\"          # \u30b9\u30ad\u30eb\u306e\u4fdd\u5b58\u5834\u6240\n  fallback_url: \"https://api.openai.com/v1\" # \u76f4\u63a5LLM\u30d5\u30a9\u30fc\u30eb\u30d0\u30c3\u30af\n  fallback_api_key: \"\"                      # \u30d5\u30a9\u30fc\u30eb\u30d0\u30c3\u30afURL\u306eAPI\u30ad\u30fc\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # warning + error\u3092\u5909\u63db\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. \u901a\u5e38\u901a\u308a\u5b9f\u884c \u2014 MetaClaw\u306f\u900f\u904e\u7684\u306b\u52d5\u4f5c\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u30aa\u30d7\u30b7\u30e7\u30f31: \u30b9\u30ad\u30eb\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\uff08\u30d7\u30ed\u30b8\u30a7\u30af\u30c8\u9593\u3067\u6c38\u7d9a\u5316\uff09\nresearchclaw skills install /path/to/my-skill/\n\n# \u30aa\u30d7\u30b7\u30e7\u30f32: \u30d7\u30ed\u30b8\u30a7\u30af\u30c8\u306bSKILL.md\u3092\u914d\u7f6e\nmkdir -p .claude/skills/my-custom-skill\n# YAML\u30d5\u30ed\u30f3\u30c8\u30de\u30bf\u30fc\uff08name, description, trigger-keywords, applicable-stages\uff09\u4ed8\u304d\u306eSKILL.md\u3092\u4f5c\u6210\n\n# \u30aa\u30d7\u30b7\u30e7\u30f33: config.arc.yaml\u3067\u5171\u6709\u30b9\u30ad\u30eb\u30c7\u30a3\u30ec\u30af\u30c8\u30ea\u3092\u8a2d\u5b9a\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # \u30ed\u30fc\u30c9\u6e08\u307f\u30b9\u30ad\u30eb\u3092\u30bd\u30fc\u30b9\u4ed8\u304d\u3067\u8868\u793a\nresearchclaw skills validate ./my-skill # SKILL.md\u306e\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u3092\u30c1\u30a7\u30c3\u30af",
+   "cmd": "researchclaw skills list               # \u30ed\u30fc\u30c9\u6e08\u307f\u30b9\u30ad\u30eb\u3092\u30bd\u30fc\u30b9\u4ed8\u304d\u3067\u8868\u793a",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_JA.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u30d7\u30ed\u30b8\u30a7\u30af\u30c8 ===\nproject:\n  name: \"my-research\"              # \u30d7\u30ed\u30b8\u30a7\u30af\u30c8\u8b58\u5225\u5b50\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === \u7814\u7a76 ===\nresearch:\n  topic: \"...\"                     # \u7814\u7a76\u30c8\u30d4\u30c3\u30af\uff08\u5fc5\u9808\uff09\n  domains: [\"ml\", \"nlp\"]           # \u6587\u732e\u691c\u7d22\u306e\u7814\u7a76\u30c9\u30e1\u30a4\u30f3\n  daily_paper_count: 8             # \u691c\u7d22\u30af\u30a8\u30ea\u3042\u305f\u308a\u306e\u76ee\u6a19\u8ad6\u6587\u6570\n  quality_threshold: 4.0           # \u8ad6\u6587\u306e\u6700\u5c0f\u54c1\u8cea\u30b9\u30b3\u30a2\n\n# === \u30e9\u30f3\u30bf\u30a4\u30e0 ===\nruntime:\n  timezone: \"America/New_York\"     # \u30bf\u30a4\u30e0\u30b9\u30bf\u30f3\u30d7\u7528\n  max_parallel_tasks: 3            # \u540c\u6642\u5b9f\u9a13\u6570\u306e\u4e0a\u9650\n  approval_timeout_hours: 12       # \u30b2\u30fc\u30c8\u30b9\u30c6\u30fc\u30b8\u306e\u30bf\u30a4\u30e0\u30a2\u30a6\u30c8\n  retry_limit: 2                   # \u30b9\u30c6\u30fc\u30b8\u5931\u6557\u6642\u306e\u30ea\u30c8\u30e9\u30a4\u56de\u6570\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # API\u30a8\u30f3\u30c9\u30dd\u30a4\u30f3\u30c8\uff08openai-compatible\u5fc5\u9808\uff09\n  api_key_env: \"OPENAI_API_KEY\"    # API\u30ad\u30fc\u306e\u74b0\u5883\u5909\u6570\uff08openai-compatible\u5fc5\u9808\uff09\n  api_key: \"\"                      # \u307e\u305f\u306f\u3053\u3053\u306b\u30ad\u30fc\u3092\u76f4\u63a5\u8a18\u5165\n  primary_model: \"gpt-4o\"          # \u30d7\u30e9\u30a4\u30de\u30ea\u30e2\u30c7\u30eb\n  fallback_models: [\"gpt-4o-mini\"] # \u30d5\u30a9\u30fc\u30eb\u30d0\u30c3\u30af\u30c1\u30a7\u30fc\u30f3\n  s2_api_key: \"\"                   # Semantic Scholar API\u30ad\u30fc\uff08\u30aa\u30d7\u30b7\u30e7\u30f3\u3001\u30ec\u30fc\u30c8\u5236\u9650\u7de9\u548c\uff09\n  acp:                             # provider: \"acp\" \u306e\u5834\u5408\u306e\u307f\u4f7f\u7528\n    agent: \"claude\"                # ACP Agent CLI\u30b3\u30de\u30f3\u30c9\uff08claude, codex, gemini\u7b49\uff09\n    cwd: \".\"                       # \u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306e\u4f5c\u696d\u30c7\u30a3\u30ec\u30af\u30c8\u30ea\n\n# === \u5b9f\u9a13 ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # \u5b9f\u884c\u3042\u305f\u308a\u306e\u6700\u5927\u5b9f\u884c\u6642\u9593\uff08\u30c7\u30d5\u30a9\u30eb\u30c8: 300\u79d2\uff09\n  max_iterations: 10               # \u6700\u5927\u6700\u9069\u5316\u53cd\u5fa9\u56de\u6570\n  metric_key: \"val_loss\"           # \u30d7\u30e9\u30a4\u30de\u30ea\u30e1\u30c8\u30ea\u30af\u30b9\u540d\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    python_path: \".venv/bin/python\"\n    gpu_required: false\n    allowed_imports: [math, random, json, csv, numpy, torch, sklearn]\n    max_memory_mb: 4096\n  docker:\n    image: \"researchclaw/experiment:latest\"\n    network_policy: \"setup_only\"   # none | setup_only | pip_only | full\n    gpu_enabled: true\n    memory_limit_mb: 8192\n    auto_install_deps: true        # import\u3092\u81ea\u52d5\u691c\u51fa \u2192 requirements.txt\n  ssh_r",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (project, research)"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 \uc608\uc57d\ub41c \uc5f0\uad6c \uc2e4\ud589\n  use_message: true           # \ud83d\udcac \uc9c4\ud589 \uc0c1\ud669 \uc54c\ub9bc (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 \uc138\uc158 \uac04 \uc9c0\uc2dd \uc601\uc18d\uc131\n  use_sessions_spawn: true    # \ud83d\udd00 \ub3d9\uc2dc \ub2e8\uacc4\ub97c \uc704\ud55c \ubcd1\ub82c \uc11c\ube0c\uc138\uc158 \uc0dd\uc131\n  use_web_fetch: true         # \ud83c\udf10 \ubb38\ud5cc \uac80\ud1a0 \uc911 \uc2e4\uc2dc\uac04 \uc6f9 \uac80\uc0c9\n  use_browser: false          # \ud83d\udda5\ufe0f \ube0c\ub77c\uc6b0\uc800 \uae30\ubc18 \ub17c\ubb38 \uc218\uc9d1",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 ACP \uc608\uc2dc\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # \ubaa8\ub4e0 ACP \ud638\ud658 \uc5d0\uc774\uc804\ud2b8 CLI \uba85\ub839\uc5b4\n    cwd: \".\"          # \uc5d0\uc774\uc804\ud2b8\uc758 \uc791\uc5c5 \ub514\ub809\ud1a0\ub9ac\n  # base_url\uc774\ub098 api_key \ubd88\ud544\uc694 \u2014 \uc5d0\uc774\uc804\ud2b8\uac00 \uc790\uccb4 \uc778\uc99d\uc744 \ucc98\ub9ac\ud569\ub2c8\ub2e4.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \ubc14\ub85c \uc2e4\ud589 \u2014 \uc5d0\uc774\uc804\ud2b8\uac00 \uc790\uccb4 \uc790\uaca9 \uc99d\uba85 \uc0ac\uc6a9\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# HITL \ubaa8\ub4dc\ub85c \uc2dc\uc791\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# \uc77c\uc2dc \uc815\uc9c0\ub41c \ud30c\uc774\ud504\ub77c\uc778\uc5d0 \uc5f0\uacb0 (\ub2e4\ub978 \ud130\ubbf8\ub110\uc5d0\uc11c)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# \ud30c\uc774\ud504\ub77c\uc778 \ubc0f HITL \uc0c1\ud0dc \ud655\uc778\nresearchclaw status artifacts/rc-2026-xxx\n\n# \ub2e4\ub978 \ud130\ubbf8\ub110\uc774\ub098 \uc2a4\ud06c\ub9bd\ud2b8\uc5d0\uc11c \uc2b9\uc778/\uac70\ubd80\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"\ud575\uc2ec \ubca0\uc774\uc2a4\ub77c\uc778 \ub204\ub77d\"\n\n# \ub2e8\uacc4\uc5d0 \uac00\uc774\ub358\uc2a4 \uc8fc\uc785 (\uc2e4\ud589 \uc804\uc5d0\ub3c4 \uac00\ub2a5)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"ResNet-50\uc744 \uc8fc\uc694 \ubca0\uc774\uc2a4\ub77c\uc778\uc73c\ub85c \uc0ac\uc6a9\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # \ube44\uc6a9\uc774 \uc608\uc0b0\uc744 \ucd08\uacfc\ud558\uba74 \uc77c\uc2dc \uc815\uc9c0 (0 = \uc81c\ud55c \uc5c6\uc74c)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # 24\uc2dc\uac04 \uae30\ubcf8 \ub300\uae30\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # \ub2e8\uacc4\ubcc4 \ucee4\uc2a4\ud140 \uc815\ucc45 (\uc120\ud0dd, 'custom' \ubaa8\ub4dc\uc6a9)\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # MetaClaw \ud504\ub85d\uc2dc (\uc120\ud0dd)\n  skills_dir: \"~/.metaclaw/skills\"          # \uc2a4\ud0ac \uc800\uc7a5 \uc704\uce58\n  fallback_url: \"https://api.openai.com/v1\" # \uc9c1\uc811 LLM \ud3f4\ubc31\n  fallback_api_key: \"\"                      # \ud3f4\ubc31 URL\uc758 API \ud0a4\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # warning + error \ubcc0\ud658\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. \ud3c9\uc18c\ub300\ub85c \uc2e4\ud589 \u2014 MetaClaw\uac00 \ud22c\uba85\ud558\uac8c \uc791\ub3d9\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \uc635\uc158 1: \uc2a4\ud0ac \uc124\uce58 (\ud504\ub85c\uc81d\ud2b8 \uac04 \uc601\uad6c \uc720\uc9c0)\nresearchclaw skills install /path/to/my-skill/\n\n# \uc635\uc158 2: \ud504\ub85c\uc81d\ud2b8\uc5d0 SKILL.md \ucd94\uac00\nmkdir -p .claude/skills/my-custom-skill\n# YAML frontmatter(name, description, trigger-keywords, applicable-stages)\uac00 \ud3ec\ud568\ub41c SKILL.md\ub97c \uc0dd\uc131\n\n# \uc635\uc158 3: config.arc.yaml\uc5d0\uc11c \uacf5\uc720 \uc2a4\ud0ac \ub514\ub809\ud1a0\ub9ac \uc124\uc815\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # \uc18c\uc2a4\uc640 \ud568\uaed8 \ub85c\ub4dc\ub41c \ubaa8\ub4e0 \uc2a4\ud0ac \ud45c\uc2dc\nresearchclaw skills validate ./my-skill # SKILL.md \ud615\uc2dd \ud655\uc778",
+   "cmd": "researchclaw skills list               # \uc18c\uc2a4\uc640 \ud568\uaed8 \ub85c\ub4dc\ub41c \ubaa8\ub4e0 \uc2a4\ud0ac \ud45c\uc2dc",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_KO.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \ud504\ub85c\uc81d\ud2b8 ===\nproject:\n  name: \"my-research\"              # \ud504\ub85c\uc81d\ud2b8 \uc2dd\ubcc4\uc790\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === \uc5f0\uad6c ===\nresearch:\n  topic: \"...\"                     # \uc5f0\uad6c \uc8fc\uc81c (\ud544\uc218)\n  domains: [\"ml\", \"nlp\"]           # \ubb38\ud5cc \uac80\uc0c9\uc6a9 \uc5f0\uad6c \ubd84\uc57c\n  daily_paper_count: 8             # \uac80\uc0c9 \ucffc\ub9ac\ub2f9 \ubaa9\ud45c \ub17c\ubb38 \uc218\n  quality_threshold: 4.0           # \ub17c\ubb38 \ucd5c\uc18c \ud488\uc9c8 \uc810\uc218\n\n# === \ub7f0\ud0c0\uc784 ===\nruntime:\n  timezone: \"America/New_York\"     # \ud0c0\uc784\uc2a4\ud0ec\ud504\uc6a9\n  max_parallel_tasks: 3            # \ub3d9\uc2dc \uc2e4\ud5d8 \uc81c\ud55c\n  approval_timeout_hours: 12       # \uac8c\uc774\ud2b8 \ub2e8\uacc4 \ud0c0\uc784\uc544\uc6c3\n  retry_limit: 2                   # \ub2e8\uacc4 \uc2e4\ud328 \uc2dc \uc7ac\uc2dc\ub3c4 \ud69f\uc218\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # API \uc5d4\ub4dc\ud3ec\uc778\ud2b8 (openai-compatible \ud544\uc218)\n  api_key_env: \"OPENAI_API_KEY\"    # API \ud0a4\uc6a9 \ud658\uacbd \ubcc0\uc218 (openai-compatible \ud544\uc218)\n  api_key: \"\"                      # \ub610\ub294 \ud0a4\ub97c \uc9c1\uc811 \uc785\ub825\n  primary_model: \"gpt-4o\"          # \uae30\ubcf8 \ubaa8\ub378\n  fallback_models: [\"gpt-4o-mini\"] # \ud3f4\ubc31 \uccb4\uc778\n  s2_api_key: \"\"                   # Semantic Scholar API \ud0a4 (\uc120\ud0dd, \ub354 \ub192\uc740 \uc18d\ub3c4 \uc81c\ud55c)\n  acp:                             # provider: \"acp\" \uc778 \uacbd\uc6b0\uc5d0\ub9cc \uc0ac\uc6a9\n    agent: \"claude\"                # ACP \uc5d0\uc774\uc804\ud2b8 CLI \uba85\ub839\uc5b4 (claude, codex, gemini \ub4f1)\n    cwd: \".\"                       # \uc5d0\uc774\uc804\ud2b8\uc758 \uc791\uc5c5 \ub514\ub809\ud1a0\ub9ac\n\n# === \uc2e4\ud5d8 ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # \uc2e4\ud589\ub2f9 \ucd5c\ub300 \uc2e4\ud589 \uc2dc\uac04 (\uae30\ubcf8\uac12: 300\ucd08)\n  max_iterations: 10               # \ucd5c\ub300 \ucd5c\uc801\ud654 \ubc18\ubcf5 \ud69f\uc218\n  metric_key: \"val_loss\"           # \uae30\ubcf8 \uba54\ud2b8\ub9ad \uc774\ub984\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    python_path: \".venv/bin/python\"\n    gpu_required: false\n    allowed_imports: [math, random, json, csv, numpy, torch, sklearn]\n    max_memory_mb: 4096\n  docker:\n    image: \"researchclaw/experiment:latest\"\n    network_policy: \"setup_only\"   # none | setup_only | pip_only | full\n    gpu_enabled: true\n    memory_limit_mb: 8192\n    auto_install_deps: true        # import \uc790\ub3d9 \uac10\uc9c0 \u2192 requirements.txt\n  ssh_remote:\n   ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (project, research)"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 Execu\u00e7\u00f5es de pesquisa agendadas\n  use_message: true           # \ud83d\udcac Notifica\u00e7\u00f5es de progresso (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 Persist\u00eancia de conhecimento entre sess\u00f5es\n  use_sessions_spawn: true    # \ud83d\udd00 Criar sub-sess\u00f5es paralelas para est\u00e1gios concorrentes\n  use_web_fetch: true         # \ud83c\udf10 Busca web ao vivo durante revis\u00e3o de literatura\n  use_browser: false          # \ud83d\udda5\ufe0f Coleta de artigos baseada em navegador",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 255,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 exemplo ACP\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # Qualquer comando CLI de agente compat\u00edvel com ACP\n    cwd: \".\"          # Diret\u00f3rio de trabalho para o agente\n  # Sem base_url ou api_key necess\u00e1rios \u2014 o agente gerencia sua pr\u00f3pria autentica\u00e7\u00e3o.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Basta executar \u2014 o agente usa suas pr\u00f3prias credenciais\nresearchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"Your research idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 394,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Iniciar com modo HITL\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# Anexar a um pipeline pausado (de outro terminal)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# Verificar status do pipeline e HITL\nresearchclaw status artifacts/rc-2026-xxx\n\n# Aprovar/rejeitar de outro terminal ou script\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"Baseline chave faltando\"\n\n# Injetar orienta\u00e7\u00e3o para um est\u00e1gio (mesmo antes de ele executar)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"Usar ResNet-50 como baseline principal\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 429,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # Pausar quando custo exceder or\u00e7amento (0 = sem limite)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # Espera padr\u00e3o de 24h\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # Pol\u00edticas customizadas por est\u00e1gio (opcional, para modo 'custom')\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 492,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # Proxy MetaClaw (opcional)\n  skills_dir: \"~/.metaclaw/skills\"          # Onde as skills s\u00e3o armazenadas\n  fallback_url: \"https://api.openai.com/v1\" # Fallback direto para LLM\n  fallback_api_key: \"\"                      # Chave de API para URL de fallback\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Converte warnings + errors\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. Execute normalmente \u2014 MetaClaw funciona de forma transparente\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 550,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Op\u00e7\u00e3o 1: Instalar uma skill (persiste entre projetos)\nresearchclaw skills install /path/to/my-skill/\n\n# Op\u00e7\u00e3o 2: Coloque um SKILL.md no projeto\nmkdir -p .claude/skills/my-custom-skill\n# Depois crie um SKILL.md com frontmatter YAML (name, description, trigger-keywords, applicable-stages)\n\n# Op\u00e7\u00e3o 3: Configure diret\u00f3rios compartilhados de skills no config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 568,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # Mostra todas as skills carregadas com fontes\nresearchclaw skills validate ./my-skill # Verifica formato do SKILL.md",
+   "cmd": "researchclaw skills list               # Mostra todas as skills carregadas com fontes",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_PT.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Projeto ===\nproject:\n  name: \"my-research\"              # Identificador do projeto\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === Pesquisa ===\nresearch:\n  topic: \"...\"                     # T\u00f3pico de pesquisa (obrigat\u00f3rio)\n  domains: [\"ml\", \"nlp\"]           # Dom\u00ednios de pesquisa para busca de literatura\n  daily_paper_count: 8             # Artigos alvo por consulta de busca\n  quality_threshold: 4.0           # Pontua\u00e7\u00e3o m\u00ednima de qualidade para artigos\n\n# === Runtime ===\nruntime:\n  timezone: \"America/New_York\"     # Para timestamps\n  max_parallel_tasks: 3            # Limite de experimentos concorrentes\n  approval_timeout_hours: 12       # Timeout de est\u00e1gios gate\n  retry_limit: 2                   # Contagem de retentativas em falha de est\u00e1gio\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # Endpoint da API (obrigat\u00f3rio para openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # Vari\u00e1vel de ambiente para chave da API (obrigat\u00f3rio para openai-compatible)\n  api_key: \"\"                      # Ou insira a chave diretamente aqui\n  primary_model: \"gpt-4o\"          # Modelo prim\u00e1rio\n  fallback_models: [\"gpt-4o-mini\"] # Cadeia de fallback\n  s2_api_key: \"\"                   # Chave API do Semantic Scholar (opcional, limites de taxa maiores)\n  acp:                             # Usado apenas quando provider: \"acp\"\n    agent: \"claude\"                # Comando CLI do agente ACP (claude, codex, gemini, etc.)\n    cwd: \".\"                       # Diret\u00f3rio de trabalho para o agente\n\n# === Experimento ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # Tempo m\u00e1ximo de execu\u00e7\u00e3o por run (padr\u00e3o: 300s)\n  max_iterations: 10               # M\u00e1ximo de itera\u00e7\u00f5es de otimiza\u00e7\u00e3o\n  metric_key: \"val_loss\"           # Nome da m\u00e9trica prim\u00e1ria\n  metric_direction: \"min",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "project:\n  name: \"my-research\"\n\nresearch:\n  topic: \"\u0412\u0430\u0448\u0430 \u0442\u0435\u043c\u0430 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f\"\n\nllm:\n  base_url: \"https://api.openai.com/v1\"\n  api_key_env: \"OPENAI_API_KEY\"\n  primary_model: \"gpt-4o\"\n  fallback_models: [\"gpt-4o-mini\"]\n\nexperiment:\n  mode: \"sandbox\"\n  sandbox:\n    python_path: \".venv/bin/python\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 225,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nopenclaw_bridge:\n  use_cron: true              # \u23f0 \u0417\u0430\u043f\u0443\u0441\u043a \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0439 \u043f\u043e \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044e\n  use_message: true           # \ud83d\udcac \u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f \u043e \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441\u0435 (Discord/Slack/Telegram)\n  use_memory: true            # \ud83e\udde0 \u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0437\u043d\u0430\u043d\u0438\u0439 \u043c\u0435\u0436\u0434\u0443 \u0441\u0435\u0441\u0441\u0438\u044f\u043c\u0438\n  use_sessions_spawn: true    # \ud83d\udd00 \u0417\u0430\u043f\u0443\u0441\u043a \u043f\u0430\u0440\u0430\u043b\u043b\u0435\u043b\u044c\u043d\u044b\u0445 \u043f\u043e\u0434\u0441\u0435\u0441\u0441\u0438\u0439 \u0434\u043b\u044f \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0445 \u044d\u0442\u0430\u043f\u043e\u0432\n  use_web_fetch: true         # \ud83c\udf10 \u041f\u043e\u0438\u0441\u043a \u0432 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442\u0435 \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043f\u0440\u0438 \u043e\u0431\u0437\u043e\u0440\u0435 \u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u044b\n  use_browser: false          # \ud83d\udda5\ufe0f \u0421\u0431\u043e\u0440 \u0441\u0442\u0430\u0442\u0435\u0439 \u0447\u0435\u0440\u0435\u0437 \u0431\u0440\u0430\u0443\u0437\u0435\u0440",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 251,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yaml \u2014 \u043f\u0440\u0438\u043c\u0435\u0440 ACP\nllm:\n  provider: \"acp\"\n  acp:\n    agent: \"claude\"   # \u041b\u044e\u0431\u0430\u044f \u043a\u043e\u043c\u0430\u043d\u0434\u0430 CLI ACP-\u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0433\u043e \u0430\u0433\u0435\u043d\u0442\u0430\n    cwd: \".\"          # \u0420\u0430\u0431\u043e\u0447\u0430\u044f \u0434\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0438\u044f \u0434\u043b\u044f \u0430\u0433\u0435\u043d\u0442\u0430\n  # base_url \u0438 api_key \u043d\u0435 \u043d\u0443\u0436\u043d\u044b \u2014 \u0430\u0433\u0435\u043d\u0442 \u0441\u0430\u043c \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u0442 \u0430\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u0435\u0439.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 261,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u041f\u0440\u043e\u0441\u0442\u043e \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439\u0442\u0435 \u2014 \u0430\u0433\u0435\u043d\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u0441\u0432\u043e\u0438 \u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u0443\u0447\u0435\u0442\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435\nresearchclaw run --config config.yaml --topic \"\u0412\u0430\u0448\u0430 \u0438\u0434\u0435\u044f\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --topic \"\u0412\u0430\u0448\u0430 \u0438\u0434\u0435\u044f\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 390,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u0417\u0430\u043f\u0443\u0441\u043a \u0432 \u0440\u0435\u0436\u0438\u043c\u0435 HITL\nresearchclaw run --topic \"...\" --mode co-pilot\n\n# \u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u043a \u043f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u043c\u0443 \u043f\u0430\u0439\u043f\u043b\u0430\u0439\u043d\u0443 (\u0438\u0437 \u0434\u0440\u0443\u0433\u043e\u0433\u043e \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u0430)\nresearchclaw attach artifacts/rc-2026-xxx\n\n# \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0441\u0442\u0430\u0442\u0443\u0441\u0430 \u043f\u0430\u0439\u043f\u043b\u0430\u0439\u043d\u0430 \u0438 HITL\nresearchclaw status artifacts/rc-2026-xxx\n\n# \u041e\u0434\u043e\u0431\u0440\u0435\u043d\u0438\u0435/\u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u0438\u0437 \u0434\u0440\u0443\u0433\u043e\u0433\u043e \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u0430 \u0438\u043b\u0438 \u0441\u043a\u0440\u0438\u043f\u0442\u0430\nresearchclaw approve artifacts/rc-2026-xxx --message \"LGTM\"\nresearchclaw reject artifacts/rc-2026-xxx --reason \"\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043a\u043b\u044e\u0447\u0435\u0432\u043e\u0439 \u0431\u0435\u0439\u0437\u043b\u0430\u0439\u043d\"\n\n# \u041f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u0438\u0439 \u0434\u043b\u044f \u044d\u0442\u0430\u043f\u0430 (\u0434\u0430\u0436\u0435 \u0434\u043e \u0435\u0433\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f)\nresearchclaw guide artifacts/rc-2026-xxx --stage 9 --message \"\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c ResNet-50 \u043a\u0430\u043a \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u0431\u0435\u0439\u0437\u043b\u0430\u0439\u043d\"",
+   "cmd": "researchclaw run --topic \"...\" --mode co-pilot",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 425,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nhitl:\n  enabled: true\n  mode: co-pilot                     # full-auto | gate-only | checkpoint | co-pilot | custom\n  cost_budget_usd: 50.0              # \u041f\u0430\u0443\u0437\u0430 \u043f\u0440\u0438 \u043f\u0440\u0435\u0432\u044b\u0448\u0435\u043d\u0438\u0438 \u0431\u044e\u0434\u0436\u0435\u0442\u0430 (0 = \u0431\u0435\u0437 \u043b\u0438\u043c\u0438\u0442\u0430)\n\n  notifications:\n    on_pause: true\n    on_quality_drop: true\n    channels: [\"terminal\"]            # terminal | slack | webhook\n\n  timeouts:\n    default_human_timeout_sec: 86400  # \u041e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u0434\u043e 24\u0447\n    auto_proceed_on_timeout: false\n\n  collaboration:\n    max_chat_turns: 50\n    save_chat_history: true\n\n  # \u041a\u0430\u0441\u0442\u043e\u043c\u043d\u044b\u0435 \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438 \u0434\u043b\u044f \u044d\u0442\u0430\u043f\u043e\u0432 (\u043e\u043f\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e, \u0434\u043b\u044f \u0440\u0435\u0436\u0438\u043c\u0430 'custom')\n  stage_policies:\n    8: { require_approval: true, enable_collaboration: true }\n    9: { require_approval: true, allow_edit_output: true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 488,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.arc.yaml\nmetaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000\"        # \u041f\u0440\u043e\u043a\u0441\u0438 MetaClaw (\u043e\u043f\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e)\n  skills_dir: \"~/.metaclaw/skills\"          # \u041f\u0430\u043f\u043a\u0430 \u0434\u043b\u044f \u0445\u0440\u0430\u043d\u0435\u043d\u0438\u044f \u043d\u0430\u0432\u044b\u043a\u043e\u0432\n  fallback_url: \"https://api.openai.com/v1\" # \u041f\u0440\u044f\u043c\u043e\u0439 \u0444\u043e\u043b\u043b\u0431\u044d\u043a \u043a LLM\n  fallback_api_key: \"\"                      # API-\u043a\u043b\u044e\u0447 \u0434\u043b\u044f \u0444\u043e\u043b\u043b\u0431\u044d\u043a\u0430\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # \u041a\u043e\u043d\u0432\u0435\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u044f \u0438 \u043e\u0448\u0438\u0431\u043a\u0438\n    max_skills_per_run: 3",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 502,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# 3. \u0417\u0430\u043f\u0443\u0441\u043a\u0430\u0439\u0442\u0435 \u043a\u0430\u043a \u043e\u0431\u044b\u0447\u043d\u043e \u2014 MetaClaw \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u043e\nresearchclaw run --config config.arc.yaml --topic \"\u0412\u0430\u0448\u0430 \u0438\u0434\u0435\u044f\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"\u0412\u0430\u0448\u0430 \u0438\u0434\u0435\u044f\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 546,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# \u0412\u0430\u0440\u0438\u0430\u043d\u0442 1: \u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0430\u0432\u044b\u043a (\u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u043c\u0435\u0436\u0434\u0443 \u043f\u0440\u043e\u0435\u043a\u0442\u0430\u043c\u0438)\nresearchclaw skills install /path/to/my-skill/\n\n# \u0412\u0430\u0440\u0438\u0430\u043d\u0442 2: \u041f\u043e\u043c\u0435\u0441\u0442\u0438\u0442\u044c SKILL.md \u0432 \u043f\u0440\u043e\u0435\u043a\u0442\nmkdir -p .claude/skills/my-custom-skill\n# \u0417\u0430\u0442\u0435\u043c \u0441\u043e\u0437\u0434\u0430\u0439\u0442\u0435 SKILL.md \u0441 YAML-\u043c\u0435\u0442\u0430\u0434\u0430\u043d\u043d\u044b\u043c\u0438 (name, description, trigger-keywords, applicable-stages)\n\n# \u0412\u0430\u0440\u0438\u0430\u043d\u0442 3: \u041d\u0430\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u043e\u0431\u0449\u0438\u0435 \u0434\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0438\u0438 \u043d\u0430\u0432\u044b\u043a\u043e\u0432 \u0432 config.arc.yaml\n# skills:\n#   custom_dirs:\n#     - /path/to/team-shared-skills",
+   "cmd": "researchclaw skills install /path/to/my-skill/",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 564,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw skills list               # \u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0432\u0441\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u043d\u044b\u0435 \u043d\u0430\u0432\u044b\u043a\u0438 \u0441 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c\u0438\nresearchclaw skills validate ./my-skill # \u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0444\u043e\u0440\u043c\u0430\u0442 SKILL.md",
+   "cmd": "researchclaw skills list               # \u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0432\u0441\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u043d\u044b\u0435 \u043d\u0430\u0432\u044b\u043a\u0438 \u0441 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c\u0438",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/README_RU.md",
+   "line": 578,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u041f\u0440\u043e\u0435\u043a\u0442 ===\nproject:\n  name: \"my-research\"              # \u0418\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u043f\u0440\u043e\u0435\u043a\u0442\u0430\n  mode: \"docs-first\"               # docs-first | semi-auto | full-auto\n\n# === \u0418\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 ===\nresearch:\n  topic: \"...\"                     # \u0422\u0435\u043c\u0430 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f (\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)\n  domains: [\"ml\", \"nlp\"]           # \u0414\u043e\u043c\u0435\u043d\u044b \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430 \u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u044b\n  daily_paper_count: 8             # \u0426\u0435\u043b\u0435\u0432\u043e\u0435 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0441\u0442\u0430\u0442\u0435\u0439 \u043d\u0430 \u043e\u0434\u0438\u043d \u0437\u0430\u043f\u0440\u043e\u0441\n  quality_threshold: 4.0           # \u041c\u0438\u043d\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0439 \u043f\u043e\u0440\u043e\u0433 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0442\u0435\u0439\n\n# === \u0420\u0430\u043d\u0442\u0430\u0439\u043c ===\nruntime:\n  timezone: \"Europe/Moscow\"        # \u0414\u043b\u044f \u0442\u0430\u0439\u043c\u0441\u0442\u0435\u043c\u043f\u043e\u0432\n  max_parallel_tasks: 3            # \u041b\u0438\u043c\u0438\u0442 \u043f\u0430\u0440\u0430\u043b\u043b\u0435\u043b\u044c\u043d\u044b\u0445 \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u043e\u0432\n  approval_timeout_hours: 12       # \u0422\u0430\u0439\u043c\u0430\u0443\u0442 \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u044f \u043d\u0430 \u0433\u0435\u0439\u0442\u0430\u0445\n  retry_limit: 2                   # \u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0440\u0435\u0442\u0440\u0430\u0435\u0432 \u043f\u0440\u0438 \u043f\u0430\u0434\u0435\u043d\u0438\u0438 \u044d\u0442\u0430\u043f\u0430\n\n# === LLM ===\nllm:\n  provider: \"openai-compatible\"    # openai | openrouter | deepseek | minimax | acp | openai-compatible\n  base_url: \"https://...\"          # API endpoint (\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0434\u043b\u044f openai-compatible)\n  api_key_env: \"OPENAI_API_KEY\"    # \u041f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0441 \u043a\u043b\u044e\u0447\u043e\u043c (\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0434\u043b\u044f openai-compatible)\n  api_key: \"\"                      # \u0418\u043b\u0438 \u043c\u043e\u0436\u043d\u043e \u0437\u0430\u0445\u0430\u0440\u0434\u043a\u043e\u0434\u0438\u0442\u044c \u043a\u043b\u044e\u0447 \u0437\u0434\u0435\u0441\u044c\n  primary_model: \"gpt-4o\"          # \u041e\u0441\u043d\u043e\u0432\u043d\u0430\u044f \u043c\u043e\u0434\u0435\u043b\u044c\n  fallback_models: [\"gpt-4o-mini\"] # \u0426\u0435\u043f\u043e\u0447\u043a\u0430 \u0444\u043e\u043b\u043b\u0431\u044d\u043a\u043e\u0432\n  s2_api_key: \"\"                   # API-\u043a\u043b\u044e\u0447 Semantic Scholar (\u043e\u043f\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e, \u0434\u0430\u0435\u0442 \u043b\u0438\u043c\u0438\u0442\u044b \u0432\u044b\u0448\u0435)\n  acp:                             # \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u0435\u0441\u043b\u0438 provider: \"acp\"\n    agent: \"claude\"                # \u041a\u043e\u043c\u0430\u043d\u0434\u0430 CLI ACP-\u0430\u0433\u0435\u043d\u0442\u0430 (claude, codex, gemini \u0438 \u0442.\u0434.)\n    cwd: \".\"                       # \u0420\u0430\u0431\u043e\u0447\u0430\u044f \u0434\u0438\u0440\u0435\u043a\u0442\u043e\u0440\u0438\u044f \u0430\u0433\u0435\u043d\u0442\u0430\n\n# === \u042d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u044b ===\nexperiment:\n  mode: \"sandbox\"                  # simulated | sandbox | docker | ssh_remote\n  time_budget_sec: 300             # \u041c\u0430\u043a\u0441. \u0432\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0434\u0438\u043d \u0437\u0430\u043f\u0443\u0441\u043a (\u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e: 300\u0441)\n  max_iterations: 10               # \u041c\u0430\u043a\u0441. \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0439 \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0446\u0438\u0438\n  metric_key: \"val_loss\"           # \u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0433\u043b\u0430\u0432\u043d\u043e\u0439 \u043c\u0435\u0442\u0440\u0438\u043a\u0438\n  metric_direction: \"minimize\"     # minimize | maximize\n  sandbox:\n    pyth",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/TESTER_GUIDE.md",
+   "line": 139,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === Project ===\nproject:\n  name: \"my-test\"\n  mode: \"full-auto\"\n\n# === Research Topic \u2014 describe your idea in English ===\nresearch:\n  topic: \"Your research idea in 1-2 sentences\"\n  domains:\n    - \"machine-learning\"     # Options: nlp, cv, rl, graph-learning, etc.\n\n# === LLM \u2014 use the strongest model you have access to! ===\n#\n# Option 1: OpenAI (GPT-5.4 recommended)\nllm:\n  provider: \"openai-compatible\"\n  base_url: \"https://api.openai.com/v1\"\n  api_key_env: \"OPENAI_API_KEY\"\n  primary_model: \"gpt-5.4\"              # Best available\n  fallback_models:\n    - \"gpt-5.1\"\n    - \"gpt-4.1\"\n\n# Option 2: Anthropic Claude (Claude Opus 4.6 recommended)\n# llm:\n#   provider: \"openai-compatible\"\n#   base_url: \"https://api.anthropic.com/v1\"\n#   api_key_env: \"ANTHROPIC_API_KEY\"\n#   primary_model: \"claude-opus-4-6\"\n#   fallback_models:\n#     - \"claude-sonnet-4-6\"\n\n# === Experiment ===\nexperiment:\n  mode: \"sandbox\"                # sandbox = local execution (recommended)\n  time_budget_sec: 600           # Max seconds per experiment run\n  max_iterations: 10\n  metric_key: \"primary_metric\"\n  metric_direction: \"minimize\"   # or \"maximize\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/TESTER_GUIDE.md",
+   "line": 211,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run \\\n  --config config.arc.yaml \\\n  --topic \"Investigating the effect of curriculum learning on image classification with adaptive difficulty scheduling\" \\\n  --auto-approve",
+   "cmd": "researchclaw run \\",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/TESTER_GUIDE.md",
+   "line": 240,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --config config.arc.yaml --resume",
+   "cmd": "researchclaw run --config config.arc.yaml --resume",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/TESTER_GUIDE_CN.md",
+   "line": 142,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u9879\u76ee\u8bbe\u7f6e ===\nproject:\n  name: \"my-test\"\n  mode: \"full-auto\"\n\n# === \u7814\u7a76\u4e3b\u9898\u2014\u2014\u7528\u82f1\u6587\u63cf\u8ff0\u4f60\u7684 idea ===\nresearch:\n  topic: \"\u4f60\u7684\u7814\u7a76 idea\uff0c\u7528\u82f1\u6587\u63cf\u8ff0\uff0c\u4e00\u4e24\u53e5\u8bdd\u5373\u53ef\"\n  domains:\n    - \"machine-learning\"    # \u53ef\u9009: nlp, cv, rl, graph-learning, etc.\n\n# === LLM \u914d\u7f6e\u2014\u2014\u8bf7\u4f7f\u7528\u6700\u5f3a\u6a21\u578b\uff01 ===\n#\n# \u65b9\u6848\u4e00\uff1aOpenAI\uff08\u63a8\u8350 GPT-5.4\uff09\nllm:\n  provider: \"openai-compatible\"\n  base_url: \"https://api.openai.com/v1\"\n  api_key_env: \"OPENAI_API_KEY\"\n  primary_model: \"gpt-5.4\"              # \u9996\u9009\u6700\u5f3a\u6a21\u578b\n  fallback_models:\n    - \"gpt-5.1\"\n    - \"gpt-4.1\"\n\n# \u65b9\u6848\u4e8c\uff1aAnthropic Claude\uff08\u63a8\u8350 Claude Opus 4.6\uff09\n# llm:\n#   provider: \"openai-compatible\"\n#   base_url: \"https://api.anthropic.com/v1\"\n#   api_key_env: \"ANTHROPIC_API_KEY\"\n#   primary_model: \"claude-opus-4-6\"\n#   fallback_models:\n#     - \"claude-sonnet-4-6\"\n\n# === \u5b9e\u9a8c\u6a21\u5f0f ===\nexperiment:\n  mode: \"sandbox\"                # sandbox = \u672c\u5730\u6267\u884c\uff08\u63a8\u8350\uff09\n  time_budget_sec: 600           # \u6bcf\u6b21\u5b9e\u9a8c\u6700\u957f\u8fd0\u884c\u65f6\u95f4\uff08\u79d2\uff09\n  max_iterations: 10\n  metric_key: \"primary_metric\"\n  metric_direction: \"minimize\"   # \u6216 \"maximize\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/TESTER_GUIDE_CN.md",
+   "line": 214,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run \\\n  --config config.yaml \\\n  --topic \"Investigating the effect of curriculum learning on image classification with adaptive difficulty scheduling\" \\\n  --auto-approve",
+   "cmd": "researchclaw run \\",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/TESTER_GUIDE_CN.md",
+   "line": 243,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --config config.yaml --resume",
+   "cmd": "researchclaw run --config config.yaml --resume",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/TESTER_GUIDE_JA.md",
+   "line": 139,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# === \u30d7\u30ed\u30b8\u30a7\u30af\u30c8 ===\nproject:\n  name: \"my-test\"\n  mode: \"full-auto\"\n\n# === \u7814\u7a76\u30c8\u30d4\u30c3\u30af \u2014 \u30a2\u30a4\u30c7\u30a2\u3092\u82f1\u8a9e\u3067\u8a18\u8ff0\u3057\u3066\u304f\u3060\u3055\u3044 ===\nresearch:\n  topic: \"Your research idea in 1-2 sentences\"\n  domains:\n    - \"machine-learning\"     # \u9078\u629e\u80a2: nlp, cv, rl, graph-learning \u306a\u3069\n\n# === LLM \u2014 \u5229\u7528\u53ef\u80fd\u306a\u6700\u3082\u9ad8\u6027\u80fd\u306a\u30e2\u30c7\u30eb\u3092\u4f7f\u7528\u3057\u3066\u304f\u3060\u3055\u3044\uff01 ===\n#\n# \u30aa\u30d7\u30b7\u30e7\u30f31: OpenAI\uff08GPT-5.4\u63a8\u5968\uff09\nllm:\n  provider: \"openai-compatible\"\n  base_url: \"https://api.openai.com/v1\"\n  api_key_env: \"OPENAI_API_KEY\"\n  primary_model: \"gpt-5.4\"              # \u6700\u826f\u306e\u30e2\u30c7\u30eb\n  fallback_models:\n    - \"gpt-5.1\"\n    - \"gpt-4.1\"\n\n# \u30aa\u30d7\u30b7\u30e7\u30f32: Anthropic Claude\uff08Claude Opus 4.6\u63a8\u5968\uff09\n# llm:\n#   provider: \"openai-compatible\"\n#   base_url: \"https://api.anthropic.com/v1\"\n#   api_key_env: \"ANTHROPIC_API_KEY\"\n#   primary_model: \"claude-opus-4-6\"\n#   fallback_models:\n#     - \"claude-sonnet-4-6\"\n\n# === \u5b9f\u9a13 ===\nexperiment:\n  mode: \"sandbox\"                # sandbox = \u30ed\u30fc\u30ab\u30eb\u5b9f\u884c\uff08\u63a8\u5968\uff09\n  time_budget_sec: 600           # \u5b9f\u9a13\u5b9f\u884c\u3042\u305f\u308a\u306e\u6700\u5927\u79d2\u6570\n  max_iterations: 10\n  metric_key: \"primary_metric\"\n  metric_direction: \"minimize\"   # \u307e\u305f\u306f \"maximize\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/debate_engine.md",
+   "line": 171,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "llm:\n  # --- panel \u6210\u5458:debate \u89d2\u8272\u4ece\u8fd9\u91cc\u53d6,\u53bb\u91cd\u540e\u9700 >= 2 \u4e2a\u4e0d\u540c\u6a21\u578b ---\n  primary_model: \"anthropic/claude-sonnet-4.6\"   # innovator + \u6700\u7ec8 synthesizer\n  reviewer_model: \"openai/gpt-4o\"                # independent judge(\u6253\u5206\u6392\u540d)\n  fallback_models:\n    - \"google/gemini-2.5-pro\"                    # \u7b2c\u4e09\u4e2a\u89c6\u89d2(contrarian)\n\n  # --- \u5f00\u5173 ---\n  debate_enabled: true        # \u2605 \u5fc5\u987b true,\u5426\u5219 build_panel_llms \u8fd4\u56de\u7a7a -> \u9000\u56de\u5355\u6a21\u578b\n  debate_rounds: 1            # rebuttal \u8f6e\u6570(0 = \u53ea\u6709\u5f00\u573a,\u65e0\u53cd\u9a73)\n  tournament_enabled: false   # \u2605 \u5fc5\u987b false:Stage 8 \u4e0a tournament \u4f18\u5148,\u4e24\u8005\u90fd\u5f00\u4f1a\u8d70 tournament",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/debate_engine.md",
+   "line": 196,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  debate_rounds: 2     # \u66f4\u591a\u6765\u56de\u53cd\u9a73(\u6bcf\u8f6e = \u6bcf\u4e2a\u5b58\u6d3b\u89d2\u8272\u518d\u8c03\u4e00\u6b21,\u6210\u672c\u7ebf\u6027\u589e\u52a0)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/examples/medical_observational_demo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "only a lightweight AutoResearchClaw domain pack: profile metadata, prompt",
+   "canon": "perf:lightweight",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 96,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Check the CLI is available\nresearchclaw --help\n\n# Validate your configuration\nresearchclaw validate --config config.yaml",
+   "cmd": "researchclaw --help",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 120,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "llm:\n  base_url: \"https://api.openai.com/v1\"     # Your LLM API endpoint\n  api_key_env: \"OPENAI_API_KEY\"              # Environment variable name...\n  api_key: \"\"                                # ...or paste the key directly here\n  primary_model: \"gpt-4o\"                    # Model to use (gpt-4o, gpt-5.2, etc.)\n  fallback_models:                           # Tried in order if primary fails\n    - \"gpt-4.1\"\n    - \"gpt-4o-mini\"\n  s2_api_key: \"\"                             # Optional: Semantic Scholar API key for higher rate limits",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 138,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "llm:\n  api_key: \"sk-your-key-here\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 144,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "llm:\n  base_url: \"https://your-proxy.example.com/v1\"\n  api_key: \"your-proxy-key\"\n  primary_model: \"gpt-4o\"    # Must be supported by your endpoint",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 153,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "research:\n  topic: \"Your research topic here\"    # Can also be set via CLI --topic flag\n  domains:\n    - \"machine-learning\"               # Guides literature search scope\n  daily_paper_count: 10                # Target papers to collect\n  quality_threshold: 4.0               # Minimum paper quality score (1-5)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 164,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "experiment:\n  mode: \"sandbox\"              # How experiments run (see Section 7)\n  time_budget_sec: 300         # Max seconds per experiment run\n  max_iterations: 10           # Max refinement loops in Stage 13\n  metric_key: \"primary_metric\" # What metric to optimize\n  metric_direction: \"minimize\" # \"minimize\" or \"maximize\"\n  sandbox:\n    python_path: \".venv/bin/python3\"   # Python binary for sandbox execution\n    gpu_required: false\n    max_memory_mb: 4096\n  code_agent:                        # CodeAgent v2 (multi-phase code generation)\n    enabled: true                    # Architecture planning + sequential file gen + hard validation\n  benchmark_agent:                   # Automated dataset & baseline selection\n    enabled: true                    # 4-agent pipeline: Surveyor\u2192Selector\u2192Acquirer\u2192Validator\n  figure_agent:                      # Academic figure generation\n    enabled: true                    # 5-agent pipeline: Planner\u2192CodeGen\u2192Renderer\u2192Critic\u2192Integrator\n  repair:                            # Anti-fabrication experiment repair\n    enabled: true                    # Diagnose and fix failed experiments before paper writing\n    max_cycles: 3                    # Repair retry loops\n  opencode:                          # OpenCode Beast Mode (see README for details)\n    enabled: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 190,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "export:\n  target_conference: \"neurips_2025\"   # See Section 8 for all available templates\n  authors: \"Anonymous\"                 # Author line in the paper\n  bib_file: \"references\"              # BibTeX file name (without .bib)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 201,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "project:\n  name: \"my-research\"      # Just an identifier for your run\n  mode: \"full-auto\"         # \"docs-first\", \"semi-auto\", or \"full-auto\"\n\nruntime:\n  timezone: \"America/New_York\"\n  max_parallel_tasks: 3\n  approval_timeout_hours: 12\n  retry_limit: 2\n\nsecurity:\n  hitl_required_stages: [5, 9, 20]     # Stages that pause for human approval\n  allow_publish_without_approval: false\n\nnotifications:\n  channel: \"console\"        # \"console\", \"discord\", or \"slack\"\n\nknowledge_base:\n  backend: \"markdown\"\n  root: \"docs/kb\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 230,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Run with topic from config.yaml\nresearchclaw run --config config.yaml --auto-approve\n\n# Override topic from command line\nresearchclaw run --config config.yaml --topic \"Transformer attention for time series\" --auto-approve",
+   "cmd": "researchclaw run --config config.yaml --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Full autonomous run \u2014 no human intervention\nresearchclaw run -c config.yaml -t \"Graph neural networks for protein folding\" --auto-approve\n\n# Resume a failed run from where it stopped\nresearchclaw run -c config.yaml --resume --auto-approve\n\n# Re-run just the paper writing stages\nresearchclaw run -c config.yaml --from-stage PAPER_OUTLINE --auto-approve\n\n# Check your setup before running\nresearchclaw doctor -c config.yaml",
+   "cmd": "researchclaw run -c config.yaml -t \"Graph neural networks for protein folding\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 428,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "experiment:\n  mode: \"simulated\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 439,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "experiment:\n  mode: \"sandbox\"\n  sandbox:\n    python_path: \".venv/bin/python3\"\n    gpu_required: false\n    max_memory_mb: 4096",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 459,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "experiment:\n  mode: \"docker\"\n  docker:\n    image: \"researchclaw/experiment:latest\"\n    gpu_enabled: true\n    memory_limit_mb: 8192\n    network_policy: \"setup_only\"   # none | setup_only | pip_only | full\n    auto_install_deps: true\n    shm_size_mb: 2048",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (experiment, docker)"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 494,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "experiment:\n  mode: \"ssh_remote\"\n  ssh_remote:\n    host: \"gpu-server.example.com\"\n    gpu_ids: [0, 1]\n    remote_workdir: \"/tmp/researchclaw_experiments\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (experiment, ssh_remote)"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 513,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "export:\n  target_conference: \"neurips_2025\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 558,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "openclaw_bridge:\n  use_cron: true              # Scheduled research runs\n  use_message: true           # Progress notifications (Discord/Slack/Telegram)\n  use_memory: true            # Cross-session knowledge persistence\n  use_sessions_spawn: true    # Spawn parallel sub-sessions for concurrent stages\n  use_web_fetch: true         # Live web search during literature review\n  use_browser: false          # Browser-based paper collection",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 642,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "metaclaw_bridge:\n  enabled: true\n  proxy_url: \"http://localhost:30000/v1\"    # MetaClaw proxy (optional)\n  skills_dir: \"~/.metaclaw/skills\"          # Skill storage directory\n  fallback_url: \"https://api.openai.com/v1\" # Direct LLM fallback\n  fallback_api_key_env: \"OPENAI_API_KEY\"\n  lesson_to_skill:\n    enabled: true\n    min_severity: \"warning\"                 # Convert warnings + errors\n    max_skills_per_run: 5                   # Max new skills per run",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 657,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# First run \u2014 captures lessons, generates initial skills\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve\n\n# Check generated skills\nls ~/.metaclaw/skills/arc-*/SKILL.md\n\n# Second run \u2014 skills from Run 1 are automatically injected\nresearchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "cmd": "researchclaw run --config config.arc.yaml --topic \"Your idea\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 730,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "llm:\n  provider: \"acp\"\n  acp:\n    agent: \"gh\"\n    cwd: \".\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 763,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from researchclaw.pipeline.runner import execute_pipeline\nfrom researchclaw.config import RCConfig\nfrom researchclaw.adapters import AdapterBundle\nfrom pathlib import Path\n\n# Load configuration\nconfig = RCConfig.load(\"config.yaml\", check_paths=False)\n\n# Run the full pipeline\nresults = execute_pipeline(\n    run_dir=Path(\"artifacts/my-run\"),\n    run_id=\"run-001\",\n    config=config,\n    adapters=AdapterBundle(),\n    auto_approve_gates=True,\n)\n\n# Check results\nfor result in results:\n    print(f\"Stage {result.stage.name}: {result.status.value}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (execute_pipeline, AdapterBundle) in tests/test_rc_runner.py"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 788,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from researchclaw.pipeline.runner import execute_iterative_pipeline\n\nresults = execute_iterative_pipeline(\n    run_dir=Path(\"artifacts/my-run\"),\n    run_id=\"run-001\",\n    config=config,\n    adapters=AdapterBundle(),\n    max_iterations=3,       # Re-run paper writing up to 3 times\n    convergence_rounds=2,   # Stop if quality stabilizes for 2 rounds\n)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 803,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from researchclaw.literature.search import search_papers\n\npapers = search_papers(\"transformer attention mechanisms\", limit=20)\nfor p in papers:\n    print(f\"{p.title} ({p.year}) \u2014 cited {p.citation_count}x\")\n    print(p.to_bibtex())",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (search_papers, to_bibtex) in tests/test_rc_citation_resolve.py"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 818,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Check everything: Python version, dependencies, API connectivity, config validity\nresearchclaw doctor --config config.yaml",
+   "cmd": "researchclaw doctor --config config.yaml",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 839,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Resume from the exact point of failure\nresearchclaw run -c config.yaml --resume --auto-approve\n\n# Or restart from a specific stage\nresearchclaw run -c config.yaml --from-stage EXPERIMENT_RUN --auto-approve --output artifacts/<run-id>",
+   "cmd": "researchclaw run -c config.yaml --resume --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 849,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw report --run-dir artifacts/rc-20260310-143200-a1b2c3",
+   "cmd": "researchclaw report --run-dir artifacts/rc-20260310-143200-a1b2c3",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "AutoResearchClaw supports four modes for running experiments:",
+   "canon": "capability:four modes",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/integration-guide.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The agent reads this file and knows how to install, configure, and run the pipeline. If the file is not present, the   and   provide sufficient context for any AI assistant to operate the pipeline.",
+   "canon": "capability:sufficient context",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/showcase/SHOWCASE.md",
+   "line": 576,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "researchclaw run --topic \"Your research idea here\" --auto-approve",
+   "cmd": "researchclaw run --topic \"Your research idea here\" --auto-approve",
+   "status": "E2",
+   "evidence": "declared entry point researchclaw invoked in tests"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 15152,
+ "size_kb": 42647,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 756,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "open-circle/valibot",
+  "n_docs": 3,
+  "n_units": 6,
+  "E1": 0,
+  "E2": 2,
+  "E3": 2,
+  "U": 2,
+  "checkable": 4,
+  "met": 2,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.3333,
+  "by_type": {
+   "USAGE": {
+    "E2": 1
+   },
+   "DEPS": {
+    "E2": 1
+   },
+   "CAPABILITY": {
+    "E3": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 2
+   },
+   "SECURITY_OBS": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 31,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import * as v from 'valibot'; // 1.44 kB\n\n// Create login schema with email and password\nconst LoginSchema = v.object({\n  email: v.pipe(v.string(), v.email()),\n  password: v.pipe(v.string(), v.minLength(8)),\n});\n\n// Infer output TypeScript type of login schema as\n// { email: string; password: string }\ntype LoginData = v.InferOutput<typeof LoginSchema>;\n\n// Throws error for email and password\nconst output1 = v.parse(LoginSchema, { email: '', password: '' });\n\n// Returns data as { email: string; password: string }\nconst output2 = v.parse(LoginSchema, {\n  email: 'jane@example.com',\n  password: '12345678',\n});",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (pipe, email) in packages/to-json-schema/src/converters/convertschema/convertschema.test.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS",
+   "text": "Hello, I am Valibot and I would like to help you validate data easily using a schema. No matter if it is incoming data on a server, a form or even configuration files. I have no dependencies and can run in any JavaScript environment.",
+   "canon": "deps:none",
+   "status": "E2",
+   "evidence": "tests assert the dependency set"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apart from   I also offer a non-exception-based API with   and a type guard function with  . You can read more about it here.",
+   "canon": "capability:non-exception-based api",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "In addition, it allows you to easily extend my functionality with external code and makes my source code more robust and secure because the functionality of the individual functions can be tested much more easily through unit tests.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "In addition, it allows you to easily extend my functionality with external code and makes my source code more robust and secure because the functionality of the individual functions can be tested much more easily through unit tests.",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "Valibot is a modular, type-safe schema validation library with zero runtime dependencies.",
+   "canon": "sec:type-safe",
+   "status": "E3",
+   "evidence": "no test asserts the property"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 9194,
+ "size_kb": 15336,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 3458,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

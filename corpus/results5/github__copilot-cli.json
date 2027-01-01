@@ -1,0 +1,93 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "github/copilot-cli",
+  "n_docs": 1,
+  "n_units": 4,
+  "E1": 0,
+  "E2": 0,
+  "E3": 4,
+  "U": 0,
+  "checkable": 4,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E3": 2
+   },
+   "CONFIG": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "brew install copilot-cli",
+   "cmd": "brew install copilot-cli (brew)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 72,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "brew install copilot-cli@prerelease",
+   "cmd": "brew install copilot-cli (brew)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 187,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"lspServers\": {\n    \"typescript\": {\n      \"command\": \"typescript-language-server\",\n      \"args\": [\"--stdio\"],\n      \"fileExtensions\": {\n        \".ts\": \"typescript\",\n        \".tsx\": \"typescript\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "GitHub Copilot CLI brings AI-powered coding assistance directly to your command line, enabling you to build, debug, and understand code through natural language conversations. Powered by the same agentic harness as GitHub's Copilot coding agent, it provides intelligent assistance while staying deepl",
+   "canon": "capability:intelligent assistance",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 11626,
+ "size_kb": 916,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 24,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

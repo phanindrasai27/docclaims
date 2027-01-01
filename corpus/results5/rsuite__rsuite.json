@@ -1,0 +1,187 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "rsuite/rsuite",
+  "n_docs": 40,
+  "n_units": 13,
+  "E1": 0,
+  "E2": 6,
+  "E3": 5,
+  "U": 2,
+  "checkable": 11,
+  "met": 6,
+  "met_share_of_checkable": 0.5455,
+  "uncheckable_share": 0.1538,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "USAGE": {
+    "E3": 3,
+    "E2": 6
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "QUALITY": {
+    "U": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": true,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "# with npm\nnpm install rsuite\n\n# with Yarn\nyarn add rsuite\n\n# with pnpm\npnpm add rsuite\n\n# with Bun\nbun add rsuite",
+   "cmd": "npm install rsuite (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Button } from 'rsuite';\nimport 'rsuite/dist/rsuite.css';\n\nfunction App() {\n  return <Button appearance=\"primary\">Hello World</Button>;\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README_zh.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Button } from 'rsuite';\nimport 'rsuite/styles/index.css';\n\nfunction App() {\n  return <Button appearance=\"primary\">Hello World</Button>;\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "CONTRIBUTING.zh-CN.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- \u4f7f\u7528 Node.js 22 \u6216 24 \u5f00\u53d1\u548c\u6d4b\u8bd5 RSuite\u3002",
+   "canon": "compat:node.js22",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/components/home/component-deck.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Create a premium industrial design product photograph / photoreal Octane render for a world-class developer website. This is a single isolated hero art asset, NOT a webpage. Square image. Floating in pure absolute black void, a striking and beautiful small thick, square, precision-crafted mechanical",
+   "canon": "quality:beautiful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/components/home/component-deck.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "The face is an elegant asymmetric arrangement of chunky rounded-square buttons in a perfectly aligned grid with narrow black gaps. One dominant much larger knurled machined silver metal rotary knob in the upper right on a dark graphite base with a fine white arc of tiny tick marks and a beautiful th",
+   "canon": "quality:elegant",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/accordion.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder } from 'rsuite';\n\nconst App = () => (\n  <Accordion defaultActiveKey={1} bordered>\n    <Accordion.Panel header=\"Accordion Panel 1\" eventKey={1}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 2\" eventKey={2}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 3\" eventKey={3}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n  </Accordion>\n);\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/basic.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder } from 'rsuite';\n\nconst App = () => (\n  <Accordion>\n    <Accordion.Panel header=\"Accordion Panel 1\" defaultExpanded>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 2\">\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 3\">\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n  </Accordion>\n);\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/bordered.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder } from 'rsuite';\n\nconst App = () => (\n  <Accordion bordered>\n    <Accordion.Panel header=\"Accordion Panel 1\" defaultExpanded>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 2\">\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 3\">\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n  </Accordion>\n);\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/controlled.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder, ButtonGroup, Button } from 'rsuite';\n\nconst App = () => {\n  const [activeKey, setActiveKey] = React.useState(1);\n\n  return (\n    <>\n      <ButtonGroup>\n        {[1, 2, 3].map(key => (\n          <Button key={key} active={key === activeKey} onClick={() => setActiveKey(key)}>\n            Expand Item {key}\n          </Button>\n        ))}\n      </ButtonGroup>\n      <hr />\n      <Accordion activeKey={activeKey} bordered onSelect={setActiveKey}>\n        <Accordion.Panel header=\"Accordion Panel 1\" eventKey={1}>\n          <Placeholder.Paragraph />\n        </Accordion.Panel>\n        <Accordion.Panel header=\"Accordion Panel 2\" eventKey={2}>\n          <Placeholder.Paragraph />\n        </Accordion.Panel>\n        <Accordion.Panel header=\"Accordion Panel 3\" eventKey={3}>\n          <Placeholder.Paragraph />\n        </Accordion.Panel>\n      </Accordion>\n    </>\n  );\n};\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (useState, getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/custom-header.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder, Stack, Avatar } from 'rsuite';\n\nconst Header = props => {\n  const { avatarUrl, title, subtitle, ...rest } = props;\n  return (\n    <Stack {...rest} spacing={10} alignItems=\"flex-start\">\n      <Avatar src={avatarUrl} alt={title} />\n      <Stack spacing={2} direction=\"column\" alignItems=\"flex-start\">\n        <div>{title}</div>\n        <div style={{ color: 'var(--rs-text-secondary)', fontSize: 12 }}>{subtitle}</div>\n      </Stack>\n    </Stack>\n  );\n};\n\nconst App = () => (\n  <Accordion bordered defaultActiveKey={1}>\n    <Accordion.Panel\n      header={\n        <Header\n          avatarUrl=\"https://avatars.githubusercontent.com/u/6412038\"\n          title=\"React\"\n          subtitle=\"The library for web and native user interfaces\"\n        />\n      }\n      eventKey={1}\n    >\n      React is a JavaScript library for building user interfaces.\n      <p>\n        <strong> Declarative:</strong> React makes it painless to create interactive UIs. Design\n        simple views for each state in your application, and React will efficiently update and\n        render just the right components when your data changes. Declarative views make your code\n        more predictable, simpler to understand, and easier to debug.\n      </p>\n      <p>\n        <strong>Component-Based:</strong> Build encapsulated components that manage their own state,\n        then compose them to make complex UIs. Since component logic is written in JavaScript\n        instead of templates, you can easily pass rich data through your app and keep the state out\n        of the DOM.\n      </p>\n      <p>\n        <strong>Learn Once, Write Anywhere:</strong> We don't make assumptions about the rest of\n        your technology stack, so you can develop new features in React without rewriting existing\n        code. React can also render on the server using Node and power mobile apps using React\n        Native.\n      </p>\n    </Accordion.Panel>\n    <Accordion.Panel\n      header={\n        <Header\n      ",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/custom-indicator.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder } from 'rsuite';\nimport { FaAngleDoubleDown, FaArrowAltCircleDown, FaArrowDown } from 'react-icons/fa';\n\nconst App = () => (\n  <Accordion defaultActiveKey={1} bordered>\n    <Accordion.Panel header=\"Accordion Panel 1\" eventKey={1} caretAs={FaAngleDoubleDown}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 2\" eventKey={2} caretAs={FaArrowAltCircleDown}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 3\" eventKey={3} caretAs={FaArrowDown}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n  </Accordion>\n);\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  },
+  {
+   "file": "docs/pages/components/accordion/fragments/disabled-panel.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Accordion, Placeholder } from 'rsuite';\n\nconst App = () => (\n  <Accordion defaultActiveKey={1} bordered>\n    <Accordion.Panel header=\"Accordion Panel 1\" eventKey={1}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 2\" eventKey={2} disabled>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n    <Accordion.Panel header=\"Accordion Panel 3\" eventKey={3}>\n      <Placeholder.Paragraph />\n    </Accordion.Panel>\n  </Accordion>\n);\n\nReactDOM.render(<App />, document.getElementById('root'));",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (getElementById) in src/colorpicker/test/colorpicker.spec.tsx"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8702,
+ "size_kb": 193598,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 5578,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

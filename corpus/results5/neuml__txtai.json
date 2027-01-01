@@ -1,0 +1,2141 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "neuml/txtai",
+  "n_docs": 40,
+  "n_units": 207,
+  "E1": 0,
+  "E2": 53,
+  "E3": 152,
+  "U": 2,
+  "checkable": 205,
+  "met": 53,
+  "met_share_of_checkable": 0.2585,
+  "uncheckable_share": 0.0097,
+  "by_type": {
+   "USAGE": {
+    "E2": 31,
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 121,
+    "E2": 2
+   },
+   "INSTALL": {
+    "E3": 17
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "SCALE": {
+    "E2": 1
+   },
+   "CAPABILITY": {
+    "E2": 19,
+    "E3": 12
+   },
+   "ENDORSE": {
+    "U": 1
+   },
+   "QUALITY": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Get started in a couple lines\nimport txtai\n\nembeddings = txtai.Embeddings()\nembeddings.index([\"Correct\", \"Not what we hoped\"])\nembeddings.search(\"positive\", 1)\n#[(0, 0.29862046241760254)]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "README.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# app.yml\nembeddings:\n    path: sentence-transformers/all-MiniLM-L6-v2",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 189,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "txtai is built with Python 3.11+, Hugging Face Transformers, Sentence Transformers and FastAPI. txtai is open-source under an Apache 2.0 license.",
+   "canon": "compat:python3.11",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SCALE",
+   "text": "- Running txtai at scale",
+   "canon": "scale:at scale",
+   "status": "E2",
+   "evidence": "load/stress test present"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from datetime import datetime\n\nfrom txtai import Agent\n\nwikipedia = {\n    \"name\": \"wikipedia\",\n    \"description\": \"Searches a Wikipedia database\",\n    \"provider\": \"huggingface-hub\",\n    \"container\": \"neuml/txtai-wikipedia\"\n}\n\narxiv = {\n    \"name\": \"arxiv\",\n    \"description\": \"Searches a database of scientific papers\",\n    \"provider\": \"huggingface-hub\",\n    \"container\": \"neuml/txtai-arxiv\"\n}\n\ndef today() -> str:\n    \"\"\"\n    Gets the current date and time\n\n    Returns:\n        current date and time\n    \"\"\"\n\n    return datetime.today().isoformat()\n\nagent = Agent(\n    model=\"Qwen/Qwen3-4B-Instruct-2507\",\n    tools=[today, wikipedia, arxiv, \"websearch\"],\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (today, isoformat) in test/python/testagent/testtools.py"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "backend: smolagents|pydantic|custom class path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "model: string|llm instance",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 81,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "tools: list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 155,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "instructions: string|path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 165,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "template: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 174,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "memory: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 184,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "method: code|tool",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Sets the agent backend. Defaults to  . Both backends use the txtai LLM pipeline and support the same tools.",
+   "canon": "capability:same tools.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "List of tools to supply to the agent. Supports the following configurations.",
+   "canon": "capability:the following",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/agent/configuration.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Customize the prompt template used by this agent. Supports Jinja templates. Uses a default template when this parameter is not provided.",
+   "canon": "capability:jinja templates.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/agent/index.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Agent, LLM\n\nllm = LLM(\"Qwen/Qwen3-4B-Instruct-2507\")\n\nwebsearcher = Agent(\n    model=llm,\n    tools=[\"websearch\"],\n)\n\nwikiman = Agent(\n    model=llm,\n    tools=[{\n        \"name\": \"wikipedia\",\n        \"description\": \"Searches a Wikipedia database\",\n        \"provider\": \"huggingface-hub\",\n        \"container\": \"neuml/txtai-wikipedia\"\n    }],\n)\n\nresearcher = Agent(\n    model=llm,\n    tools=[{\n        \"name\": \"arxiv\",\n        \"description\": \"Searches a database of scientific papers\",\n        \"provider\": \"huggingface-hub\",\n        \"container\": \"neuml/txtai-arxiv\"\n    }],\n)\n\nagent = Agent(\n    model=llm,\n    tools=[{\n        \"name\": \"websearcher\",\n        \"description\": \"I run web searches, there is no answer a web search can't solve!\",\n        \"target\": websearcher\n    }, {\n        \"name\": \"wikiman\",\n        \"description\": \"Wikipedia has all the answers, I search Wikipedia and answer questions\",\n        \"target\": wikiman\n    }, {\n        \"name\": \"researcher\",\n        \"description\": \"I'm a science guy. I search arXiv to get all my answers.\",\n        \"target\": researcher\n    }],\n    max_steps=10\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Agent) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/agent/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This provides another level of intelligence to the process. Instead of just a single tool execution, each agent-tool combination has its own reasoning engine.",
+   "canon": "capability:another level",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/api/anthropic.md",
+   "line": 5,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "anthropic: True",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/cluster.md",
+   "line": 5,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "cluster:\n    shards:\n        - http://127.0.0.1:8002\n        - http://127.0.0.1:8003",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/cluster.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "embeddings:\n    autoid: uuid4",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/cluster.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The API supports combining multiple API instances into a single logical embeddings index. An example configuration is shown below.",
+   "canon": "capability:combining multiple",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/api/cluster.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This configuration aggregates the API instances above as index shards. Data is evenly split among each of the shards at index time. Queries are run in parallel against each shard and the results are joined together. This method allows horizontal scaling and supports very large index clusters.",
+   "canon": "capability:horizontal scaling",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/api/cluster.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This configuration aggregates the API instances above as index shards. Data is evenly split among each of the shards at index time. Queries are run in parallel against each shard and the results are joined together. This method allows horizontal scaling and supports very large index clusters.",
+   "canon": "capability:very large",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "path: index path\nwritable: true\n\nembeddings:\n  path: vector model\n  content: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "path: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 32,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "writable: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 39,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "reindex: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "agent:\n    researcher:\n        tools:\n            - websearch\n\nllm:\n    path: Qwen/Qwen3-4B-Instruct-2507",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 72,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "caption:\n\nextractor:\n  path: model path\n\nlabels:\n\nsummary:\n\ntabular:\n\ntranslation:",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "workflow:\n  sumtranslate:\n    tasks:\n        - action: summary\n        - action: translation",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 107,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "workflow:\n  index:\n    schedule:\n      cron: 0/10 * * * * *\n      elements: [\"api params\"] \n    tasks:\n      - task: service\n        url: api url\n      - action: index",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 120,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "tasks: list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 130,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "workflow:\n  index:\n    tasks:\n      - action1\n      - action2",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "action: string|list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 154,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "task: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/configuration.md",
+   "line": 161,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "args: list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/index.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Index file path\npath: /tmp/index\n\n# Allow indexing of documents\nwritable: True\n\n# Embeddings index\nembeddings:\n  path: sentence-transformers/nli-mpnet-base-v2\n\n# Extractive QA\nextractor:\n  path: distilbert-base-cased-distilled-squad\n\n# Zero-shot labeling\nlabels:\n\n# Similarity\nsimilarity:\n\n# Text segmentation\nsegmentation:\n    sentences: true\n\n# Text summarization\nsummary:\n\n# Text extraction\ntextractor:\n    paragraphs: true\n    minlength: 100\n    join: true\n\n# Transcribe audio to text\ntranscription:\n\n# Translate text between languages\ntranslation:\n\n# Workflow definitions\nworkflow:\n    sumfrench:\n        tasks:\n            - action: textractor\n              task: url\n            - action: summary\n            - action: translation\n              args: [\"fr\"]\n    sumspanish:\n        tasks:\n            - action: textractor\n              task: url\n            - action: summary\n            - action: translation\n              args: [\"es\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/index.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Load and run workflow\napp = Application(config.yml)\napp.workflow(\"sumfrench\", [\"https://github.com/neuml/txtai\"])",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/api/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "txtai has a full-featured API, backed by FastAPI, that can optionally be enabled for any txtai process. All functionality found in txtai can be accessed via the API.",
+   "canon": "endorse:backed by",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/api/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A local instance can be instantiated. In this case, a txtai application runs internally, without any network connections, providing the same consolidated functionality. This enables running txtai in Python with configuration.",
+   "canon": "capability:running txtai",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/api/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The API also supports hosting OpenAI-compatible, Anthropic-compatible and Model Context Protocol (MCP) endpoints.",
+   "canon": "capability:hosting openai-compatible",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/api/mcp.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mcp: boolean|dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/mcp.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mcp:\n  tools: list of tools to expose, defaults to all enabled endpoints (list)\n  clientargs: http client options (dict)\n  mcpargs: FastMCP.from_fastapi options (dict)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/mcp.md",
+   "line": 22,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "writable: true\n\nmcp:\n  tools: [search, batchsearch, count]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/mcp.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"embeddings\": {\"count\": 2, \"path\": \"sentence-transformers/all-MiniLM-L6-v2\", \"backend\": \"faiss\", \"dense\": true, \"sparse\": false, \"content\": true, \"graph\": false},\n  \"pipelines\": [\"summary\"],\n  \"workflows\": [\"summarize\"],\n  \"agents\": []\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/mcp.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mcpServers\": {\n    \"txtai\": {\n      \"command\": \"python\",\n      \"args\": [\"-m\", \"txtai.api.mcp\"],\n      \"env\": {\"CONFIG\": \"/path/to/index.yml\"}\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (txtai, command)"
+  },
+  {
+   "file": "docs/api/openai.md",
+   "line": 5,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "openai: True",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/security.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "workflow:\n  textract:\n    tasks:\n      - action: textractor",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/security.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "workflow:\n  caption:\n    tasks:\n      - task: retrieve\n        action: caption",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/security.md",
+   "line": 63,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "routes:\n  caption: False\n\ncaption:\n\nworkflow:\n  caption:\n    tasks:\n      - task: retrieve\n        action: caption",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/security.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A number of pipelines support reading local files. For these it's recommended to wrap those pipelines as workflows with a   task. Note that pipelines can be created in-line and don't need to be exposed via the API.",
+   "canon": "capability:reading local",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/cloud.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# config.yml\nwritable: true\n\nembeddings:\n  path: sentence-transformers/nli-mpnet-base-v2\n  content: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/cloud.md",
+   "line": 132,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# template.yml\nResources:\n  txtai:\n    Type: AWS::Serverless::Function\n    Properties:\n      PackageType: Image\n      MemorySize: 3000\n      Timeout: 20\n      Events:\n        Api:\n          Type: Api\n          Properties:\n            Path: \"/{proxy+}\"\n            Method: ANY\n    Metadata:\n      Dockerfile: Dockerfile\n      DockerContext: ./\n      DockerTag: api",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (Resources, txtai)"
+  },
+  {
+   "file": "docs/cloud.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The txtai images found on Docker Hub are configured to support most situations. This image can be locally built with different options as desired.",
+   "canon": "capability:most situations.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/cloud.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This section builds an image that caches models and starts an API service. The config.yml file should be configured with the desired components to expose via the API.",
+   "canon": "capability:via the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/cloud.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "One of the most powerful features of txtai is building YAML-configured applications with the \"build once, run anywhere\" approach. API instances and workflows can run locally, on a server, on a cluster or serverless.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 6,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "backend: faiss|hnsw|annoy|ggml|milvus|numpy|rabitq|torch|turbovec|zvec|pgvector|sqlite|custom",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "faiss:\n    components: comma separated list of components - defaults to \"IDMap,Flat\" for small\n                indices and \"IVFx,Flat\" for larger indexes where\n                x = min(4 * sqrt(embeddings count), embeddings count / 39)\n                automatically calculates number of IVF cells when omitted (supports \"IVF,Flat\")\n    nprobe: search probe setting (int) - defaults to x/16 (as defined above)\n            for larger indexes\n    nflip: same as nprobe - only used with binary hash indexes\n    quantize: store vectors with x-bit precision vs 32-bit (boolean|int)\n              true sets 8-bit precision, false disables, int sets specified\n              precision\n    mmap: load as on-disk index (boolean) - trade query response time for a\n          smaller RAM footprint, defaults to false. memory-mapped IVF indexes\n          are read-only, upserts and deletes require loading without mmap\n    sample: percent of data to use for model training (0.0 - 1.0)\n            reduces indexing time for larger (>1M+ row) indexes, defaults to 1.0",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hnsw:\n    efconstruction:  ef_construction param for init_index (int) - defaults to 200\n    m: M param for init_index (int) - defaults to 16\n    randomseed: random-seed param for init_index (int) - defaults to 100\n    efsearch: ef search param (int) - defaults to None and not set",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 58,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "annoy:\n    ntrees: number of trees (int) - defaults to 10\n    searchk: search_k search setting (int) - defaults to -1",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "ggml:\n    gpu: enable GPU - defaults to True\n    quantize: sets the tensor quantization - defaults to F32\n    querysize: query buffer size - defaults to 64",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 80,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "milvus:\n    m: number of HNSW links per element (int) - defaults to 50",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "numpy:\n    safetensors: stores vectors using the safetensors format\n                 defaults to NumPy array storage",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rabitq:\n    mode: index mode (ivf or hnsw) - defaults to \"ivf\"\n    nbits: number of quantization bits per dimension (int) - defaults to 1,\n           supports 1 to 9 in both modes, ivf mode also supports 32 which\n           keeps raw vectors for reranking\n    clusters: number of IVF clusters (int) - defaults to\n              max(1, min(round(4 * sqrt(embeddings count)), embeddings count))\n    nprobe: search probe setting for ivf mode (int) - defaults to\n            max(1, round(num_clusters/16))\n    m: M param for hnsw mode (int) - defaults to 16\n    efconstruction: ef_construction param for hnsw mode (int) - defaults to 200\n    efsearch: ef search param for hnsw mode (int) - defaults to None and not set\n    randomseed: random-seed param for hnsw mode (int) - defaults to 100",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 117,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "torch:\n    safetensors: stores vectors using the safetensors format - defaults\n                 to NumPy array storage if quantization is disabled\n    quantize:\n        type: quantization type (fp4, nf4, int8)\n        blocksize: quantization block size parameter",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 132,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "turbovec:\n    bitwidth: number of bits to store each vector dimension as. Supports 2, 3 or 4.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "zvec:\n    index: index type (hnsw|hnswrabitq|flat|ivf|ivfrabitq|diskann) - defaults\n           to hnsw\n    efconstruction: ef_construction param for HNSW indexes (int) - defaults to 200\n    m: number of HNSW links per element (int) - defaults to 50\n    efsearch: ef search param for HNSW indexes (int) - defaults to 300\n    nlist: number of IVF cells for IVF indexes (int) - defaults to\n           min(4 * sqrt(embeddings count), embeddings count / 39)\n    nprobe: nprobe search param for IVF indexes (int) - defaults to 10\n    nbits: number of RaBitQ quantization bits per dimension (int) - defaults to 7\n    refine: rescore RaBitQ results with the stored vectors (boolean) - defaults\n            to true\n    maxdegree: max_degree param for DiskAnnIndexParam (int) - defaults to 100\n    listsize: list_size param for DiskAnnIndexParam (int) - defaults to 50\n    searchlistsize: list_size param for DiskAnnQueryParam (int) - defaults to 300\n    datatype: vector data type (fp32|fp16|int8) - defaults to fp32",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 163,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "pgvector:\n    url: database url connection string, alternatively can be set via\n         ANN_URL environment variable\n    schema: database schema to store vectors - defaults to being\n            determined by the database\n    table: database table to store vectors - defaults to `vectors`\n    precision: vector float precision (half or full) - defaults to `full`\n    efconstruction:  ef_construction param (int) - defaults to 200\n    m: M param for init_index (int) - defaults to 16\n    efsearch: ef_search param (int) - defaults to 40, raised to the search\n              limit up to a maximum of 1000",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "sqlite:\n    quantize: store vectors with x-bit precision vs 32-bit (boolean|int)\n              true sets 8-bit precision, false disables, int sets specified\n              precision\n    table: database table to store vectors - defaults to `vectors`",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The GGML backend is a k-nearest neighbors backend. It stores tensors using GGML and GGUF. It supports GPU-enabled operations and supports quantization. GGML is the framework used by llama.cpp.",
+   "canon": "capability:gpu-enabled operations",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The GGML backend is a k-nearest neighbors backend. It stores tensors using GGML and GGUF. It supports GPU-enabled operations and supports quantization. GGML is the framework used by llama.cpp.",
+   "canon": "capability:quantization. ggml",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The rabitq backend is a quantized index powered by the RaBitQ algorithm. It supports ivf and hnsw search modes. Vectors are stored with 1-bit quantization by default. More bits increase accuracy at the cost of memory. The index is stored as a single file and no vectors are kept outside of it. With n",
+   "canon": "capability:ivf and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The rabitq backend is a quantized index powered by the RaBitQ algorithm. It supports ivf and hnsw search modes. Vectors are stored with 1-bit quantization by default. More bits increase accuracy at the cost of memory. The index is stored as a single file and no vectors are kept outside of it. With n",
+   "canon": "capability:upserts and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Torch backend is a k-nearest neighbors backend like NumPy. It supports GPU-enabled operations. It also has support for quantization which enables fitting larger arrays into GPU memory.",
+   "canon": "capability:gpu-enabled operations.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Torch backend is a k-nearest neighbors backend like NumPy. It supports GPU-enabled operations. It also has support for quantization which enables fitting larger arrays into GPU memory.",
+   "canon": "capability:for quantization",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/ann.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Torch backend is a k-nearest neighbors backend like NumPy. It supports GPU-enabled operations. It also has support for quantization which enables fitting larger arrays into GPU memory.",
+   "canon": "capability:fitting larger",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "provider: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 21,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "container: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "key: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "secret: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "prefix: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "host: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "port: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 74,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "token: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 81,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "region: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "revision: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "cache: string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 106,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "token: string|boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/cloud.md",
+   "line": 113,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "private: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 6,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "content: boolean|sqlite|duckdb|client|url|custom",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "schema:  default database schema for the session - defaults to being\n         determined by the database",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "sqlite:\n    wal: enable write-ahead logging - allows concurrent read/write operations,\n         defaults to false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 36,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "objects: boolean|image|pickle",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "functions: list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 62,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "expressions: list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/database.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "query:\n    path: sets the path for the query model - this can be any model on the\n          Hugging Face Model Hub or a local file path.\n    prefix: text prefix to prepend to all inputs\n    maxlength: maximum generated sequence length",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 6,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "keyword: boolean|string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "sparse: boolean|path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 28,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dense: boolean|string",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 35,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "hybrid: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "defaults: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "indexes: dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 58,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "autoid: int|uuid function",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "columns:\n    text: name of the text column\n    object: name of the object column\n    store: limit json data fields to this list of columns",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "format: json|pickle",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/general.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Note that   configuration is deprecated and will raise an error with the default settings. It's only kept for reading legacy indexes and requires setting the   environment variable. Only enable for local and/or trusted sources.",
+   "canon": "capability:for local",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "backend: networkx|rdbms|custom",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "url: database url connection string, alternatively can be set via the\n     GRAPH_URL environment variable\nschema: database schema to store graph - defaults to being\n        determined by the database\nnodes: table to store node data, defaults to `nodes`\nedges: table to store edge data, defaults to `edges`",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 29,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "batchsize: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 36,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "limit: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "minscore: float",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "approximate: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "topics:\n    algorithm: community detection algorithm (string), options are\n               louvain (default), greedy, lpa\n    level: controls number of topics (string), options are best (default) or first\n    resolution: controls number of topics (int), larger values create more\n                topics (int), defaults to 100\n    labels: scoring index method used to build topic labels (string)\n            options are bm25 (default), tfidf, sif\n    terms: number of frequent terms to use for topic labels (int), defaults to 4\n    stopwords: optional list of stop words to exclude from topic labels\n    categories: optional list of categories used to group topics, allows\n                granular topics with broad categories grouping topics",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/graph.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "copyattributes: boolean|list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/index.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings\n\nembeddings = Embeddings()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/configuration/index.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings\n\nembeddings = Embeddings(content=True)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "backend: numpy|torch|custom",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "path: model path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "gpu: boolean|int|string|device",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "method: model pooling method",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "tokenizer: tokenizer options",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "maxlength: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 62,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "vectors: additional model arguments",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings\n\nembeddings = Embeddings(\n    content=True,\n    dense=True,\n    multivector={\"path\": \"neuml/colbert-bert-tiny\", \"gpu\": False},\n)\nembeddings.index([\"lottery ticket\", \"ice shelf\"])\nresults = embeddings.search(\"lottery ticket\", 20)\nids = [row[\"id\"] for row in results]\nscores = embeddings.multivector.score(\"lottery ticket\", ids, limit=5)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Enable stored token vectors via the   parameter.   owns this optional component alongside ANN, scoring, indexes and graph.   uses it when there is no ANN or sparse scoring index. When either is present, search uses those indexes.",
+   "canon": "capability:stored token",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/multivector.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A dictionary or   enables the component.  ,   and   disable it.   and   use   defaults.",
+   "canon": "capability:the component.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "method: bm25|tfidf|sif|pgtext|sparse|custom",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 21,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "url: database url connection string, alternatively can be set via\n     SCORING_URL environment variable\nschema: database schema to store keyword index - defaults to being\n        determined by the database\ntable: database table to store keyword index - defaults to `scoring`\nlanguage: text search configuration used to parse text and queries\n          (i.e. english or simple) - defaults to `english`",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "path: sparse vector model path\nvectormethod: vector embeddings method\nvectornormalize: enable vector embeddings normalization (boolean)\ngpu: boolean|int|string|device\nnormalize: enable score normalization (boolean|float|string|dict)\nbatch: Sets the transform batch size\nencodebatch: Sets the encode batch size\nvectors: additional model init args\nencodeargs: additional encode() args\nbackend: ivfsparse|milvussparse|pgsparse|zvecsparse",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "ivfsparse:\n  sample: percent of data to use for model training (0.0 - 1.0)\n  nfeatures: top n features to use for model training, defaults to all features (int)\n  nlist: desired number of clusters (int)\n  nprobe: search probe setting (int)\n  minpoints: minimum number of points for a cluster (int)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 81,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "zvecsparse:\n  efconstruction: ef_construction param for HnswIndexParam (int) - defaults to 200\n  m: number of HNSW links per element (int) - defaults to 50\n  efsearch: ef search param for HnswQueryParam (int) - defaults to 300",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "terms: boolean|dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "normalize: boolean|str|dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rrf: int|float",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/scoring.md",
+   "line": 142,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "tokenizer: dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "method: transformers|sentence-transformers|llama.cpp|litellm|model2vec|openai|\n        external|words",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "pca: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "transform: function",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 88,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "batch: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "encodebatch: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 102,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dimensionality: int",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "quantize: int|boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 120,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "instructions:\n    query: prefix for queries\n    data: prefix for indexing",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "models: dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 138,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "tokenize: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "vectors: dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 152,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "center: boolean | dict",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 164,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "center:\n    scope: document | batch | collection",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 175,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "muvera:\n    repetitions: defaults 20\n    hashes: defaults to 5\n    projection: defaults 16",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 187,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "lemur:\n    path: local artifact directory or Hugging Face Hub path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 200,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "trust_remote_code: boolean",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/embeddings/configuration/vectors.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Enables string tokenization (defaults to false). This method applies tokenization rules that only work with English language text. It's not recommended for use with recent vector models.",
+   "canon": "capability:string tokenization",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/index.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings\n\n# Create embeddings model, backed by sentence-transformers & transformers\nembeddings = Embeddings(path=\"sentence-transformers/nli-mpnet-base-v2\")\n\ndata = [\n  \"US tops 5 million confirmed virus cases\",\n  \"Canada's last fully intact ice shelf has suddenly collapsed, \" +\n  \"forming a Manhattan-sized iceberg\",\n  \"Beijing mobilises invasion craft along coast as Taiwan tensions escalate\",\n  \"The National Park Service warns against sacrificing slower friends \" +\n  \"in a bear attack\",\n  \"Maine man wins $1M from $25 lottery ticket\",\n  \"Make huge profits without work, earn up to $100,000 a day\"\n]\n\n# Index the list of text\nembeddings.index(data)\n\nprint(f\"{'Query':20} Best Match\")\nprint(\"-\" * 50)\n\n# Run an embeddings search for each query\nfor query in (\"feel good story\", \"climate change\", \"public health story\", \"war\",\n              \"wildlife\", \"asia\", \"lucky\", \"dishonest junk\"):\n    # Extract uid of first result\n    # search result format: (uid, score)\n    uid = embeddings.search(query, 1)[0][0]\n\n    # Print text\n    print(f\"{query:20} {data[uid]}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 134,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Query with a bind parameter for similar clause\nquery = \"SELECT id, text, score FROM txtai WHERE similar(:x)\"\nresults = embeddings.search(query, parameters={\"x\": \"feel good story\"})\n\n# Query with a bind parameter for column filter\nquery = \"SELECT text, flag, actiondate FROM txtai WHERE flag = :x\"\nresults = embeddings.search(query, parameters={\"x\": 1})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (similar, search) in test/python/testmultivector.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 161,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Create embeddings index with content and object storage enabled\nembeddings = Embeddings(content=True, objects=True)\n\n# Get an image\nrequest = open(\"demo.gif\", \"rb\")\n\n# Insert record\nembeddings.index([(\n  \"txtai\",\n  {\"text\": \"txtai executes machine-learning workflows.\",\n   \"object\": request.read()}\n)])\n\n# Query txtai and get associated object\nquery = \"SELECT object FROM txtai WHERE similar('machine learning') LIMIT 1\"\nresult = embeddings.search(query)[0][\"object\"]\n\n# Query binary content with a bind parameter\nquery = \"SELECT object FROM txtai WHERE similar(:x) LIMIT 1\"\nresults = embeddings.search(query, parameters={\"x\": request.read()})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 188,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Translation pipeline\ntranslate = Translation()\n\n# Create embeddings index\nembeddings = Embeddings(path=\"sentence-transformers/nli-mpnet-base-v2\",\n                        content=True,\n                        functions=[translate])\n\n# Run a search using a custom SQL function\nembeddings.search(\"\"\"\nSELECT\n  text,\n  translation(text, 'de', null) 'text (DE)',\n  translation(text, 'es', null) 'text (ES)',\n  translation(text, 'fr', null) 'text (FR)'\nFROM txtai WHERE similar('feel good story')\nLIMIT 1\n\"\"\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Translation, Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import re\nfrom txtai import Embeddings\n\ndef regexp(pattern, value):\n    return value is not None and re.search(pattern, value) is not None\n\nembeddings = Embeddings(content=True, keyword=True, functions=[regexp])\nembeddings.index([(\"a\", \"alpha\", None), (\"b\", \"beta\", None)])\nresults = embeddings.search(\"SELECT id, text FROM txtai WHERE text REGEXP '^a'\")\n# results: [{'id': 'a', 'text': 'alpha'}]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (search, Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 240,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Create embeddings index\nembeddings = Embeddings(\n  path=\"sentence-transformers/nli-mpnet-base-v2\",\n  content=True,\n  expressions=[\n    {\"name\": \"filepath\", \"index\": True},\n    {\"name\": \"textlength\", \"expression\": \"length(text)\", \"index\": True}\n  ]\n)\n\nembeddings.search(\"SELECT textlength, filepath FROM txtai LIMIT 1\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 275,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "embeddings.search(\"query\", weights=0.5)\nembeddings.search(\n  \"SELECT id, text, score FROM txtai WHERE similar('query', 0.5)\"\n)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (search, similar) in test/python/testmultivector.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 312,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "# Build index with subindexes\nembeddings = Embeddings(\n  content=True,\n  defaults=False,\n  indexes={\n    \"keyword\": {\n      \"keyword\": True\n    },\n    \"dense\":{\n      \"dense\": True\n    }\n  }\n)\nembeddings.index(stream())\n\n# Query with index parameter\nembeddings.search(\"query\", index=\"keyword\")\n\n# Specify with SQL\nembeddings.search(\"\"\"\nSELECT id, text, score FROM txtai\nWHERE similar('query', 'keyword')\n\"\"\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, stream) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This section covers how to query data with txtai. The simplest way to search for data is building a natural language string with the desired content to find. txtai also supports querying with SQL. We'll cover both methods here.",
+   "canon": "capability:querying with",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "txtai supports more complex queries with SQL. This is only supported if content storage is enabled. txtai has a translation layer that analyzes input SQL statements and combines similarity results with content stored in a relational database.",
+   "canon": "capability:more complex",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The similar clause is a txtai function that enables similarity searches with SQL.",
+   "canon": "capability:similarity searches",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "txtai has support for SQL bind parameters.",
+   "canon": "capability:for sql",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/embeddings/query.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "txtai has support for storing and retrieving binary objects. Binary objects can be retrieved as shown in the example below.",
+   "canon": "capability:for storing",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/faq.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from transformers import AutoModel, AutoTokenizer\nfrom txtai import Embeddings\n\n# Load model externally\nmodel = AutoModel.from_pretrained(\"sentence-transformers/all-MiniLM-L6-v2\")\ntokenizer = AutoTokenizer.from_pretrained(\"sentence-transformers/all-MiniLM-L6-v2\")\n\n# Pass to embeddings instance\nembeddings = Embeddings(path=model, tokenizer=tokenizer)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/faq.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import torch\n\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom txtai import LLM\n\n# Load Qwen3 0.6B\npath = \"Qwen/Qwen3-0.6B\"\nmodel = AutoModelForCausalLM.from_pretrained(\n  path,\n  dtype=torch.bfloat16,\n)\ntokenizer = AutoTokenizer.from_pretrained(path)\n\nllm = LLM((model, tokenizer))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (from_pretrained) in test/python/testpipeline/testllm/testllm.py"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[all]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[agent]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[ann]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[api]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[cloud]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[console]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 83,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[database]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[graph]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[model]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 107,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[pipeline]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 117,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[scoring]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[vectors]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 133,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[workflow]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai[pipeline,workflow]",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 173,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install txtai torch==[version]+cpu \\\n-f https://download.pytorch.org/whl/torch",
+   "cmd": "pip install txtai (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "conda install -c conda-forge txtai",
+   "cmd": "conda install -c conda-forge txtai (conda)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/install.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Agent support. Install this extra to enable the agent module.",
+   "canon": "capability:agent module.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 39,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import Textractor\n\nwith mlflow.start_run():\n    textractor = Textractor()\n    textractor(\"https://github.com/neuml/txtai\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Textractor, textractor) in test/python/testworkflow.py"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 53,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings\n\nwith mlflow.start_run():\n    wiki = Embeddings()\n    wiki.load(provider=\"huggingface-hub\", container=\"neuml/txtai-wikipedia-slim\")\n\n    embeddings = Embeddings(content=True, graph=True)\n    embeddings.index(wiki.search(\"SELECT id, text FROM txtai LIMIT 25\"))\n\n    embeddings.search(\"MATCH (A)-[]->(B) RETURN A\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, search) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings, RAG\n\nwith mlflow.start_run():\n    wiki = Embeddings()\n    wiki.load(provider=\"huggingface-hub\", container=\"neuml/txtai-wikipedia-slim\")\n\n    # Define prompt template\n    template = \"\"\"\n    Answer the following question using only the context below. Only include information\n    specifically discussed.\n\n    question: {question}\n    context: {context} \"\"\"\n\n    # Create RAG pipeline\n    rag = RAG(\n        wiki,\n        \"openai/gpt-oss-20b\",\n        system=\"You are a friendly assistant. You answer questions from users.\",\n        template=template,\n        context=10\n    )\n\n    rag(\"Tell me about the Roman Empire\", maxlength=2048)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 106,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Embeddings, Workflow\nfrom txtai.pipeline import Translation\nfrom txtai.workflow import Task\n\nwith mlflow.start_run():\n    wiki = Embeddings()\n    wiki.load(provider=\"huggingface-hub\", container=\"neuml/txtai-wikipedia-slim\")\n\n    # Translation instance\n    translate = Translation()\n\n    workflow = Workflow([\n        Task(lambda x: [y[0][\"text\"] for y in wiki.batchsearch(x, 1)]),\n        Task(lambda x: translate(x, \"fr\"))\n    ])\n\n    print(list(workflow([\"Roman Empire\", \"Greek Empire\", \"Industrial Revolution\"])))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Embeddings, Translation) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 132,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Agent, Embeddings\n\ndef search(query):\n    \"\"\"\n    Searches a database of astronomy data.\n\n    Make sure to call this tool only with a string input, never use JSON.    \n\n    Args:\n        query: concepts to search for using similarity search\n\n    Returns:\n        list of search results with for each match\n    \"\"\"\n\n    return embeddings.search(\n        \"SELECT id, text, distance FROM txtai WHERE similar(:query)\",\n        10, parameters={\"query\": query}\n    )\n\nembeddings = Embeddings()\nembeddings.load(provider=\"huggingface-hub\", container=\"neuml/txtai-astronomy\")\n\nagent = Agent(\n    tools=[search],\n    llm=\"Qwen/Qwen3-4B-Instruct-2507\",\n    max_steps=10,\n)\n\nresearcher = \"\"\"\n{command}\n\nDo the following.\n - Search for results related to the topic.\n - Analyze the results\n - Continue querying until conclusive answers are found\n - Write a Markdown report\n\"\"\"\n\nwith mlflow.start_run():\n    agent(researcher.format(command=\"\"\"\n    Write a detailed list with explanations of 10 candidate stars that could potentially be habitable to life.\n    \"\"\"), maxlength=16000)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (search, Embeddings) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Observability enables tracking the inner workings of a system without having to change the system. This makes it much easier to debug and evaluate overall performance.",
+   "canon": "capability:tracking the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/observability.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  has an integration with MLflow and it's tracing module to provide insights into each of the components in  .",
+   "canon": "capability:insights into",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/pipeline/audio/audiomixer.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import AudioMixer\n\n# Create and run pipeline\nmixer = AudioMixer()\nmixer(((audio1, rate1), (audio2, rate2)))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AudioMixer, mixer) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/audiomixer.md",
+   "line": 31,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Create pipeline using lower case class name\naudiomixer:\n\n# Run pipeline with workflow\nworkflow:\n  audiomixer:\n    tasks:\n      - action: audiomixer",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/pipeline/audio/audiomixer.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Create and run pipeline with workflow\napp = Application(\"config.yml\")\nlist(app.workflow(\"audiomixer\", [[[audio1, rate1], [audio2, rate2]]]))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/audiostream.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import AudioStream\n\n# Create and run pipeline\naudio = AudioStream()\naudio(data)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (AudioStream, audio) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/audiostream.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Create pipeline using lower case class name\naudiostream:\n\n# Run pipeline with workflow\nworkflow:\n  audiostream:\n    tasks:\n      - action: audiostream",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/pipeline/audio/audiostream.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Create and run pipeline with workflow\napp = Application(\"config.yml\")\nlist(app.workflow(\"audiostream\", [[\"numpy data\", \"sample rate\"]]))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/microphone.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import Microphone\n\n# Create and run pipeline\nmicrophone = Microphone()\nmicrophone()",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Microphone, microphone) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/microphone.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Create pipeline using lower case class name\nmicrophone:\n\n# Run pipeline with workflow\nworkflow:\n  microphone:\n    tasks:\n      - action: microphone",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/pipeline/audio/microphone.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Create and run pipeline with workflow\napp = Application(\"config.yml\")\nlist(app.workflow(\"microphone\", [\"1\"]))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/texttoaudio.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import TextToAudio\n\n# Create and run pipeline\ntta = TextToAudio()\ntta(\"Describe the audio to generate here\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TextToAudio) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/texttoaudio.md",
+   "line": 31,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Create pipeline using lower case class name\ntexttoaudio:\n\n# Run pipeline with workflow\nworkflow:\n  tta:\n    tasks:\n      - action: texttoaudio",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/pipeline/audio/texttoaudio.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Create and run pipeline with workflow\napp = Application(\"config.yml\")\nlist(app.workflow(\"tta\", [\"Describe the audio to generate here\"]))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/texttospeech.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai.pipeline import TextToSpeech\n\n# Create and run pipeline with default model\ntts = TextToSpeech()\ntts(\"Say something here\")\n\n# Stream audio - incrementally generates snippets of audio\nyield from tts(\n  \"Say something here. And say something else.\".split(),\n  stream=True\n)\n\n# Generate audio using a speaker id\ntts = TextToSpeech(\"neuml/vctk-vits-onnx\")\ntts(\"Say something here\", speaker=15)\n\n# Generate audio using speaker embeddings\ntts = TextToSpeech(\"neuml/txtai-speecht5-onnx\")\ntts(\"Say something here\", speaker=np.array(...))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (TextToSpeech) in test/python/testoptional.py"
+  },
+  {
+   "file": "docs/pipeline/audio/texttospeech.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Create pipeline using lower case class name\ntexttospeech:\n\n# Run pipeline with workflow\nworkflow:\n  tts:\n    tasks:\n      - action: texttospeech",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/pipeline/audio/texttospeech.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from txtai import Application\n\n# Create and run pipeline with workflow\napp = Application(\"config.yml\")\nlist(app.workflow(\"tts\", [\"Say something here\"]))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (Application, workflow) in test/python/testoptional.py"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 13929,
+ "size_kb": 68634,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 699,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

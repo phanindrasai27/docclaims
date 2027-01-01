@@ -1,0 +1,687 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "homeassistant-ai/ha-mcp",
+  "n_docs": 27,
+  "n_units": 61,
+  "E1": 0,
+  "E2": 34,
+  "E3": 23,
+  "U": 4,
+  "checkable": 57,
+  "met": 34,
+  "met_share_of_checkable": 0.5965,
+  "uncheckable_share": 0.0656,
+  "by_type": {
+   "CAPABILITY": {
+    "E2": 24,
+    "E3": 4
+   },
+   "COMPAT": {
+    "E3": 4,
+    "E2": 1
+   },
+   "STATUS": {
+    "U": 2
+   },
+   "DEPS_OBS": {
+    "E2": 1
+   },
+   "LICENSE": {
+    "E2": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 2
+   },
+   "CONFIG": {
+    "E2": 6,
+    "E3": 6
+   },
+   "OUTPUT": {
+    "E3": 7
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "INSTALL": {
+    "E3": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You keep using the AI app you already know. HA-MCP gives it the tools to work with your Home Assistant. The two talk over **MCP** (Model Context Protocol), an open standard for connecting AI apps to other software, so any AI app that supports MCP will do.",
+   "canon": "capability:mcp will",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "**Supported versions.** HA-MCP needs Home Assistant 2026.12.1 or newer. The current stable Home Assistant release is officially supported, and the dev channel usually supports the current beta. See compatibility details.",
+   "canon": "compat:home assistant2026.12.1",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Supported versions.** HA-MCP needs Home Assistant 2026.12.1 or newer. The current stable Home Assistant release is officially supported, and the dev channel usually supports the current beta. See compatibility details.",
+   "canon": "capability:current beta.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- **No per-client Home Assistant access.** ha-mcp has no accounts of its own: clients that share one server share its Home Assistant access, even when a remote-access sign-in decides who may connect. OAuth mode ( ) lets each user enter their own Home Assistant token instead; it runs on the standalon",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Your assistant reads them with the   tool. By default, calling services and writing automations, scripts, scenes, helpers, dashboards, YAML or Assist pipelines stay blocked until it has done so. The settings page lists these tools under **Strict best-practices mode**. Apps that support MCP resources",
+   "canon": "capability:mcp resources",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS_OBS",
+   "text": "- **No telemetry today** \u2014 anonymous usage stats are a planned future feature (as of June 2026); when it lands it will follow your Home Assistant analytics/telemetry setting (which you can override), announced prominently in the release notes and the web Settings UI at least one month beforehand",
+   "canon": "deps:{}",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "LICENSE",
+   "text": "This project is licensed under the MIT License - see the LICENSE file for details.",
+   "canon": "license:mit",
+   "status": "E2",
+   "evidence": "LICENSE file matches claim (MIT)"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "**Home Assistant MCP Server** is a Python 3.14 FastMCP server that lets AI assistants control and configure Home Assistant through MCP. The repository is  ; the package is   on PyPI.",
+   "canon": "compat:python3.14",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "Read   before changing authentication, OAuth, webhooks, network exposure, proxies, filesystem access, or trust boundaries. Its threat model defines the trusted MCP-client assumption, local-network boundary, Bearer-token posture, tenant model, and Home Assistant permission scope.",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- Only current stable HA is officially supported; the next beta may be, with a fallback to stable. While a beta is out, test every change on it and on stable. Releases down to the   minimum run but get no new fallbacks or tests; test an older release only for an update path. A configuration HA canno",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Operators who front ha-mcp differently can re-enable the guard by setting",
+   "canon": "capability:the guard",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "still enables and serves on its scoped endpoints only, logging a warning \u2014",
+   "canon": "capability:and serves",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  ha-mcp:\n    volumes:\n      - ha-mcp-data:/home/mcpuser/.ha-mcp\n\nvolumes:\n  ha-mcp-data:\n    name: ha-mcp-data",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, ha-mcp)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 490,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Clear the uv cache\nuv cache clean\n\n# Force refresh to latest version\nuvx --python 3.14 --refresh --from ha-mcp@latest ha-mcp-web",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 908,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": 1,\n  \"enabled\": true,\n  \"exclude_categories\": [\"diagnostic\", \"config\"],\n  \"exclude_hidden\": false,\n  \"deny_entity_ids\": [],\n  \"exclude_areas\": [],\n  \"exclude_labels\": [],\n  \"allow_entity_ids\": [],\n  \"allow_areas\": [],\n  \"allow_labels\": [],\n  \"respect_assist_exposure\": false,\n  \"enforce\": false,\n  \"restrict_report_issue\": false\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1232,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: Notify me about pending ha-mcp approvals\ntriggers:\n  - trigger: event\n    event_type: ha_mcp_approval_requested\nactions:\n  - action: notify.mobile_app_my_phone\n    data:\n      title: \"Approval needed: {{ trigger.event.data.tool_name }}\"\n      message: \"{{ trigger.event.data.args }}\"\n      data:\n        # Opens the panel on the tab and card this request names.\n        # clickAction is Android, url is iOS; the app ignores the other.\n        clickAction: \"/ha-mcp?tab=tool-security-policies&token={{ trigger.event.data.token }}\"\n        url: \"/ha-mcp?tab=tool-security-policies&token={{ trigger.event.data.token }}\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, triggers)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1253,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "type: button\nname: Approvals\nicon: mdi:shield-check\ntap_action:\n  action: navigate\n  navigation_path: /ha-mcp?tab=tool-security-policies&focus=pending",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1340,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: Notify me once about pending ha-mcp approvals\nmode: queued\ntriggers:\n  - trigger: event\n    event_type: ha_mcp_approval_requested\nactions:\n  - action: notify.mobile_app_my_phone\n    data:\n      title: ha-mcp approvals waiting\n      message: \"Latest: {{ trigger.event.data.tool_name }}\"\n      data:\n        tag: ha_mcp_pending\n        clickAction: /ha-mcp?tab=tool-security-policies&focus=pending\n        url: /ha-mcp?tab=tool-security-policies&focus=pending",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, triggers)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1367,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: Answer ha-mcp request\nmode: parallel\nfields:\n  token:\n    description: The token from the ha_mcp_approval_requested event\n  decision:\n    description: approve or deny\nsequence:\n  - condition: template\n    value_template: \"{{ context.user_id == 'YOUR_USER_ID' }}\"\n  - event: ha_mcp_approval_response\n    event_data:\n      token: \"{{ token }}\"\n      decision: \"{{ decision }}\"\n      pin: \"YOUR_PIN\"  # the PIN set on the Tool Security Policies tab",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, fields)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1404,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: Ask me about pending ha-mcp approvals\nmode: parallel\ntriggers:\n  - trigger: event\n    event_type: ha_mcp_approval_requested\nactions:\n  - action: notify.mobile_app_my_phone\n    data:\n      title: \"Approval needed: {{ trigger.event.data.tool_name }}\"\n      message: >-\n        {{ trigger.event.data.args }}\n        {% if trigger.event.data.expires_at %}(expires {{ trigger.event.data.expires_at }}){% endif %}\n      data:\n        tag: \"ha_mcp_{{ trigger.event.data.token }}\"\n        actions:\n          - action: \"HA_MCP_APPROVE_{{ trigger.event.data.token }}\"\n            title: Approve\n          - action: \"HA_MCP_DENY_{{ trigger.event.data.token }}\"\n            title: Deny",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, triggers)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1431,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "alias: Answer ha-mcp approvals from the notification\nmode: parallel\ntriggers:\n  - trigger: event\n    event_type: mobile_app_notification_action\n    context:\n      user_id: YOUR_USER_ID\nconditions:\n  - \"{{ trigger.event.data.action.startswith('HA_MCP_') }}\"\nactions:\n  - event: ha_mcp_approval_response\n    event_data:\n      # HA_MCP_<DECISION>_<token>; the token itself may contain \"_\".\n      token: \"{{ trigger.event.data.action.split('_', 3)[3] }}\"\n      decision: \"{{ trigger.event.data.action.split('_', 3)[2] | lower }}\"\n      pin: \"YOUR_PIN\"  # the PIN set on the Tool Security Policies tab",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (alias, triggers)"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 1504,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "automation:\n  - alias: Tell me whether my approval landed\n    triggers:\n      - trigger: event\n        event_type: ha_mcp_approval_result\n    actions:\n      - action: notify.mobile_app_my_phone\n        data:\n          message: >-\n            {{ trigger.event.data.decision }} \u2192\n            {{ 'applied' if trigger.event.data.applied else\n               trigger.event.data.reason }}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Tailscale Funnel: use port  .** Funnel can also serve on the alternate HTTPS ports it offers ( ,  ), but Claude.ai's connector backend does not reliably reach non-standard ports: the connection fails identically in every auth mode, and no request from Anthropic's range ( ) ever reaches the server,",
+   "canon": "capability:home assistant",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "ha-mcp requires Python 3.14+. If you are on Python 3.13 or older,   installs an outdated version of ha-mcp that may have known bugs (including read-only filesystem errors). Upgrade Python:",
+   "canon": "compat:python3.13",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Switch to   (requires Node.js 20.18.1 or newer for  , plus   for a trusted LAN   URL). We no longer recommend   for connecting to ha-mcp.",
+   "canon": "compat:node.js20.18",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Switch to   (requires Node.js 20.18.1 or newer for  , plus   for a trusted LAN   URL). We no longer recommend   for connecting to ha-mcp.",
+   "canon": "compat:node.js20.18.1",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For a real auth layer on top of the URL secret, the Webhook Proxy app (v1.1.0 and later) ships an optional OAuth 2.1 mode. Toggle **Show unused optional configuration options**, turn **Enable OAuth (Beta)** on, set **OAuth Mode** to   if you want the Client ID + Secret flow described here (a first-t",
+   "canon": "capability:with the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "An AI client stores the server's tool list and usually keeps using it until the connection is refreshed. After an update renames a tool parameter, the client still offers the old name. Where the change is a plain rename, ha-mcp still serves the call and adds a warning to the result saying the tool l",
+   "canon": "capability:old name.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "  detaches the process from the terminal and redirects output to  . The trailing   sends it to the background. For more robust setups (auto-restart on crash, start on boot), use **systemd** or the **Home Assistant app** instead.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/FAQ.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "requires **Allow snapshot deletion**, and remains subject to its snapshot",
+   "canon": "capability:snapshot deletion",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/OAUTH.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "No. The ha-mcp app (add-on) doesn't support OAuth mode.",
+   "canon": "capability:oauth mode.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/agents/custom-component.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "offer the setting and ignores it. Those routes are frozen (see the",
+   "canon": "capability:setting and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/agents/development.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv sync --group dev\nuv run playwright install chromium  # Browser for the viewport tests, skipped without it\ncp .env.example .env\nuv run ha-mcp-web",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/agents/development.md",
+   "line": 149,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv run ruff format src/ tests/\nuv run ruff check src/ tests/ --fix\nuv run mypy src/\nuv run mypy tests/src/unit/ tests/addon/\nuv run ast-grep scan --error\nuv run python scripts/error_wording.py",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/agents/native-core-contracts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "component, or add or enable its File & YAML Tools entry). An installed",
+   "canon": "capability:its file",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/agents/native-core-contracts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Use only what the frontend offers its own app: a module's named export, an",
+   "canon": "capability:its own",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/agents/native-core-contracts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "periods inside its query and, since 2026.12, exposes per-entity and",
+   "canon": "capability:per-entity and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 118,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# configuration.yaml\nlogger:\n  default: warning\n  logs:\n    custom_components.ha_mcp_tools._bundled.ha_mcp.tools.tools_code: debug",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "4. Enable the desired beta toggle below it (e.g. **Enable YAML config",
+   "canon": "capability:desired beta",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "4. Enable the desired beta toggle below it (e.g. **Enable YAML config",
+   "canon": "capability:yaml config",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Access is restricted but sensitive.** The built-in writable directories are  ,  ,  , and  ;   additionally allows reading config YAML files, logs, and  . Power users can grant further read+write access to extra config-relative files and directories or the HAOS sibling volumes ( ,  , and  , which i",
+   "canon": "capability:reading config",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "This tool gives the AI a sandboxed Python interpreter ( ) as an escape hatch for operations no built-in tool covers. The AI can also save tools for reuse via   /   /  , and delete them from inside the sandbox via  . Sandbox code can call the HA REST API directly ( / ), send HA WebSocket commands ( )",
+   "canon": "sec:sandboxed",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Saved tools persist by default in the dev app and the in-process server.** Tools the AI saves via   go to   (defaults to   in the app) and load again on the next start. The cap is 256 saved tools per instance. For a clean slate, stop the app and delete the file. To migrate between environments, co",
+   "canon": "capability:entry again",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": " ; you still need to provide its token in the app options.",
+   "canon": "capability:its token",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/beta.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "do NOT expose its listener to an untrusted LAN or the internet. Puppet's",
+   "canon": "capability:its listener",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/dashboard-edits.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"url_path\": \"my-dashboard\",\n  \"config_hash\": \"<hash from the latest read>\",\n  \"patch\": [\n    {\"op\": \"test\", \"path\": \"/views/0/title\", \"value\": \"Home\"},\n    {\"op\": \"replace\", \"path\": \"/views/0/title\", \"value\": \"Living room\"},\n    {\"op\": \"add\", \"path\": \"/views/0/cards/-\", \"value\": {\"type\": \"tile\", \"entity\": \"light.living_room\"}}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/dev-channel.md",
+   "line": 76,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip uninstall ha-mcp-dev -y\npip install --user ha-mcp",
+   "cmd": "pip install --user ha-mcp (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/dev-channel.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Create a virtual environment (one-time setup)\nuv venv\nsource .venv/bin/activate  # On Windows: .venv\\Scripts\\activate\n\n# Install dev version\nuv pip install ha-mcp-dev\n\n# Run the HTTP server\nha-mcp-web",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/dev-channel.md",
+   "line": 103,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "uv pip uninstall ha-mcp-dev\nuv pip install ha-mcp",
+   "cmd": "pip install ha-mcp (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/dev-ha-env.md",
+   "line": 105,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "   uv run python .github/dev-ha-env/mcpshim.py dev-ha-env-urls.txt tools\n   uv run python .github/dev-ha-env/mcpshim.py dev-ha-env-urls.txt describe ha_search\n   uv run python .github/dev-ha-env/mcpshim.py dev-ha-env-urls.txt call ha_search '{\"query\": \"kitchen\"}'",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/dev-ha-env.md",
+   "line": 189,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "     python3 .github/dev-ha-env/stage_app_repo.py /tmp/app-repo 9.1.0-test.1\n     cd /tmp/app-repo && git init -q -b devenv/app && git add -A \\\n       && git commit -qm app && git push -f git@github.com:<you>/ha-mcp devenv/app",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/dev-ha-env.md",
+   "line": 241,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      - name: Check MCP from the runner\n        working-directory: src\n        run: |\n          umask 077\n          urls=\"$RUNNER_TEMP/runner-urls.txt\"\n          printf 'MCP: %s%s\\n' \"$(cat ../tunnel-mcp.target)\" \"$(cat ../mcp-path)\" > \"$urls\"\n          uv run --no-sync python .github/dev-ha-env/mcpshim.py \"$urls\" call ha_get_skill_guide '{}' > \"$RUNNER_TEMP/guide.json\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/dev-ha-env.md",
+   "line": 268,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python3 .github/dev-ha-env/stage_emulators_repo.py /tmp/emulators\ncd /tmp/emulators && git init -q -b devenv/emulators && git add -A \\\n  && git commit -qm emulators && git push -f git@github.com:<you>/ha-mcp devenv/emulators",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/in-process-server.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "supports LLM APIs) can select it, with the cloud or local LLM of your choice:",
+   "canon": "capability:llm apis",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/in-process-server.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "writes, and off permits them. Enable the entity on the device page to use it in",
+   "canon": "capability:the entity",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/in-process-server.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "reverse proxy) for TLS. If you expose the server to the internet, prefer",
+   "canon": "capability:the server",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/in-process-server.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "integration's own name: **Enable debug logging** on the HA-MCP integration page",
+   "canon": "capability:debug logging",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/test-environment.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "allow its runners only for work on the project in the repository.",
+   "canon": "capability:its runners",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/tool-discovery.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Enable tool search** ( , or the app (add-on) option below). Instead of listing every tool up front, the server defers the catalog behind a search interface so the model pulls in only the tools it needs, when it needs them.",
+   "canon": "capability:tool search",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/tool-discovery.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> \ud83d\udd04 **Refresh your client's tool list after changing this (or any) setting.** Toggling   (or changing pinned/disabled tools, Read Only Mode, etc.) changes the tools the server exposes, but your AI client keeps serving its **cached** tool list until it re-fetches. Restarting the app or Home Assistant",
+   "canon": "capability:still show",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/zwave-parameter-reads.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "support and node availability, and check HA logs if it persists.",
+   "canon": "capability:and node",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8692,
+ "size_kb": 86473,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 3260,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

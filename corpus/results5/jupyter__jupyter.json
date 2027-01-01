@@ -1,0 +1,153 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "jupyter/jupyter",
+  "n_docs": 40,
+  "n_units": 10,
+  "E1": 0,
+  "E2": 0,
+  "E3": 7,
+  "U": 3,
+  "checkable": 7,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.3,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 7
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "STATUS": {
+    "U": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": true,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "docs/source/community/community-call-notes/2019-april.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* [x] JupyterLab 1.0.0a3 has been released since our last call. There are a ton of updates. One thing I specifically want to give a shout out to is the document search feature that Andrew Schlaepfer built which allows building custom search functionality for different document types. Install the new",
+   "canon": "capability:building custom",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2019-september.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> _  was built to support a workshop introducing acceptance-test-driven development and robot process automation with robotkernel, a Robot Framework kernel, in JupyterLab. It is built with conda, constructor and azure pipelines. You can use the installers to learn how you can use Robot Framework and",
+   "canon": "capability:workshop introducing",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2021-august.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "* Trusted CI Jupyter security docs review",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2021-july.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* **Nick** jupyter-videochat 0.6.0 release is coming up, adds support for JupyterLite and RetroLab (needs config :blush:)",
+   "canon": "capability:for jupyterlite",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2021-june.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "* JupyterLab v3.1 beta 0",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2021-november.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* **@loichuder:** Release 1.0.0 of jupyterlab-h5web bringing support for JLab3 as prebuilt extension \ud83c\udf89",
+   "canon": "capability:for jlab3",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2021-september.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* Release 1.0.0 for jupyterlab-hdf5 bringing support for JupyterLab 3",
+   "canon": "capability:for jupyterlab",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2022-september.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* **jupyterlite 0.1.0b13** is released, with support for ipywidgets 8",
+   "canon": "capability:for ipywidgets",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2024-november.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Community calls provide a place for Jupyter community members to announce and share fun things that they're doing. We encourage brief (5 minutes or less) presentations with a demo or screen share, as needed. If you have a GitHub repo or demo web site, please share it! We recommend sharing open sourc",
+   "canon": "capability:place for",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/community/community-call-notes/2024-november.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "* **Ian Thomas**: New experimental JupyterLite Terminal.",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 15365,
+ "size_kb": 8137,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 238,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "anthropics/claude-agent-sdk-python",
+  "n_docs": 2,
+  "n_units": 4,
+  "E1": 0,
+  "E2": 2,
+  "E3": 2,
+  "U": 0,
+  "checkable": 4,
+  "met": 2,
+  "met_share_of_checkable": 0.5,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E2": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "OUTPUT": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "pip install claude-agent-sdk",
+   "cmd": "pip install claude-agent-sdk (pypi)",
+   "status": "E2",
+   "evidence": "CI installs the project by its documented name"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Requires Claude Code CLI 2.1.257 or later. Before 2.1.265, a session with an   or custom prompt recorded it only when   was True. See Modifying system prompts for details.",
+   "canon": "compat:claude code cli2.1.257",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 3,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Lint and style\n# Check for issues and fix automatically\npython -m ruff check src/ tests/ scripts/ --fix\npython -m ruff format src/ tests/ scripts/\n\n# Typecheck\npython -m mypy src/ scripts/\n\n# Run all tests\npython -m pytest tests/\n\n# Run specific test file\npython -m pytest tests/test_client.py",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "only if Claude Code's safety review passes it. Allow only the tools the job",
+   "canon": "capability:only the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8932,
+ "size_kb": 2743,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 174,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

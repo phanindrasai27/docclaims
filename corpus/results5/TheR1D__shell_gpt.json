@@ -1,0 +1,356 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "TheR1D/shell_gpt",
+  "n_docs": 1,
+  "n_units": 30,
+  "E1": 0,
+  "E2": 25,
+  "E3": 5,
+  "U": 0,
+  "checkable": 30,
+  "met": 25,
+  "met_share_of_checkable": 0.8333,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CLI": {
+    "E2": 24
+   },
+   "OUTPUT": {
+    "E3": 4
+   },
+   "CONFIG": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 19,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"What is the fibonacci sequence\"\n# -> The Fibonacci sequence is a series of numbers where each number ...",
+   "cmd": "sgpt \"What is the fibonacci sequence\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"summarise\" < document.txt\n# -> The document discusses the impact...\nsgpt << EOF\nWhat is the best way to lear Golang?\nProvide simple hello world example.\nEOF\n# -> The best way to learn Golang...\nsgpt <<< \"What is the best way to learn shell redirects?\"\n# -> The best way to learn shell redirects is through...",
+   "cmd": "sgpt \"summarise\" < document.txt",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --shell \"find all json files in current folder\"\n# -> find . -type f -name \"*.json\"\n# -> [E]xecute, [D]escribe, [A]bort: e",
+   "cmd": "sgpt --shell \"find all json files in current folder\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt -s \"update my system\"\n# -> sudo softwareupdate -i -a\n# -> [E]xecute, [D]escribe, [A]bort: e",
+   "cmd": "sgpt -s \"update my system\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt -s \"update my system\"\n# -> sudo apt update && sudo apt upgrade -y\n# -> [E]xecute, [D]escribe, [A]bort: e",
+   "cmd": "sgpt -s \"update my system\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt -s \"start nginx container, mount ./index.html\"\n# -> docker run -d -p 80:80 -v $(pwd)/index.html:/usr/share/nginx/html/index.html nginx\n# -> [E]xecute, [D]escribe, [A]bort: e",
+   "cmd": "sgpt -s \"start nginx container, mount ./index.html\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt -s \"POST localhost with\" < data.json\n# -> curl -X POST -H \"Content-Type: application/json\" -d '{\"a\": 1, \"b\": 2}' http://localhost\n# -> [E]xecute, [D]escribe, [A]bort: e",
+   "cmd": "sgpt -s \"POST localhost with\" < data.json",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt -s \"find all json files in current folder\" --no-interaction | pbcopy",
+   "cmd": "sgpt -s \"find all json files in current folder\" --no-interaction | pbcopy",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --code \"solve fizz buzz problem using python\"",
+   "cmd": "sgpt --code \"solve fizz buzz problem using python\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --code \"solve classic fizz buzz problem using Python\" > fizz_buzz.py\npython fizz_buzz.py\n# 1\n# 2\n# Fizz\n# 4\n# Buzz\n# ...",
+   "cmd": "sgpt --code \"solve classic fizz buzz problem using Python\" > fizz_buzz.py",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --chat conversation_1 \"please remember my favorite number: 4\"\n# -> I will remember that your favorite number is 4.\nsgpt --chat conversation_1 \"what would be my favorite number + 4?\"\n# -> Your favorite number is 4, so if we add 4 to it, the result would be 8.",
+   "cmd": "sgpt --chat conversation_1 \"please remember my favorite number: 4\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 178,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --chat conversation_2 --code \"make a request to localhost using python\"",
+   "cmd": "sgpt --chat conversation_2 --code \"make a request to localhost using python\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 189,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --chat conversation_2 --code \"add caching\"",
+   "cmd": "sgpt --chat conversation_2 --code \"add caching\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 204,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --chat conversation_3 --shell \"what is in current folder\"\n# -> ls\nsgpt --chat conversation_3 \"Sort by name\"\n# -> ls | sort\nsgpt --chat conversation_3 \"Concatenate them using FFMPEG\"\n# -> ffmpeg -i \"concat:$(ls | sort | tr '\\n' '|')\" -codec copy output.mp4\nsgpt --chat conversation_3 \"Convert the resulting file into an MP3\"\n# -> ffmpeg -i output.mp4 -vn -acodec libmp3lame -ac 2 -ab 160k -ar 48000 final_output.mp3",
+   "cmd": "sgpt --chat conversation_3 --shell \"what is in current folder\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 216,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --list-chats\n# .../shell_gpt/chat_cache/conversation_1  \n# .../shell_gpt/chat_cache/conversation_2",
+   "cmd": "sgpt --list-chats",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 223,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --show-chat conversation_1\n# user: please remember my favorite number: 4\n# assistant: I will remember that your favorite number is 4.\n# user: what would be my favorite number + 4?\n# assistant: Your favorite number is 4, so if we add 4 to it, the result would be 8.",
+   "cmd": "sgpt --show-chat conversation_1",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 238,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "sgpt --repl temp\nEntering REPL mode, press Ctrl+C to exit.\n>>> What is REPL?\nREPL stands for Read-Eval-Print Loop. It is a programming environment ...\n>>> How can I use Python with REPL?\nTo use Python with REPL, you can simply open a terminal or command prompt ...",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 248,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "sgpt --repl temp --shell\nEntering shell REPL mode, type [e] to execute commands or press Ctrl+C to exit.\n>>> What is in current folder?\nls\n>>> Show file sizes\nls -lh\n>>> Sort them by file sizes\nls -lhS\n>>> e (enter just e to execute commands, or d to describe them)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 261,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "sgpt --repl temp\nEntering REPL mode, press Ctrl+C to exit.\n>>> \"\"\"\n... Explain following code:\n... import random\n... print(random.randint(1, 10))\n... \"\"\"\nIt is a Python script that uses the random module to generate and print a random integer.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 273,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --repl temp < my_app.py",
+   "cmd": "sgpt --repl temp < my_app.py",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 276,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "Entering REPL mode, press Ctrl+C to exit.\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Input \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nname = input(\"What is your name?\")\nprint(f\"Hello {name}\")\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n>>> What is this code about?\nThe snippet of code you've provided is written in Python. It prompts the user...\n>>> Follow up questions...",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 289,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --install-functions",
+   "cmd": "sgpt --install-functions",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 296,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"What are the files in /tmp folder?\"\n# -> @FunctionCall execute_shell_command(shell_command=\"ls /tmp\")\n# -> The /tmp folder contains the following files and directories:\n# -> test.txt\n# -> test.json",
+   "cmd": "sgpt \"What are the files in /tmp folder?\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 305,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"parse /tmp/test.json file using jq and return only email value\"\n# -> @FunctionCall execute_shell_command(shell_command=\"jq -r '.email' /tmp/test.json\")\n# -> It appears that jq is not installed on the system. Let me try to install it using brew.\n# -> @FunctionCall execute_shell_command(shell_command=\"brew install jq\")\n# -> jq has been successfully installed. Let me try to parse the file again.\n# -> @FunctionCall execute_shell_command(shell_command=\"jq -r '.email' /tmp/test.json\")\n# -> The email value in /tmp/test.json is johndoe@example.",
+   "cmd": "sgpt \"parse /tmp/test.json file using jq and return only email value\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 316,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"Play music and open hacker news\"\n# -> @FunctionCall play_music()\n# -> @FunctionCall open_url(url=\"https://news.ycombinator.com\")\n# -> Music is now playing, and Hacker News has been opened in your browser. Enjoy!",
+   "cmd": "sgpt \"Play music and open hacker news\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 328,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --create-role json_generator\n# Enter role description: Provide only valid json as response.\nsgpt --role json_generator \"random: user, password, email, address\"",
+   "cmd": "sgpt --create-role json_generator",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 333,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"user\": \"JohnDoe\",\n  \"password\": \"p@ssw0rd\",\n  \"email\": \"johndoe@example.com\",\n  \"address\": {\n    \"street\": \"123 Main St\",\n    \"city\": \"Anytown\",\n    \"state\": \"CA\",\n    \"zip\": \"12345\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 351,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt \"what are the colors of a rainbow\"\n# -> The colors of a rainbow are red, orange, yellow, green, blue, indigo, and violet.",
+   "cmd": "sgpt \"what are the colors of a rainbow\"",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 416,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "sgpt --repl",
+   "cmd": "sgpt --repl",
+   "status": "E2",
+   "evidence": "declared entry point sgpt invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Shell GPT is aware of OS and   you are using, it will provide shell command for specific system you have. For instance, if you ask   to update your system, it will return a command based on your OS. Here's an example using macOS:",
+   "canon": "capability:shell command",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 12350,
+ "size_kb": 249,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 42,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

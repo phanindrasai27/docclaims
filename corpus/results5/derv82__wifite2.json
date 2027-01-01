@@ -1,0 +1,91 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "derv82/wifite2",
+  "n_docs": 4,
+  "n_units": 4,
+  "E1": 0,
+  "E2": 1,
+  "E3": 3,
+  "U": 0,
+  "checkable": 4,
+  "met": 1,
+  "met_share_of_checkable": 0.25,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E3": 2,
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "sudo python setup.py install --record files.txt \\\n  && cat files.txt | xargs sudo rm \\\n  && rm -f files.txt",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "wifit3 talks to USB Wi-Fi adapters directly from userland with its own drivers, so it runs on Linux **and Windows**. Supports certain USB adapters only.",
+   "canon": "capability:certain usb",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Other pen-testing distributions (such as BackBox or Ubuntu) have outdated versions of the tools used by Wifite. Do not expect support unless you are using the latest versions of the *Required Tools*, and also patched wireless drivers that support injection.",
+   "canon": "capability:unless you",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "TODO.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Wifite is a 'Spray and Pray', 'Big Red Button' script. Wifite should not provide obscure options that only advanced users can understand. Advanced users can simply use Wifite's dependencies directly.",
+   "canon": "capability:obscure options",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8353,
+ "size_kb": 1156,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 73,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

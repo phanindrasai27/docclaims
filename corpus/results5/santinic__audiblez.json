@@ -1,0 +1,137 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "santinic/audiblez",
+  "n_docs": 1,
+  "n_units": 8,
+  "E1": 0,
+  "E2": 5,
+  "E3": 3,
+  "U": 0,
+  "checkable": 8,
+  "met": 5,
+  "met_share_of_checkable": 0.625,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E2": 3
+   },
+   "CLI": {
+    "E2": 2,
+    "E3": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 29,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "sudo apt install ffmpeg espeak-ng                   # on Ubuntu/Debian \ud83d\udc27\npip install audiblez",
+   "cmd": "pip install audiblez (pypi)",
+   "status": "E2",
+   "evidence": "CI installs the project by its documented name"
+  },
+  {
+   "file": "README.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "brew install ffmpeg espeak-ng                       # on Mac \ud83c\udf4f\npip install audiblez",
+   "cmd": "pip install audiblez (pypi)",
+   "status": "E2",
+   "evidence": "CI installs the project by its documented name"
+  },
+  {
+   "file": "README.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "audiblez book.epub -v af_sky",
+   "cmd": "audiblez book.epub -v af_sky",
+   "status": "E2",
+   "evidence": "declared entry point audiblez invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "sudo apt install ffmpeg espeak-ng \nsudo apt install libgtk-3-dev        # just for Ubuntu/Debian \ud83d\udc27, Windows/Mac don't need this\n  \npip install audiblez pillow wxpython",
+   "cmd": "pip install audiblez (pypi)",
+   "status": "E2",
+   "evidence": "CI installs the project by its documented name"
+  },
+  {
+   "file": "README.md",
+   "line": 63,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "audiblez-ui",
+   "cmd": "audiblez-ui",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "README.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "audiblez book.epub -v af_sky -s 1.5",
+   "cmd": "audiblez book.epub -v af_sky -s 1.5",
+   "status": "E2",
+   "evidence": "declared entry point audiblez invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "If you have Python 3 on your computer, you can install it with pip.",
+   "canon": "compat:python3",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We don't currently support Apple Silicon, as there is not yet a Kokoro implementation in MLX. As soon as it will be available, we will support it.",
+   "canon": "capability:apple silicon",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 9179,
+ "size_kb": 12274,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 60,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,890 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "apollographql/apollo-server",
+  "n_docs": 40,
+  "n_units": 82,
+  "E1": 0,
+  "E2": 41,
+  "E3": 38,
+  "U": 3,
+  "checkable": 79,
+  "met": 41,
+  "met_share_of_checkable": 0.519,
+  "uncheckable_share": 0.0366,
+  "by_type": {
+   "STATUS": {
+    "U": 2
+   },
+   "CAPABILITY": {
+    "E2": 37,
+    "E3": 18
+   },
+   "CONFIG": {
+    "E3": 11
+   },
+   "OUTPUT": {
+    "E3": 2
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "USAGE": {
+    "E2": 3,
+    "E3": 3
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "COMPAT": {
+    "E3": 4
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "**Apollo Server is an open-source, spec-compliant GraphQL server** that's compatible with any GraphQL client, including Apollo Client. It's the best way to build a production-ready, self-documenting GraphQL API that can use data from any source.",
+   "canon": "status:production-ready",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server's standalone server lets you get a GraphQL server up and running quickly without needing to set up an HTTP server yourself. It allows all the same configuration of GraphQL logic as the Express integration, but does not provide the ability to make fine-grained tweaks to the HTTP-specifi",
+   "canon": "capability:the ability",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If  , enables schema introspection by clients. This is required to use tools that figure out your server's schema from talking to it directly, like Apollo Sandbox and GraphQL Playground. (It's not needed for the non-Sandbox version of Apollo Studio Explorer, which uses the schema published in the St",
+   "canon": "capability:schema introspection",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If  , enables a validation rule that computes how many selections would be in the operation if its named fragment definitions were recursively inlined (without actually inlining) and errors if the count exceeds 10,000,000. If  , it instead errors if the count exceeds this number.",
+   "canon": "capability:validation rule",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server comes with several plugins that it installs automatically in their default configuration if certain conditions are met. For example, the usage reporting plugin is installed if you provide a graph API key and a graph ref. Apollo Server skips this automatic installation if you manually p",
+   "canon": "capability:graph api",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server comes with several plugins that it installs automatically in their default configuration if certain conditions are met. For example, the usage reporting plugin is installed if you provide a graph API key and a graph ref. Apollo Server skips this automatic installation if you manually p",
+   "canon": "capability:the plugin",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Apollo Server v4 users should set this option to   (or better yet, upgrade to a newer version).** It mitigates a regression introduced in Apollo Server v4 where the server returns a 200 status code (instead of 400) when a client query provides invalid variables.",
+   "canon": "capability:invalid variables.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/apollo-server.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server supports incremental delivery directives such as   and  , and so the structure of   can represent either a single result or multiple results.   is either   or  . If it is  , then incremental delivery has not been used, and   is an object with  ,  , and   fields. If it is  , then   is t",
+   "canon": "capability:incremental delivery",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/plugin/cache-control.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server installs this plugin by default in all servers, with its default configuration.  You typically do not have to install this plugin yourself; you only need to do so if you want to provide non-default configuration.",
+   "canon": "capability:non-default configuration.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/api/plugin/landing-pages.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This landing page is designed for use in production. It provides a copyable command-line snippet showing how to run operations with your server. By default, the only visible reference to Apollo is a footer explaining how to customize the page. You can also configure it to add a link to query your gr",
+   "canon": "capability:copyable command-line",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/api/plugin/landing-pages.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To enable this link, you need to provide   here even if you already provide it elsewhere for usage reporting and other purposes. This is because if your server is publicly accessible, you might not want to display the graph ref publicly.",
+   "canon": "capability:here even",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/plugin/landing-pages.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If   or you provide an options object, the Apollo Server landing page renders an embedded version of the Apollo Sandbox at its GraphQL endpoint URL. This enables visitors to query the endpoint directly and use additional Studio features if signed in with their Apollo account.",
+   "canon": "capability:options object",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/api/plugin/landing-pages.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "By default, Apollo Server 2 provided a GraphQL Playground landing page. For migration purposes, we've published the   package, a GraphQL Playground plugin compatible with Apollo Server. However, we aren't supporting this plugin with documentation or security updates since the GraphQL Playground proj",
+   "canon": "status:actively maintained",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/source/api/plugin/usage-reporting.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This option enables you to configure whether Apollo Server calculates detailed per-field statistics for each operation. It is used only for operations that reach execution without encountering an error (such as during parsing, validation, or resolving the operation name). It is _not_ used if you pro",
+   "canon": "capability:hook that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/errors.mdx",
+   "line": 18,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"errors\": [\n    {\n      \"message\": \"Cannot query field \\\"__typenam\\\" on type \\\"Query\\\".\",\n      \"locations\": [\n        {\n          \"line\": 1,\n          \"column\": 2\n        }\n      ],\n      \"extensions\": {\n        \"code\": \"GRAPHQL_VALIDATION_FAILED\",\n        \"stacktrace\": [\n          \"GraphQLError: Cannot query field \\\"__typenam\\\" on type \\\"Query\\\".\",\n          \"    at Object.Field (/my_project/node_modules/graphql/validation/rules/FieldsOnCorrectTypeRule.js:48:31)\",\n          \"    ...additional lines...\"\n        ]\n      }\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/data/errors.mdx",
+   "line": 313,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"errors\": [\n    {\n      \"message\": \"Invalid argument value\",\n      \"locations\": [\n        {\n          \"line\": 2,\n          \"column\": 3\n        }\n      ],\n      \"path\": [\"userWithID\"],\n      \"extensions\": {\n        \"code\": \"BAD_USER_INPUT\",\n        // highlight-start\n        \"argumentName\": \"id\",\n        // highlight-end\n        \"stacktrace\": [\n          \"GraphQLError: Invalid argument value\",\n          \"    at userWithID (/my-project/index.js:25:13)\",\n          \"    ...more lines...\"\n        ]\n      }\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/data/errors.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Whenever Apollo Server encounters errors while processing a GraphQL operation, its response to the client includes an   array containing each error that occurred. Each error in the array has an   field that provides additional useful information, including an error   and (while in development mode) ",
+   "canon": "capability:additional useful",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/errors.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> The usage reporting plugin is installed automatically with its default configuration if you provide an Apollo API key to Apollo Server. To customize the usage reporting plugin's behavior, you need to install it explicitly with a custom configuration, as shown in the examples below.",
+   "canon": "capability:apollo api",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/fetching-data.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "DataLoader provides a memoization cache, which avoids loading the same object multiple times during a single GraphQL request (much like one of  's caching layers). It also combines loads during a single event loop tick into a batched request that fetches multiple objects at once.",
+   "canon": "capability:memoization cache",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/data/fetching-rest.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   class provides its subclasses with _two_ layers of caching:",
+   "canon": "capability:its subclasses",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/data/fetching-rest.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> \ud83d\udce3 **New since Apollo Server 4**: Apollo Server no longer automatically provides its cache to data sources. See here for more details.",
+   "canon": "capability:its cache",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/subscriptions.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> The   class is **not** recommended for production environments, because it's an in-memory event system that only supports a single server instance. After you get subscriptions working in development, we strongly recommend switching it out for a different subclass of the abstract   class. Recommend",
+   "canon": "capability:single server",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/subscriptions.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You can use the **publish-subscribe** (**pub/sub**) model to track events that update active subscriptions. The   library provides the   class as a basic in-memory event bus to help you get started:",
+   "canon": "capability:the   class",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/subscriptions.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The server exposes one subscription ( ) that returns an integer that's incremented on the server every second. Here's an example subscription that you can run against your server:",
+   "canon": "capability:one subscription",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/data/subscriptions.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In Apollo Client, the   constructor supports adding information to   (example). Those   are sent to your server when it connects, allowing you to extract information from the client request by accessing  .",
+   "canon": "capability:adding information",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/deployment/heroku.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To enable the production mode of Apollo Server, you need to set the   variable to  . To ensure you have visibility into your GraphQL performance in Apollo Studio, you'll want to add the   environment variable to Heroku. For the API key, log in to Apollo Studio and navigate to your graph or create a ",
+   "canon": "capability:production mode",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/deployment/lambda.mdx",
+   "line": 137,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "service: apollo-lambda\nprovider:\n  name: aws\n  runtime: nodejs16.x\n  httpApi:\n    cors: true\nfunctions:\n  graphql:\n    # Make sure your file path is correct!\n    # (e.g., if your file is in the root folder use server.graphqlHandler )\n    # The format is: <FILENAME>.<HANDLER>\n    handler: src/server.graphqlHandler # highlight-line\n    events:\n      - httpApi:\n          path: /\n          method: POST\n      - httpApi:\n          path: /\n          method: GET\n# Omit the following lines if you aren't using TS!\nplugins:\n  - serverless-plugin-typescript",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/deployment/lambda.mdx",
+   "line": 168,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": \"2\",\n  \"headers\": {\n    \"content-type\": \"application/json\",\n  },\n  \"isBase64Encoded\": false,\n  \"rawQueryString\": \"\",\n  \"requestContext\": {\n    \"http\": {\n      \"method\": \"POST\",\n    },\n    // Other requestContext properties omitted for brevity\n  },\n  \"rawPath\": \"/\",\n  \"routeKey\": \"/\",\n  \"body\": \"{\\\"operationName\\\": null, \\\"variables\\\": null, \\\"query\\\": \\\"{ hello }\\\"}\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/deployment/lambda.mdx",
+   "line": 196,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"statusCode\": 200,\n  \"headers\": {\n    \"cache-control\": \"no-store\",\n    \"content-type\": \"application/json; charset=utf-8\",\n    \"content-length\": \"27\"\n  },\n  \"body\": \"{\\\"data\\\":{\\\"hello\\\":\\\"world\\\"}}\\n\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/deployment/lambda.mdx",
+   "line": 220,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "> serverless deploy\n> Deploying apollo-lambda to stage dev (us-east-1)\n> \u2714 Service deployed to stack apollo-lambda-dev (187s)\n> ..............\n> endpoints:\n> POST - https://ujt89xxyn3.execute-api.us-east-1.amazonaws.com/dev/\n> GET - https://ujt89xxyn3.execute-api.us-east-1.amazonaws.com/dev/\n> functions:\n> graphql: apollo-lambda-dev-graphql\n> Monitor all your API routes with Serverless Console: run \"serverless --console\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/source/deployment/lambda.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "In order to implement event and result mutations, type-safe middleware can be passed to the   call. The API is as follows:",
+   "canon": "sec:type-safe",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "docs/source/getting-started.mdx",
+   "line": 77,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": {\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"lib\": [\"es2024\"],\n    \"target\": \"es2024\",\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"esModuleInterop\": true,\n    \"types\": [\"node\"]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/getting-started.mdx",
+   "line": 96,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  // ...etc.\n  \"type\": \"module\",\n  \"scripts\": {\n    \"compile\": \"tsc\",\n    \"start\": \"npm run compile && node ./dist/index.js\"\n  }\n  // other dependencies\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/getting-started.mdx",
+   "line": 112,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "> graphql-server-example@1.0.0 start\n> npm run compile && node ./dist/index.js",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/source/getting-started.mdx",
+   "line": 133,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  // ...etc.\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  }\n  // other dependencies\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/getting-started.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Our server supports a single query named  . Let's execute it!",
+   "canon": "capability:single query",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/index.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "description: Learn how Apollo Server simplifies building GraphQL APIs with its straightforward setup and support for any data source or client.",
+   "canon": "capability:for any",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/integrations/building-integrations.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The optional   (new in Apollo Server 6) lets your integration tell Apollo Server to abort execution. If you provide an  , Apollo Server checks it at several points while processing the request (such as before parsing, validation, and execution) and forwards it to GraphQL.js execution: resolvers can ",
+   "canon": "capability:one does",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/integrations/building-integrations.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Note that a body can either be \"complete\" (a complete response that can be sent immediately with a   header), or \"chunked\", in which case the integration should read from the async iterator and send each chunk one at a time. This typically will use  , though your web framework may handle that for yo",
+   "canon": "capability:streaming responses",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/integrations/building-integrations.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Express implementation uses the   object to update the response with the appropriate status code and headers, and finally sends the body. Note that in Express,   will send a complete body (including calculating the   header), and   will use  . Express does not have a built-in \"flush\" method, but",
+   "canon": "capability:and similar",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/integrations/building-integrations.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   provides a test suite for authors looking to test their Apollo Server integrations. It is compatible with Jest, Vitest, and  , and can be adapted to other test frameworks.",
+   "canon": "capability:test suite",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/integrations/integration-index.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server's   function spins up a basic web server with sensible defaults.  The server is a fully functional GraphQL server supporting all of Apollo Server's GraphQL-level customizations, but it offers minimal opportunities for HTTP-level configuration.",
+   "canon": "capability:minimal opportunities",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/integrations/mern.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The server supports querying the  , so let's do it! Paste this GraphQL query string for executing the   query into the **Operations** panel and click the run button.",
+   "canon": "capability:querying the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/integrations/plugins-event-reference.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   event only fires for operations that use incremental delivery directives such as  . This hook is called before each payload after the initial one is sent, similarly to  . The payload in question is provided as the second argument to the hook (*not* on  ). If this is the last payload,   will be",
+   "canon": "capability:has not",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 85,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// npm install apollo-server graphql\nimport { ApolloServer } from 'apollo-server';\nimport { typeDefs, resolvers } from './schema';\n\ninterface MyContext {\n  token?: String;\n}\n\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  context: async ({ req }) => ({ token: req.headers.token }),\n});\nconst { url } = await server.listen(4000);\nconsole.log(`\ud83d\ude80  Server ready at ${url}`);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ApolloServer, listen) in packages/integration-testsuite/src/httpservertests.ts"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 205,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// npm install apollo-server-express apollo-server-core express graphql\nimport { ApolloServer } from 'apollo-server-express';\nimport { ApolloServerPluginDrainHttpServer } from 'apollo-server-core';\nimport express from 'express';\nimport http from 'http';\nimport { typeDefs, resolvers } from './schema';\n\ninterface MyContext {\n  token?: String;\n}\n\nconst app = express();\nconst httpServer = http.createServer(app);\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  context: async ({ req }) => ({ token: req.headers.token }),\n  plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],\n});\nawait server.start();\nserver.applyMiddleware({ app });\nawait new Promise<void>(resolve => httpServer.listen({ port: 4000 }, resolve));\nconsole.log(`\ud83d\ude80 Server ready at http://localhost:4000${server.graphqlPath}`);",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (express, createServer) in packages/integration-testsuite/src/httpservertests.ts"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 334,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApolloServerPluginUsageReporting } from 'apollo-server-core';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 406,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { RESTDataSource, RequestOptions } from 'apollo-datasource-rest';\nimport { ApolloServer } from 'apollo-server';\n\n// highlight-start\nclass MoviesAPI extends RESTDataSource {\n  // highlight-end\n  override baseURL = 'https://movies-api.example.com/';\n\n  override willSendRequest(request: RequestOptions) {\n    request.headers.set('Authorization', this.context.token);\n  }\n\n  async getMovie(id: string): Promise<Movie> {\n    return this.get<Movie>(`movies/${encodeURIComponent(id)}`);\n  }\n\n  async updateMovie(movie: Movie): Promise<Movie>  {\n    return this.patch(\n      'movies',\n      // Syntax for passing a request body\n      { id: movie.id, movie }, //highlight-line\n    );\n  }\n}\n\ninterface ContextValue {\n  token: string;\n  dataSources: {\n    moviesAPI: MoviesAPI;\n  }\n};\n\nconst server = new ApolloServer({\n  typeDefs,\n  resolvers,\n  //highlight-start\n  context: ({ req: ExpressRequest }): Omit<ContextValue, 'dataSources'> => {\n    //highlight-end\n    return {\n      token: getTokenFromRequest(req),\n    };\n  },\n  //highlight-start\n  dataSources: (): ContextValue['dataSources'] => {\n    return {\n      moviesAPI: new MoviesAPI(),\n    };\n  },\n  //highlight-end\n});\n\nawait server.listen();",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ApolloServer, listen) in packages/integration-testsuite/src/httpservertests.ts"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 928,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { gql } from 'apollo-server';",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 970,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ForbiddenError } from 'apollo-server';\nthrow new ForbiddenError(\"my message\", { myExtension: \"foo\" })",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 1090,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"query\": \"{ __typename }\", \"extensions\": { \"foo\": 1 }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 1098,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"query\": \"{ __typename }\", \"extensions\": \"{ \\\"foo\\\": 1 }\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 1443,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"errors\":[{\"message\": \"...\"}]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In Apollo Server 3, the   package defines an   \"base\" class, which each integration package ( , , etc.) subclasses with a slightly different API. This packaging structure means that new integration package releases are lockstep versioned to Apollo Server itself, making it challenging to support majo",
+   "canon": "capability:major versions",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "In Apollo Server 3, the   package is a \"batteries-included\" package that wraps  , providing an HTTP server with minimal HTTP-level customization.",
+   "canon": "quality:batteries-included",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Apollo Server 6 supports Node.js v22.18.0 and later. (Apollo Server 3 supports Node.js v12.) This includes all LTS and Current major versions at the time of release. Note that starting with Apollo Server 6, a minor release may drop support for a Node.js major version once it reaches end-of-life; see",
+   "canon": "compat:node.js22.18",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Apollo Server 6 supports Node.js v22.18.0 and later. (Apollo Server 3 supports Node.js v12.) This includes all LTS and Current major versions at the time of release. Note that starting with Apollo Server 6, a minor release may drop support for a Node.js major version once it reaches end-of-life; see",
+   "canon": "compat:node.js12",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server 6 supports Node.js v22.18.0 and later. (Apollo Server 3 supports Node.js v12.) This includes all LTS and Current major versions at the time of release. Note that starting with Apollo Server 6, a minor release may drop support for a Node.js major version once it reaches end-of-life; see",
+   "canon": "capability:node.js v22.18.0",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server 6 supports Node.js v22.18.0 and later. (Apollo Server 3 supports Node.js v12.) This includes all LTS and Current major versions at the time of release. Note that starting with Apollo Server 6, a minor release may drop support for a Node.js major version once it reaches end-of-life; see",
+   "canon": "capability:node.js v12.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In Apollo Server 3, the   and   constructor options enable Apollo Server to return simulated data for GraphQL operations based on your server's schema. Under the hood, Apollo Server 3's mocking functionality is provided via an outdated version of the   library.",
+   "canon": "capability:apollo server",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "One caveat: if the error was thrown inside a resolver,   is not the error your resolver code threw; it is a   wrapping it and adding helpful context such as the   in the operation to the resolver's field. If you want the exact error you threw, Apollo Server 4+ provides the   function in  , which rem",
+   "canon": "capability:the   function",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You can now import   from the new   package (instead of importing it from an Apollo Server package). This enables libraries that work with multiple GraphQL servers (such as  ) to refer to   without depending on  .",
+   "canon": "capability:libraries that",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Not all GraphQL clients support HTTP batching, and batched requests do not support incremental delivery. HTTP batching can help performance by sharing a   object across operations, but it can make it harder to understand the amount of work any given request does.",
+   "canon": "capability:http batching",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Not all GraphQL clients support HTTP batching, and batched requests do not support incremental delivery. HTTP batching can help performance by sharing a   object across operations, but it can make it harder to understand the amount of work any given request does.",
+   "canon": "capability:incremental delivery.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "*   - provides a   wrapper class to use alongside the   package.",
+   "canon": "capability:wrapper class",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In Apollo Server 3, the   package primarily provides TypeScript typings and polyfills for the   and   APIs.",
+   "canon": "capability:typescript typings",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v3.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   package has a more precise name and only supports argument structures that are likely to be compatible across implementations of the Fetch API. Specifically,   doesn't permit you to pass   or   objects to   because libraries often can only recognize their implementations of these interfaces.",
+   "canon": "capability:argument structures",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v4.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "While the TypeScript types in Apollo Server 4 were intended to only allow you to treat the server like an   and not like an Express server, users of   could have used type-unsafe operations to interact directly with Express-specific features. Additionally, Express does support some extra HTTP-level ",
+   "canon": "capability:some extra",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v4.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "GraphQL.js v17 was still not officially released when Apollo Server 5 was. Newer pre-releases of GraphQL.js v17 produce a different response format, which clients request with  . Apollo Server 5's support for incremental delivery changed over the course of its 5.x releases:",
+   "canon": "capability:for incremental",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v4.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> Note: Apollo Server 6 requires the released GraphQL.js v17 and supports its incremental delivery format natively; it no longer supports the   format. See the Apollo Server 6 migration guide.",
+   "canon": "capability:its incremental",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration-from-v4.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> Note: Apollo Server 6 requires the released GraphQL.js v17 and supports its incremental delivery format natively; it no longer supports the   format. See the Apollo Server 6 migration guide.",
+   "canon": "capability:format. see",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The main purpose of Apollo Server 6 is to support GraphQL.js v17, the first new major version of GraphQL.js in five years. Apollo Server 6 takes advantage of five years of GraphQL.js improvements by requiring v17 as its minimum supported version, so you will need to upgrade to Apollo Server 6 and Gr",
+   "canon": "capability:graphql.js v17",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Older versions of Apollo Server had experimental support for incremental delivery (  and  ), which required installing pre-release versions of GraphQL.js. Now that incremental delivery works with non-alpha versions of GraphQL.js, it is fully supported in Apollo Server 6. However, Apollo Server 6 doe",
+   "canon": "capability:particular older",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Finally, Apollo Server 6 has some \"infrastructure-level\" changes. It drops support for Node.js v20, and adopts a new policy where dropping support for end-of-life Node.js versions will not require a new major version of Apollo Server. The package is now published only as ECMAScript modules rather th",
+   "canon": "compat:node.js20",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Finally, Apollo Server 6 has some \"infrastructure-level\" changes. It drops support for Node.js v20, and adopts a new policy where dropping support for end-of-life Node.js versions will not require a new major version of Apollo Server. The package is now published only as ECMAScript modules rather th",
+   "canon": "capability:for node.js",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Finally, Apollo Server 6 has some \"infrastructure-level\" changes. It drops support for Node.js v20, and adopts a new policy where dropping support for end-of-life Node.js versions will not require a new major version of Apollo Server. The package is now published only as ECMAScript modules rather th",
+   "canon": "capability:for end-of-life",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Starting with Apollo Server 6, Apollo Server's policy is that a *minor* release of Apollo Server may drop support for a Node.js major version once that Node.js version has reached end-of-life. Previously, Apollo Server only dropped support for Node.js versions in new Apollo Server major versions, wh",
+   "canon": "capability:node.js v20",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/migration.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "  (also called  , and the implied default for   in TypeScript 5) ignores package   maps. Apollo Server 4 and 5 shipped extra   files inside the package so that entry points such as   still resolved under it, and Apollo Server 6 does not. Importing   itself still resolves under this setting, so the p",
+   "canon": "compat:typescript5",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/source/performance/apq.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Content Delivery Networks (CDNs) such as fly.io, Cloudflare, Akamai, and Fastly enable content caching close to clients, delivering data with low latency from a nearby server. Apollo Server makes it straightforward to use CDNs with GraphQL queries to cache full responses while still executing more d",
+   "canon": "capability:content caching",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/source/performance/cache-backends.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If you want to configure the default in-memory cache, Apollo provides the   class from the   package.",
+   "canon": "capability:class from",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/performance/cache-backends.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> Apollo Server provides the equivalent of the above code snippet out-of-the-box and doesn't require you to install the   package.",
+   "canon": "capability:the equivalent",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/source/previous-versions.mdx",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apollo Server 6 is the latest version of Apollo Server and is generally available. Apollo Server 6 is ready for use in a production environment, and Apollo provides official support for this library. There is currently no planned end-of-life date.",
+   "canon": "capability:official support",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 13956,
+ "size_kb": 141189,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 314,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

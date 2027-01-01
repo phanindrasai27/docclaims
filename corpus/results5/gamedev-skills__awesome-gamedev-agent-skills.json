@@ -1,0 +1,126 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "n_docs": 5,
+  "n_units": 7,
+  "E1": 0,
+  "E2": 0,
+  "E3": 7,
+  "U": 0,
+  "checkable": 7,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 2
+   },
+   "CAPABILITY": {
+    "E3": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 3
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 461,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "> add a double jump to my player\n\nDetected Godot (project.godot). Loading godot-2d-movement for the controller\nand platformer for jump feel.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "other supported agents. Each app provides its own editing,",
+   "canon": "capability:its own",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/COMPATIBILITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "It needs Node.js 22.20 or later, auto-detects your agent(s), and by default",
+   "canon": "compat:node.js22.20",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/INSTALLATION.md",
+   "line": 262,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"name\": \"my-agent\",\n  \"resources\": [\"skill://.kiro/skills/*/SKILL.md\", \"skill://~/.kiro/skills/*/SKILL.md\"] }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/SKILL-FORMAT.md",
+   "line": 31,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "---\nname: example-skill\ndescription: >\n  Godot 4 save files: writes versioned save and load code with ConfigFile or JSON,\n  migrates old saves and fixes corrupted or missing data. Use when the user mentions\n  saving, loading, save slots, user://, autosave or \"my save broke\". Not for\n  engine-neutral save design (use save-systems) or exporting the game (use godot-export).\n---",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/SKILL-FORMAT.md",
+   "line": 191,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "interface:\n  display_name: \"Example Skill\"\n  short_description: \"Do the focused job this skill owns\"\n  default_prompt: \"Use $example-skill to complete this task.\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/SKILL-FORMAT.md",
+   "line": 230,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python scripts/validate-skills.py --strict\npython scripts/run-trigger-evals.py --check\npython -m unittest discover -s tests -v",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 19894,
+ "size_kb": 22414,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 368,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

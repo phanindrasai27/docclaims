@@ -1,0 +1,260 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "PyCQA/bandit",
+  "n_docs": 40,
+  "n_units": 20,
+  "E1": 0,
+  "E2": 5,
+  "E3": 15,
+  "U": 0,
+  "checkable": 20,
+  "met": 5,
+  "met_share_of_checkable": 0.25,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "CONFIG": {
+    "E2": 5,
+    "E3": 5
+   },
+   "CLI": {
+    "E3": 6
+   },
+   "CAPABILITY": {
+    "E3": 2
+   },
+   "COMPAT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.rst",
+   "line": 93,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "docker pull ghcr.io/pycqa/bandit/bandit\n",
+   "cmd": "docker pull ghcr.io/pycqa/bandit/bandit (docker)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "doc/source/ci-cd/github-actions.rst",
+   "line": 15,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "name: Bandit\n\non:\n    workflow_dispatch:\n\njobs:\n    analyze:\n        runs-on: ubuntu-latest\n        permissions:\n            # Required for all workflows\n            security-events: write\n            # Only required for workflows in private repositories\n            actions: read\n            contents: read\n        steps:\n            - name: Perform Bandit Analysis\n              uses: PyCQA/bandit-action@v1\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (workflow_dispatch, analyze)"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 29,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# FILE: .bandit\n[bandit]\nexclude = tests,path/to/file\ntests = B201,B301\nskips = B101,B601\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (exclude, tests)"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# FILE: bandit.yaml\nexclude_dirs: ['tests', 'path/to/file']\ntests: ['B201', 'B301']\nskips: ['B101', 'B601']\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (tests, skips)"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 47,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# FILE: pyproject.toml\n[tool.bandit]\nexclude_dirs = [\"tests\", \"path/to/file\"]\ntests = [\"B201\", \"B301\"]\nskips = [\"B101\", \"B601\"]\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (tests, skips)"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit -c bandit.yaml -r .\n",
+   "cmd": "bandit -c bandit.yaml -r .",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 61,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit -c pyproject.toml -r .\n",
+   "cmd": "bandit -c pyproject.toml -r .",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 69,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit --ini tox.ini\n",
+   "cmd": "bandit --ini tox.ini",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 76,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "repos:\n- repo: https://github.com/PyCQA/bandit\n  rev: '' # Update me!\n  hooks:\n  - id: bandit\n    args: [\"-c\", \"pyproject.toml\"]\n    additional_dependencies: [\"bandit[toml]\"]\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 136,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "### profile may optionally select or skip tests\n\nexclude_dirs: ['tests', 'path/to/file']\n\n# (optional) list included tests here:\ntests: ['B201', 'B301']\n\n# (optional) list skipped tests here:\nskips: ['B101', 'B601']\n\n### override settings - used to set settings for plugins to non-default values\n\nany_other_function_with_shell_equals_true:\n  no_shell: [os.execl, os.execle, os.execlp, os.execlpe, os.execv, os.execve,\n    os.execvp, os.execvpe, os.spawnl, os.spawnle, os.spawnlp, os.spawnlpe,\n    os.spawnv, os.spawnve, os.spawnvp, os.spawnvpe, os.startfile]\n  shell: [os.system, os.popen, os.popen2, os.popen3, os.popen4,\n    popen2.popen2, popen2.popen3, popen2.popen4, popen2.Popen3,\n    popen2.Popen4, commands.getoutput,  commands.getstatusoutput]\n  subprocess: [subprocess.Popen, subprocess.call, subprocess.check_call,\n    subprocess.check_output]\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 174,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.bandit]\nexclude_dirs = [\"tests\", \"path/to/file\"]\ntests = [\"B201\", \"B301\"]\nskips = [\"B101\", \"B601\"]\n\n[tool.bandit.any_other_function_with_shell_equals_true]\nno_shell = [\n  \"os.execl\",\n  \"os.execle\",\n  \"os.execlp\",\n  \"os.execlpe\",\n  \"os.execv\",\n  \"os.execve\",\n  \"os.execvp\",\n  \"os.execvpe\",\n  \"os.spawnl\",\n  \"os.spawnle\",\n  \"os.spawnlp\",\n  \"os.spawnlpe\",\n  \"os.spawnv\",\n  \"os.spawnve\",\n  \"os.spawnvp\",\n  \"os.spawnvpe\",\n  \"os.startfile\"\n]\nshell = [\n  \"os.system\",\n  \"os.popen\",\n  \"os.popen2\",\n  \"os.popen3\",\n  \"os.popen4\",\n  \"popen2.popen2\",\n  \"popen2.popen3\",\n  \"popen2.popen4\",\n  \"popen2.Popen3\",\n  \"popen2.Popen4\",\n  \"commands.getoutput\",\n  \"commands.getstatusoutput\"\n]\nsubprocess = [\n  \"subprocess.Popen\",\n  \"subprocess.call\",\n  \"subprocess.check_call\",\n  \"subprocess.check_output\"\n]\n",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (tests, skips)"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 285,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "try_except_pass:\n  check_typed_exception: True\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "doc/source/config.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "pipeline. To provide for these various usage scenarios bandit can be configured",
+   "canon": "capability:for these",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "doc/source/faq.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Bandit against. If your project is only compatible with Python 3.9, you",
+   "canon": "compat:python3.9",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "doc/source/man/bandit.rst",
+   "line": 117,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit -r ~/your-repos/project\n",
+   "cmd": "bandit -r ~/your-repos/project",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/man/bandit.rst",
+   "line": 122,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit examples/*.py -n 3 --severity-level=high\n",
+   "cmd": "bandit examples/*.py -n 3 --severity-level=high",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/man/bandit.rst",
+   "line": 127,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "bandit examples/*.py -p ShellInjection\n",
+   "cmd": "bandit examples/*.py -p ShellInjection",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "doc/source/man/bandit.rst",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bandit also supports passing lines of code to scan using standard input. To",
+   "canon": "capability:passing lines",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "doc/source/plugins/b109_password_config_option_not_marked_secret.rst",
+   "line": 23,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "password_config_option_not_marked_secret:\n    function_names:\n        - oslo.config.cfg.StrOpt\n        - oslo_config.cfg.StrOpt\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "doc/source/plugins/b111_execute_with_run_as_root_equals_true.rst",
+   "line": 24,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "execute_with_run_as_root_equals_true:\n    function_names:\n        - ceilometer.utils.execute\n        - cinder.utils.execute\n        - neutron.agent.linux.utils.execute\n        - nova.utils.execute\n        - nova.utils.trycmd\n",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8463,
+ "size_kb": 6044,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 298,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "pterodactyl/panel",
+  "n_docs": 2,
+  "n_units": 2,
+  "E1": 0,
+  "E2": 0,
+  "E3": 2,
+  "U": 0,
+  "checkable": 2,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Pterodactyl only provides security support for the latest   versions of the Panel and Wings software.",
+   "canon": "capability:security support",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For example, if the latest version of the Panel is   then we only support security reports for issues that",
+   "canon": "capability:security reports",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 9729,
+ "size_kb": 37987,
+ "verify": {
+  "method": "tarball",
+  "branch": "2.0-develop",
+  "files": 2889,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

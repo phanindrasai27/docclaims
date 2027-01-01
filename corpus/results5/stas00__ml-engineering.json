@@ -1,0 +1,106 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "stas00/ml-engineering",
+  "n_docs": 5,
+  "n_units": 5,
+  "E1": 0,
+  "E2": 1,
+  "E3": 3,
+  "U": 1,
+  "checkable": 4,
+  "met": 1,
+  "met_share_of_checkable": 0.25,
+  "uncheckable_share": 0.2,
+  "by_type": {
+   "STATUS": {
+    "U": 1
+   },
+   "COMPAT": {
+    "E3": 2
+   },
+   "SCALE": {
+    "E3": 1
+   },
+   "DEPS_OBS": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "todo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- **Recheck occasionally: can DeepSpeed use CUDA locality domains?** (added 2026-12-28, user, 11:47 AM PT: \"add to a todo list to recheck occassionally of when this API could be used in Deepspeed and we will try to patch it then\"). Watch PyTorch's   PR,  /  leaving beta, and DeepSpeed's optimizer/Ze",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "todo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- done 2026-12-23, user, 3:30 PM PT: \"GB or GiB. - let's resolve it now - leave GB\"; P308 applied (the example's GPUs are 80GB). Original item: **GB or GiB in the GPU-count formulas of Tell how many GPUs do you need in 5 secs** (added 2026-12-23, user, 3:19 PM PT: \"The formula above it says gpu_size",
+   "canon": "compat:the1.074",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "todo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SCALE",
+   "text": "- done 2026-12-04: the bandwidth TLDR, the dated DeepSpeed answer at  , the H200/B200 links at   and the H200/B200 GEMM-alignment paragraphs after   are applied. The V100 mentions left are historical or anecdotes: the NVLink table row, the NVSwitch generations sentence,  , the V100-to-Rubin table in",
+   "canon": "scale:at scale",
+   "status": "E3",
+   "evidence": "no load test"
+  },
+  {
+   "file": "todo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- done 2026-12-22: re-traced on research-job-b300-2, all 4 nodes' traces copied to  ; applied as proposals 234 (L205, 4:51 PM PT), 246 (L251) and 247 (L272) (4:36 PM PT). **Re-trace DDP at 64Ki tokens over 4 B300 nodes, all 4 traces kept** (user, 2026-12-22 3:07 PM PT: \"if some data is missing, then",
+   "canon": "compat:node0",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "todo.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS_OBS",
+   "text": "- the runs, in  :   must run to the end with both headlines; XPU has no telemetry wired, so   is expected. Repeat with   and  , and a small grid,  . Each of  ,  ,  ,   and   at   must either run or exit at once with a one-line   error, never a traceback or a failure mid-search. The default   must ex",
+   "canon": "deps:{}",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 19925,
+ "size_kb": 34859,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 270,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "m87-labs/moondream",
+  "n_docs": 1,
+  "n_units": 3,
+  "E1": 0,
+  "E2": 0,
+  "E3": 1,
+  "U": 2,
+  "checkable": 1,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.6667,
+  "by_type": {
+   "QUALITY": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E3": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "Moondream is a highly efficient open-source vision language model that combines powerful image understanding capabilities with a remarkably small footprint. It's designed to be versatile and accessible, capable of running on a wide range of devices and platforms.",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The project offers two model variants:",
+   "canon": "capability:two model",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "- **Moondream 2B**: The primary model with 2 billion parameters, offering robust performance for general-purpose image understanding tasks including captioning, visual question answering, and object detection.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 10194,
+ "size_kb": 47032,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 90,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

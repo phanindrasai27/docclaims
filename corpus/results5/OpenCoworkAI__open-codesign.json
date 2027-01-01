@@ -1,0 +1,226 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "OpenCoworkAI/open-codesign",
+  "n_docs": 14,
+  "n_units": 16,
+  "E1": 0,
+  "E2": 5,
+  "E3": 8,
+  "U": 3,
+  "checkable": 13,
+  "met": 5,
+  "met_share_of_checkable": 0.3846,
+  "uncheckable_share": 0.1875,
+  "by_type": {
+   "CONFIG": {
+    "E3": 4
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "DEPS_OBS": {
+    "E2": 1
+   },
+   "CAPABILITY": {
+    "E2": 3,
+    "E3": 4
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 238,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"schemaVersion\": 1, \"passwordStore\": \"gnome-libsecret\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "From a blank prompt to a finished artifact, the agent plans, writes real workspace files, self-checks in a sandboxed preview, and delivers interactive states out of the box:",
+   "canon": "sec:sandboxed",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "To persist your installed secure backend, create   in the app config folder (normally  , or the custom folder in Settings \u2192 Workspace):",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "DEPS_OBS",
+   "text": "- For a custom endpoint that does not require an API key, select **No API key required**, choose its wire protocol (including **OpenAI Responses**), set its base URL and default model, and leave the key empty. Local/private endpoint probes require explicit network confirmation. Automatic discovery n",
+   "canon": "deps:{}",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The v0.2 direction is no longer a single-prompt generator. Each design is a long-running pi session with a real workspace. The agent can read and edit files, run permissioned commands, ask structured questions, preview artifacts, expose tweak controls, generate images when the configured model suppo",
+   "canon": "capability:tweak controls",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "9. PRs should stay compatible, upgradeable, lean, and elegant. If   is present, use its Principles 5b wording as the detailed checklist.",
+   "canon": "quality:elegant",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "open-codesign is an Electron desktop app that turns natural-language prompts into design artifacts (HTML prototypes, PDFs, PPTX decks, marketing assets). It's the open-source counterpart to Anthropic's Claude Design, with multi-provider model support via   and a local-first storage model.",
+   "canon": "capability:via   and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This project is in pre-alpha. Only the latest commit on   is supported. Once 1.0 is released, we will support the latest minor version.",
+   "canon": "capability:latest minor",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "SOURCE_EDITING.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For example,   exposes the static prefix and suffix through preview selection; it does not make   editable. There is no need to switch modes.",
+   "canon": "capability:static prefix",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "SOURCE_EDITING.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Inspection provides ordered direct-child descriptors: static text segments, marked native child boundaries and unknown dynamic positions. The overlay aligns these with the selected element's actual direct text nodes and children. It does not flatten nested element text, evaluate generated expression",
+   "canon": "capability:ordered direct-child",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "SOURCE_EDITING.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "2. Holds stable-workspace-path and canonical-file-writer leases, rereads source and checks its SHA-256 hash.",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "WEB_SEARCH.md",
+   "line": 37,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[webSearch]\nenabled = true\nmaxCalls = 12\ntimeoutMs = 15000\nmaxChars = 10000\n\n[secrets.tavily]\nciphertext = \"plain:YOUR_TAVILY_API_KEY\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "WEB_SEARCH.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If a tool reports **Web access is disabled**, open **Settings \u2192 Web Search**, enable it, then start a new turn. If Tavily credentials are missing or unreadable, save/replace the key there and start a new turn. These errors include Settings guidance; they are not HTTP errors from a target website. A ",
+   "canon": "capability:networking. older",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/research/11-custom-sliders.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Every generated artifact that supports tweaking must embed an EDITMODE block in its inline  :",
+   "canon": "capability:tweaking must",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/v0.2-plan.md",
+   "line": 364,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"schemaVersion\": 1,\n  \"allowedTools\": [\n    \"Bash(pnpm install *)\",\n    \"Bash(pnpm run *)\",\n    \"Bash(git status)\"\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/v0.2-plan.md",
+   "line": 686,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "---\nname: form-layout\ndescription: >\n  Apply when building any form with 3+ fields, multi-step wizards,\n  onboarding flows, checkout flows, or settings screens.\nversion: 0.1.0\nauthors: [open-codesign]\ntags: [design, form, ux]\nlicense: MIT\n---\n\n## When to use\n## Rules\n## Do / Don't\n## Code patterns",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8594,
+ "size_kb": 75061,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1271,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

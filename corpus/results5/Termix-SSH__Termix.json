@@ -1,0 +1,57 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "Termix-SSH/Termix",
+  "n_docs": 1,
+  "n_units": 1,
+  "E1": 0,
+  "E2": 1,
+  "E3": 0,
+  "U": 0,
+  "checkable": 1,
+  "met": 1,
+  "met_share_of_checkable": 1.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CONFIG": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 202,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  termix:\n    image: ghcr.io/termix-ssh/termix:latest\n    container_name: termix\n    restart: unless-stopped\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - termix-data:/app/data\n    environment:\n      PORT: \"8080\"\n\nvolumes:\n  termix-data:\n    driver: local",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, termix)"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 16381,
+ "size_kb": 152688,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 2677,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

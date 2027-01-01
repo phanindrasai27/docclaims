@@ -1,0 +1,100 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "myhhub/stock",
+  "n_docs": 1,
+  "n_units": 5,
+  "E1": 0,
+  "E2": 0,
+  "E3": 5,
+  "U": 0,
+  "checkable": 5,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "OUTPUT": {
+    "E3": 1
+   },
+   "CAPABILITY": {
+    "E3": 4
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 297,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "#\u4f7f\u7528pipreqs\u751f\u6210\u9879\u76ee\u76f8\u5173\u4f9d\u8d56\u7684requirements.txt\n\npython -m pip install pipreqs\n# \u5b89\u88c5pipreqs\uff0c\u82e5\u6709\u5b89\u88c5\u53ef\u8df3\u8fc7\n\npython -m pipreqs --encoding utf-8 --force ./ \n# \u672c\u9879\u76ee\u662futf-8\u7f16\u7801",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The stock system,Capture key data on daily stocks and ETFs, calculate stock technical indicators, chip distribution, Position Cost Distribution(CYQ), identify various K-line forms, comprehensive stock selection, built-in multiple stock selection strategies, support stock selection verification and b",
+   "canon": "capability:stock selection",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The stock system,Capture key data on daily stocks and ETFs, calculate stock technical indicators, chip distribution, Position Cost Distribution(CYQ), identify various K-line forms, comprehensive stock selection, built-in multiple stock selection strategies, support stock selection verification and b",
+   "canon": "capability:automatic trading",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The stock system,Capture key data on daily stocks and ETFs, calculate stock technical indicators, chip distribution, Position Cost Distribution(CYQ), identify various K-line forms, comprehensive stock selection, built-in multiple stock selection strategies, support stock selection verification and b",
+   "canon": "capability:batch time",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The stock system,Capture key data on daily stocks and ETFs, calculate stock technical indicators, chip distribution, Position Cost Distribution(CYQ), identify various K-line forms, comprehensive stock selection, built-in multiple stock selection strategies, support stock selection verification and b",
+   "canon": "capability:docker images",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 15800,
+ "size_kb": 27582,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 176,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

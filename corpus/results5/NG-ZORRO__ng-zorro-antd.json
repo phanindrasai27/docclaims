@@ -1,0 +1,509 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "NG-ZORRO/ng-zorro-antd",
+  "n_docs": 35,
+  "n_units": 45,
+  "E1": 0,
+  "E2": 31,
+  "E3": 14,
+  "U": 0,
+  "checkable": 45,
+  "met": 31,
+  "met_share_of_checkable": 0.6889,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "USAGE": {
+    "E3": 4,
+    "E2": 27
+   },
+   "INSTALL": {
+    "E3": 3
+   },
+   "CAPABILITY": {
+    "E2": 2,
+    "E3": 2
+   },
+   "CONFIG": {
+    "E2": 2,
+    "E3": 5
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README-zh_CN.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzButtonModule } from 'ng-zorro-antd/button';\n\n@Component({\n  imports: [NzButtonModule]\n})\nexport class AppComponent {}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "README.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "$ npm install ng-zorro-antd",
+   "cmd": "npm install ng-zorro-antd (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> If you're new to posting issues, we ask that you read _How To Ask Questions The Smart Way_ (**This guide does not provide actual support services for this project!**), How to Ask a Question in Open Source Community and How to Report Bugs Effectively prior to posting. Well written bug reports help ",
+   "canon": "capability:actual support",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/animations.en-US.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { provideNzNoAnimation } from 'ng-zorro-antd/core/animation';\n\n// Turn off animations globally\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzNoAnimation()\n  ]\n};\n\n// Turn off animations in components\n@Component({\n  providers: [\n    // ...\n    provideNzNoAnimation()\n  ]\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzNoAnimation) in components/tree-view/checkbox.spec.ts"
+  },
+  {
+   "file": "docs/animations.en-US.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { provideNzWave } from 'ng-zorro-antd/core/wave';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzWave({ disabled: true })]\n};",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/animations.zh-CN.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { provideNzNoAnimation } from 'ng-zorro-antd/core/animation';\n\n// \u5728\u5168\u5c40\u4e2d\u5173\u95ed\u52a8\u753b\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzNoAnimation()\n  ]\n};\n\n// \u5728\u7ec4\u4ef6\u4e2d\u5173\u95ed\u52a8\u753b\n@Component({\n  providers: [\n    // ...\n    provideNzNoAnimation()\n  ]\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzNoAnimation) in components/tree-view/checkbox.spec.ts"
+  },
+  {
+   "file": "docs/customize-theme-variable.en-US.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfig, provideNzConfig } from 'ng-zorro-antd/core/config';\n\nconst ngZorroConfig: NzConfig = {\n  theme: {\n    primaryColor: '#1890ff'\n  }\n};\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzConfig(ngZorroConfig)]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzConfig) in components/float-button/float-button-top.component.spec.ts"
+  },
+  {
+   "file": "docs/customize-theme-variable.en-US.md",
+   "line": 47,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfigService } from 'ng-zorro-antd/core/config';\n\n@Component({\n  selector: 'app-change-zorro-config'\n})\nexport class ChangeZorroConfigComponent {\n  private nzConfigService = inject(NzConfigService);\n\n  onChangeConfig() {\n    this.nzConfigService.set('theme', { primaryColor: '#1890ff' });\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (inject) in components/splitter/splitter.spec.ts"
+  },
+  {
+   "file": "docs/customize-theme-variable.zh-CN.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfig, provideNzConfig } from 'ng-zorro-antd/core/config';\n\nconst ngZorroConfig: NzConfig = {\n  // \u6ce8\u610f\u7ec4\u4ef6\u540d\u79f0\u6ca1\u6709 nz \u524d\u7f00\n  theme: {\n    primaryColor: '#1890ff'\n  }\n};\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzConfig(ngZorroConfig)]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzConfig) in components/float-button/float-button-top.component.spec.ts"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"options\": {\n      \"styles\": [\"./node_modules/ng-zorro-antd/ng-zorro-antd.min.css\"]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (options, styles)"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"options\": {\n      \"styles\": [\"node_modules/ng-zorro-antd/ng-zorro-antd.css\"]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (options, styles)"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 116,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "const darkThemeVars = require('ng-zorro-antd/dark-theme');\nconst compactThemeVars = require('ng-zorro-antd/compact-theme');\nmodule.exports = {\n  module: {\n    rules: [\n      {\n        test: /\\.less$/,\n        loader: 'less-loader',\n        options: {\n          modifyVars: {\n            hack: `true;@import \"${require.resolve('ng-zorro-antd/style/color/colorPalette.less')}\";`,\n            ...darkThemeVars,\n            ...compactThemeVars\n          },\n          javascriptEnabled: true\n        }\n      }\n    ]\n  }\n};",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\n     \"styles\": [\"node_modules/ng-zorro-antd/ng-zorro-antd.less\"]\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 223,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   \"stylePreprocessorOptions\": {\n     \"includePaths\": [\n       \"src/path-to-mixin\"\n     ]\n   },",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/customize-theme.en-US.md",
+   "line": 244,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   \"styles\": [\n     \"src/styles.less\",\n     {\n       \"input\": \"src/styles/default.less\",\n       \"bundleName\": \"default\",\n       \"inject\": false\n     },\n     {\n       \"input\": \"src/styles/dark.less\",\n       \"bundleName\": \"dark\",\n       \"inject\": false\n     }\n   ],",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/customize-theme.zh-CN.md",
+   "line": 222,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   \"stylePreprocessorOptions\": {\n     \"includePaths\": [\n       \"src/styles/themes\"\n     ]\n   },",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\nimport { enUS } from 'date-fns/locale';\n\nimport { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzDateFnsAdapter({ locale: enUS, firstDayOfWeek: 1 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateFnsAdapter, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\n\nimport { provideNzNativeDateAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzNativeDateAdapter({ locale: 'en-US', firstDayOfWeek: 0 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzNativeDateAdapter, angular) in components/core/time/date-fns-adapter.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig, inject, LOCALE_ID } from '@angular/core';\nimport { enUS, zhCN } from 'date-fns/locale';\n\nimport { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    provideNzDateFnsAdapter(() => {\n      const localeId = inject(LOCALE_ID);\n      return { locale: localeId.startsWith('zh') ? zhCN : enUS };\n    })\n  ]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateFnsAdapter, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Injectable } from '@angular/core';\n\nimport dayjs from 'dayjs';\nimport customParseFormat from 'dayjs/plugin/customParseFormat';\nimport isoWeek from 'dayjs/plugin/isoWeek';\nimport localeData from 'dayjs/plugin/localeData';\nimport quarterOfYear from 'dayjs/plugin/quarterOfYear';\n\nimport { NzDateAdapter } from 'ng-zorro-antd/core/time';\n\ndayjs.extend(customParseFormat);\ndayjs.extend(isoWeek);\ndayjs.extend(localeData);\ndayjs.extend(quarterOfYear);\n\n@Injectable()\nexport class DayjsDateAdapter extends NzDateAdapter<Date, string> {\n  constructor() {\n    super();\n    this.setLocale('en');\n  }\n\n  override setLocale(locale: string): void {\n    dayjs.locale(locale);\n    super.setLocale(locale);\n  }\n\n  today(): Date {\n    return new Date();\n  }\n\n  createDate(year: number, month: number, date: number): Date {\n    const result = dayjs().year(year).month(month).date(date).startOf('day');\n    return result.isValid() && result.month() === month ? result.toDate() : this.invalid();\n  }\n\n  clone(date: Date): Date {\n    return new Date(date.getTime());\n  }\n\n  getYear(date: Date): number {\n    return dayjs(date).year();\n  }\n\n  getMonth(date: Date): number {\n    return dayjs(date).month();\n  }\n\n  getDate(date: Date): number {\n    return dayjs(date).date();\n  }\n\n  getDayOfWeek(date: Date): number {\n    return dayjs(date).day();\n  }\n\n  getNumDaysInMonth(date: Date): number {\n    return dayjs(date).daysInMonth();\n  }\n\n  getYearName(date: Date): string {\n    return dayjs(date).format('YYYY');\n  }\n\n  getMonthNames(style: 'long' | 'short' | 'narrow'): string[] {\n    const format = style === 'long' ? 'MMMM' : style === 'short' ? 'MMM' : 'M';\n    return Array.from({ length: 12 }, (_, i) => dayjs().month(i).format(format));\n  }\n\n  getDateNames(): string[] {\n    return Array.from({ length: 31 }, (_, i) => String(i + 1));\n  }\n\n  getDayOfWeekNames(style: 'long' | 'short' | 'narrow'): string[] {\n    const format = style === 'long' ? 'dddd' : style === 'short' ? 'ddd' : 'dd';\n    return Array.f",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setLocale, locale) in components/table/src/testing/table.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 260,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\nimport { provideNzDateAdapter } from 'ng-zorro-antd/core/time';\nimport { DayjsDateAdapter } from './dayjs-date-adapter';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzDateAdapter(DayjsDateAdapter, { locale: 'en', firstDayOfWeek: 1 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateAdapter, angular) in components/date-picker/lib/lib-packer.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.en-US.md",
+   "line": 274,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Component, inject } from '@angular/core';\n\nimport { NzDateAdapter } from 'ng-zorro-antd/core/time';\n\n@Component({\n  selector: 'app-demo',\n  template: `{{ label }}`\n})\nexport class DemoComponent {\n  private readonly dateAdapter = inject(NzDateAdapter);\n\n  readonly value = this.dateAdapter.today();\n  readonly label = this.dateAdapter.format(this.value, 'YYYY-MM-DD');\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (inject, angular) in components/splitter/splitter.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.zh-CN.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\nimport { zhCN } from 'date-fns/locale';\n\nimport { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzDateFnsAdapter({ locale: zhCN, firstDayOfWeek: 1 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateFnsAdapter, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/date-adapter.zh-CN.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\n\nimport { provideNzNativeDateAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzNativeDateAdapter({ locale: 'zh-CN', firstDayOfWeek: 1 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzNativeDateAdapter, angular) in components/core/time/date-fns-adapter.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.zh-CN.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Injectable } from '@angular/core';\n\nimport dayjs from 'dayjs';\nimport customParseFormat from 'dayjs/plugin/customParseFormat';\nimport isoWeek from 'dayjs/plugin/isoWeek';\nimport localeData from 'dayjs/plugin/localeData';\nimport quarterOfYear from 'dayjs/plugin/quarterOfYear';\nimport 'dayjs/locale/zh-cn';\n\nimport { NzDateAdapter } from 'ng-zorro-antd/core/time';\n\ndayjs.extend(customParseFormat);\ndayjs.extend(isoWeek);\ndayjs.extend(localeData);\ndayjs.extend(quarterOfYear);\n\n@Injectable()\nexport class DayjsDateAdapter extends NzDateAdapter<Date, string> {\n  constructor() {\n    super();\n    this.setLocale('zh-cn');\n  }\n\n  override setLocale(locale: string): void {\n    dayjs.locale(locale);\n    super.setLocale(locale);\n  }\n\n  today(): Date {\n    return new Date();\n  }\n\n  createDate(year: number, month: number, date: number): Date {\n    const result = dayjs().year(year).month(month).date(date).startOf('day');\n    return result.isValid() && result.month() === month ? result.toDate() : this.invalid();\n  }\n\n  clone(date: Date): Date {\n    return new Date(date.getTime());\n  }\n\n  getYear(date: Date): number {\n    return dayjs(date).year();\n  }\n\n  getMonth(date: Date): number {\n    return dayjs(date).month();\n  }\n\n  getDate(date: Date): number {\n    return dayjs(date).date();\n  }\n\n  getDayOfWeek(date: Date): number {\n    return dayjs(date).day();\n  }\n\n  getNumDaysInMonth(date: Date): number {\n    return dayjs(date).daysInMonth();\n  }\n\n  getYearName(date: Date): string {\n    return dayjs(date).format('YYYY');\n  }\n\n  getMonthNames(style: 'long' | 'short' | 'narrow'): string[] {\n    const format = style === 'long' ? 'MMMM' : style === 'short' ? 'MMM' : 'M';\n    return Array.from({ length: 12 }, (_, i) => dayjs().month(i).format(format));\n  }\n\n  getDateNames(): string[] {\n    return Array.from({ length: 31 }, (_, i) => String(i + 1));\n  }\n\n  getDayOfWeekNames(style: 'long' | 'short' | 'narrow'): string[] {\n    const format = style === 'long' ? 'dddd' : style === 'short' ? ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (setLocale, locale) in components/table/src/testing/table.spec.ts"
+  },
+  {
+   "file": "docs/date-adapter.zh-CN.md",
+   "line": 260,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\nimport { provideNzDateAdapter } from 'ng-zorro-antd/core/time';\nimport { DayjsDateAdapter } from './dayjs-date-adapter';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzDateAdapter(DayjsDateAdapter, { locale: 'zh-cn', firstDayOfWeek: 1 })]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateAdapter, angular) in components/date-picker/lib/lib-packer.spec.ts"
+  },
+  {
+   "file": "docs/faq.en-US.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ng-zorro-antd follow the design spec of Ant Design, which could customize theme by less.   support using both   and   in the same project, they could work together.",
+   "canon": "capability:using both",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/getting-started.en-US.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "$ npm install ng-zorro-antd --save\n# Or if you use yarn\n$ yarn add ng-zorro-antd",
+   "cmd": "npm install ng-zorro-antd (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/getting-started.en-US.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"styles\": [\"node_modules/ng-zorro-antd/ng-zorro-antd.min.css\"]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/getting-started.en-US.md",
+   "line": 136,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { Component } from '@angular/core';\nimport { NzButtonModule } from 'ng-zorro-antd/button';\n\n@Component({\n  imports: [NzButtonModule]\n})\nexport class AppComponent {}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/getting-started.zh-CN.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "$ npm install ng-zorro-antd --save",
+   "cmd": "npm install ng-zorro-antd (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/global-config.en-US.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfig, provideNzConfig } from 'ng-zorro-antd/core/config';\n\nconst ngZorroConfig: NzConfig = {\n  message: { nzTop: 120 },\n  notification: { nzTop: 240 }\n};\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzConfig(ngZorroConfig)]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzConfig) in components/float-button/float-button-top.component.spec.ts"
+  },
+  {
+   "file": "docs/global-config.en-US.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfigService } from 'ng-zorro-antd/core/config';\n\nexport class AppComponent implements OnInit {\n  private nzConfigService = inject(NzConfigService);\n\n  @ViewChild('nzIndicatorTpl', { static: true })\n  nzIndicator!: TemplateRef<void>;\n\n  ngOnInit(): void {\n    this.nzConfigService.set('spin', { nzIndicator: this.nzIndicator });\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (ViewChild, ngOnInit) in components/tree-view/checkbox.spec.ts"
+  },
+  {
+   "file": "docs/global-config.en-US.md",
+   "line": 147,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfigService } from 'ng-zorro-antd/core/config';\n\n@Component({})\nexport class ChangeZorroConfigComponent {\n  private nzConfigService = inject(NzConfigService);\n\n  onChangeConfig() {\n    this.nzConfigService.set('button', { nzSize: 'large' });\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (inject) in components/splitter/splitter.spec.ts"
+  },
+  {
+   "file": "docs/global-config.en-US.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We add a **global configuration** support to many components. You can define the default behavior of these components through the global configuration, which reduces redundant codes that must be written in the templates (makes your codes concise). Moreover, it supports altering the global configurat",
+   "canon": "capability:altering the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/global-config.zh-CN.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { NzConfig, provideNzConfig } from 'ng-zorro-antd/core/config';\n\nconst ngZorroConfig: NzConfig = {\n  // \u6ce8\u610f\u7ec4\u4ef6\u540d\u79f0\u6ca1\u6709 nz \u524d\u7f00\n  message: { nzTop: 120 },\n  notification: { nzTop: 240 }\n};\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzConfig(ngZorroConfig)]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzConfig) in components/float-button/float-button-top.component.spec.ts"
+  },
+  {
+   "file": "docs/i18n.en-US.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "/** config angular i18n **/\nimport { registerLocaleData } from '@angular/common';\nimport en from '@angular/common/locales/en';\nregisterLocaleData(en);\n\n/** config ng-zorro-antd i18n **/\nimport { provideNzI18n, en_US } from 'ng-zorro-antd/i18n';\n\n/** set the default i18n config **/\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzI18n(en_US)\n  ]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (registerLocaleData, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/i18n.en-US.md",
+   "line": 36,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "/** import all locales data **/\nimport { LOCALE_ID } from '@angular/core';\nimport { registerLocaleData } from '@angular/common';\nimport en from '@angular/common/locales/en';\nimport zh from '@angular/common/locales/zh';\nregisterLocaleData(en);\nregisterLocaleData(zh);\n\n/** config ng-zorro-antd i18n **/\nimport { en_US, provideNzI18n, fr_FR } from 'ng-zorro-antd/i18n';\n\n/** switch ng-zorro-antd locales via LOCALE_ID **/\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzI18n(() => (inject(LOCALE_ID) === 'fr' ? fr_FR : en_US))\n  ]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (registerLocaleData, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/i18n.en-US.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { en_US, NzI18nService } from 'ng-zorro-antd/i18n';\n\nclass DemoComponent {\n  private i18n = inject(NzI18nService);\n\n  switchLanguage() {\n    this.i18n.setLocale(en_US);\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (inject, setLocale) in components/table/src/testing/table.spec.ts"
+  },
+  {
+   "file": "docs/i18n.en-US.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { en_US, provideNzI18n } from 'ng-zorro-antd/i18n';\n\nconst customLanguagePack = {\n  en_US,\n  ...{\n    Pagination: {\n      items_per_page: 'per page'\n    }\n  }\n};\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzI18n(customLanguagePack)]\n};",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "docs/i18n.zh-CN.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "/** \u5bfc\u5165\u9700\u8981\u4f7f\u7528\u7684 Angular \u8bed\u8a00\u5305 **/\nimport { registerLocaleData } from '@angular/common';\nimport en from '@angular/common/locales/en';\nregisterLocaleData(en);\n\n/** \u914d\u7f6e ng-zorro-antd \u56fd\u9645\u5316 **/\nimport { provideNzI18n, en_US } from 'ng-zorro-antd/i18n';\n\n/** \u9759\u6001\u914d\u7f6e **/\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzI18n(en_US)\n  ]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (registerLocaleData, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/i18n.zh-CN.md",
+   "line": 35,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "/** \u5bfc\u5165\u9700\u8981\u4f7f\u7528\u7684\u8bed\u8a00\u5305 **/\nimport { LOCALE_ID } from '@angular/core';\nimport { registerLocaleData } from '@angular/common';\nimport en from '@angular/common/locales/en';\nimport zh from '@angular/common/locales/zh';\nregisterLocaleData(en);\nregisterLocaleData(zh);\n\n/** \u914d\u7f6e ng-zorro-antd \u56fd\u9645\u5316 **/\nimport { en_US, provideNzI18n, zh_CN } from 'ng-zorro-antd/i18n';\n\n/** \u6839\u636e LOCALE_ID \u81ea\u52a8\u5207\u6362 ng-zorro-antd \u8bed\u8a00 **/\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    // ...\n    provideNzI18n(() => (inject(LOCALE_ID) === 'zh' ? zh_CN : en_US))\n  ]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (registerLocaleData, angular) in components/vitest-setup.ts"
+  },
+  {
+   "file": "docs/i18n.zh-CN.md",
+   "line": 60,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { en_US, NzI18nService } from 'ng-zorro-antd/i18n';\n\nclass SomeComponent {\n  private i18n = inject(NzI18nService);\n\n  switchLanguage() {\n    this.i18n.setLocale(en_US);\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (inject, setLocale) in components/table/src/testing/table.spec.ts"
+  },
+  {
+   "file": "docs/llms.en-US.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We support LLMs.txt files for making the NG-ZORRO documentation available to large language models (LLMs). This feature helps AI tools better understand our component library, its APIs, and usage patterns.",
+   "canon": "capability:llms.txt files",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/migration-v22.en-US.md",
+   "line": 38,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { ApplicationConfig } from '@angular/core';\nimport { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNzDateFnsAdapter()]\n};",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (provideNzDateFnsAdapter, angular) in components/vitest-setup.ts"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 9200,
+ "size_kb": 31698,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 3532,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

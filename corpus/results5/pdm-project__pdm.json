@@ -1,0 +1,2711 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "pdm-project/pdm",
+  "n_docs": 25,
+  "n_units": 264,
+  "E1": 0,
+  "E2": 148,
+  "E3": 113,
+  "U": 3,
+  "checkable": 261,
+  "met": 148,
+  "met_share_of_checkable": 0.567,
+  "uncheckable_share": 0.0114,
+  "by_type": {
+   "CLI": {
+    "E2": 115
+   },
+   "CAPABILITY": {
+    "E3": 23,
+    "E2": 16
+   },
+   "COMPAT": {
+    "E2": 3,
+    "E3": 4
+   },
+   "USAGE": {
+    "E2": 2
+   },
+   "CONFIG": {
+    "E3": 84,
+    "E2": 12
+   },
+   "INSTALL": {
+    "E3": 2
+   },
+   "SECURITY_EVAL": {
+    "U": 2
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 108,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm new my-project",
+   "cmd": "pdm new my-project",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 116,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm install",
+   "cmd": "pdm install",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 124,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add requests flask",
+   "cmd": "pdm add requests flask",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM can manage virtual environments (venvs) in both project and centralized locations, similar to Pipenv. It reads project metadata from a standardized   file and supports lockfiles. Users can add additional functionality through plugins, which can be shared by uploading them as distributions.",
+   "canon": "capability:lockfiles. users",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "PDM requires python version 3.10 or higher. Alternatively, you can download the standalone binary from the release assets.",
+   "canon": "compat:python3.10",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "PDM requires python version 3.10 or higher. Alternatively, you can download the standalone binary from the release assets.",
+   "canon": "compat:python version3.10",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 28,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Install development dependencies\npdm install",
+   "cmd": "pdm install",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 34,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Run all tests\npdm run test\n\n# Run tests in parallel\npdm run test -n auto",
+   "cmd": "pdm run test",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm run test -n auto -m \"not integration\"",
+   "cmd": "pdm run test -n auto -m \"not integration\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Run linting (ruff-format + codespell + mypy)\npdm run lint",
+   "cmd": "pdm run lint",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Serve documentation locally\npdm run doc",
+   "cmd": "pdm run doc",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 102,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Add a new dependency to default group\npdm add <package_name>\n\n# Update all dependencies\npdm update\n\n# Remove a dependency\npdm remove <package_name>\n\n# Add a new dependency to given group\npdm add <package_name> --group <group_name>",
+   "cmd": "pdm add <package_name>",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM (Python Dependency Manager) is a modern Python package and dependency manager that supports the latest PEP standards (PEP 517, PEP 621). It provides fast dependency resolution, flexible plugin system, and centralized cache management similar to pnpm.",
+   "canon": "capability:latest pep",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM (Python Dependency Manager) is a modern Python package and dependency manager that supports the latest PEP standards (PEP 517, PEP 621). It provides fast dependency resolution, flexible plugin system, and centralized cache management similar to pnpm.",
+   "canon": "capability:fast dependency",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "SECURITY.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Otherwise, if the reported issue is not accepted as a vulnerability, we will provide a detailed explanation as to why we believe it does not pose a risk to our systems or users.",
+   "canon": "capability:detailed explanation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pdm.cli.commands.base import BaseCommand\n\n\nclass HelloCommand(BaseCommand):\n    \"\"\"Say hello to the specified person.\n    If none is given, will read from \"hello.name\" config.\n    \"\"\"\n\n    def add_arguments(self, parser):\n        parser.add_argument(\"-n\", \"--name\", help=\"the person's name to whom you greet\")\n\n    def handle(self, project, options):\n        if not options.name:\n            name = project.config[\"hello.name\"]\n        else:\n            name = options.name\n        print(f\"Hello, {name}\")",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (HelloCommand, add_arguments) in tests/test_plugin.py"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "from pdm.project.config import ConfigItem\n\n\ndef hello_plugin(core):\n    core.register_command(HelloCommand, \"hello\")\n    core.add_config(\"hello.name\", ConfigItem(\"The person's name\", \"John\"))",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (register_command, add_config) in tests/test_plugin.py"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 129,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm]\nplugins = [\n    \"-e file:///${PROJECT_ROOT}\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 138,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm install --plugins",
+   "cmd": "pdm install --plugins",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 176,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# pyproject.toml\n\n[project.entry-points.pdm]\nhello = \"my_plugin:hello_plugin\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 202,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm self add pdm-hello",
+   "cmd": "pdm self add pdm-hello",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 208,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm hello Jack\nHello, Jack",
+   "cmd": "pdm hello Jack",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 223,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# pyproject.toml\n[tool.pdm]\nplugins = [\n    \"pdm-packer\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# pyproject.toml\n[tool.pdm]\nplugins = [\n    \"-e file:///${PROJECT_ROOT}/plugins/my_plugin\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Besides, PDM's subcommand has two default options:   to change the verbosity level and   to enable global project.",
+   "canon": "capability:global project.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM also provides some signals you can listen to.",
+   "canon": "capability:some signals",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM exposes some pytest fixtures as a plugin in the   module.",
+   "canon": "capability:some pytest",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/dev/write.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For convenience, PDM provides a   command group to manage plugins.",
+   "canon": "capability:command group",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 130,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "    brew install pdm",
+   "cmd": "brew install pdm (brew)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "    pip install --user pdm",
+   "cmd": "pip install --user pdm (pypi)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 215,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm self update",
+   "cmd": "pdm self update",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 247,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    pdm completion bash > /etc/bash_completion.d/pdm.bash-completion # Requires root (sudo). For an alternative, see next\n    pdm completion bash > ~/.bash_completion # Does not require root (sudo). Installed only for your user account",
+   "cmd": "pdm completion bash > /etc/bash_completion.d/pdm.bash-completion # Requires root (sudo). For an alternative, see next",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 254,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    # Make sure ~/.zfunc is added to fpath, before compinit.\n    pdm completion zsh > ~/.zfunc/_pdm",
+   "cmd": "pdm completion zsh > ~/.zfunc/_pdm",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    pdm completion fish > ~/.config/fish/completions/pdm.fish",
+   "cmd": "pdm completion fish > ~/.config/fish/completions/pdm.fish",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Like Pip, PDM provides an installation script that will install PDM into an isolated environment.",
+   "canon": "capability:installation script",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "(npm-style) dev dependency inside that project. This allows different projects/branches to use different PDM versions.",
+   "canon": "capability:different projects/branches",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM supports generating completion scripts for Bash, Zsh, Fish or Powershell. Here are some common locations for each shell:",
+   "canon": "capability:generating completion",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM offers experimental support for PEP 582 as an opt-in feature, in addition to virtualenv management. Although [the Python Steering Council has rejected PEP 582][rejected], you can still test it out using PDM.",
+   "canon": "capability:experimental support",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [build-system]\n    requires = [\"pdm-backend\"]\n    build-backend = \"pdm.backend\"",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (requires, build-backend)"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [build-system]\n    requires = [\"setuptools\", \"wheel\"]\n    build-backend = \"setuptools.build_meta\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 37,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [build-system]\n    requires = [\"flit_core >=3.2,<4\"]\n    build-backend = \"flit_core.buildapi\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [build-system]\n    requires = [\"hatchling\"]\n    build-backend = \"hatchling.build\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [build-system]\n    requires = [\"maturin>=1.4,<2.0\"]\n    build-backend = \"maturin\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/build.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Apart from the above mentioned backends, you can also use any other backend that supports PEP 621, however, poetry-core is not supported because it does not support reading PEP 621 metadata.",
+   "canon": "capability:reading pep",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "description = \"\"\"\\\n    Lorem ipsum dolor sit amet, consectetur adipiscing elit, \\\n    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. \\\n    Ut enim ad minim veniam, quis nostrud exercitation ullamco \\\n    laboris nisi ut aliquip ex ea commodo consequat.\\\n\"\"\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 32,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    version = \"1.0.0\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 39,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    ...\n    dynamic = [\"version\"]\n\n    [tool.pdm]\n    version = { source = \"file\", path = \"mypackage/__version__.py\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "requires-python = \">=3.9\"\nclassifiers = [\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.9\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    ...\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "license = \"BSD-2-Clause\"\nclassifiers = [\n    \"License :: OSI Approved :: BSD License\",\n    ...\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 96,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\n...\ndependencies = [\n    # Named requirement\n    \"requests\",\n    # Named requirement with version specifier\n    \"flask >= 1.1.0\",\n    # Requirement with environment marker\n    \"pywin32; sys_platform == 'win32'\",\n    # URL requirement\n    \"pip @ git+https://github.com/pypa/pip.git@20.3.1\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project.optional-dependencies]\nsocks = [ 'PySocks >= 1.5.6, != 1.5.7, < 2' ]\ntests = [\n  'ddt >= 1.2.2, < 2',\n  'pytest < 6',\n  'mock >= 1.0.1, < 4; python_version < \"3.4\"',\n]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (socks, tests)"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm install -G socks",
+   "cmd": "pdm install -G socks",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    dependencies = [\"flask @ https://${USERNAME}:${PASSWORD}/artifacts.io/Flask-1.1.2.tar.gz\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    dependencies = [\"flask @ https://{env:USERNAME}:{env:PASSWORD}/artifacts.io/Flask-1.1.2.tar.gz\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 165,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    dependencies = [\"my-package @ file:///${PROJECT_ROOT}/my-package\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 172,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [project]\n    dependencies = [\"my-package @ {root:uri}/my-package\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [tool.hatch.metadata]\n    allow-direct-references = true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 191,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project.scripts]\nmycli = \"mycli.__main__:main\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 208,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project.entry-points.pytest11]\nmyplugin = \"mypackage.plugin:pytest_plugin\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/reference/pep621.md",
+   "line": 215,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project.entry-points.\"flake8.extension\"]\nmyplugin = \"mypackage.plugin:flake8_plugin\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tox]\nenv_list = py{36,37,38},lint\n\n[testenv]\nsetenv =\n    PDM_IGNORE_SAVED_PYTHON=\"1\"\ndeps = pdm\ncommands =\n    pdm install --dev\n    pytest tests\n\n[testenv:lint]\ndeps = pdm\ncommands =\n    pdm install -G lint\n    flake8 src/",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (env_list, setenv)"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 45,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add --dev tox-pdm",
+   "cmd": "pdm add --dev tox-pdm",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 51,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tox]\nenv_list = py{36,37,38},lint\n\n[testenv]\ngroups = dev\ncommands =\n    pytest tests\n\n[testenv:lint]\ngroups = lint\ncommands =\n    flake8 src/",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 115,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "Testing:\n  runs-on: ${{ matrix.os }}\n  strategy:\n    matrix:\n      python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']\n      os: [ubuntu-latest, macOS-latest, windows-latest]\n\n  steps:\n    - uses: actions/checkout@v4\n    - name: Set up PDM\n      uses: pdm-project/setup-pdm@v4\n      with:\n        python-version: ${{ matrix.python-version }}\n\n    - name: Install dependencies\n      run: |\n        pdm sync -d -G testing\n    - name: Run Tests\n      run: |\n        pdm run -v pytest tests",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (Testing, strategy)"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "test:\n  image: python:3.12\n  variables:\n    PDM_CACHE_DIR: \"$CI_PROJECT_DIR/.cache/pdm\"\n    PDM_CHECK_UPDATE: \"false\"\n  cache:\n    key:\n      files:\n        - pdm.lock\n    paths:\n      - .cache/pdm\n  before_script:\n    - pip install pdm\n  script:\n    - pdm install --check -G testing\n    - pdm run pytest tests",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (variables, PDM_CACHE_DIR)"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[dependency-groups]\ndev = [\n    \"-e file:///${PROJECT_ROOT}/packages/foo-core\",\n    \"-e file:///${PROJECT_ROOT}/packages/foo-cli\",\n    \"-e file:///${PROJECT_ROOT}/packages/foo-app\",\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 239,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\ndependencies = [\"foo-core\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 263,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# export python requirements\n- repo: https://github.com/pdm-project/pdm\n  rev: 2.x.y # a PDM release exposing the hook\n  hooks:\n    - id: pdm-export\n      # command arguments, e.g.:\n      args: ['-o', 'requirements.txt', '--without-hashes']\n      files: ^pdm.lock$",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 278,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "- repo: https://github.com/pdm-project/pdm\n  rev: 2.x.y # a PDM release exposing the hook\n  hooks:\n    - id: pdm-lock-check",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 289,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "- repo: https://github.com/pdm-project/pdm\n  rev: 2.x.y # a PDM release exposing the hook\n  hooks:\n    - id: pdm-sync\n      additional_dependencies:\n        - keyring",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/advanced.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  is a powerful framework for managing git hooks in a centralized fashion. PDM already uses   hooks for its internal QA checks. PDM exposes also several hooks that can be run locally or in CI pipelines.",
+   "canon": "capability:also several",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config",
+   "cmd": "pdm config",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 14,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config pypi.url",
+   "cmd": "pdm config pypi.url",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 20,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config pypi.url \"https://test.pypi.org/simple\"",
+   "cmd": "pdm config pypi.url \"https://test.pypi.org/simple\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config --local pypi.url \"https://test.pypi.org/simple\"",
+   "cmd": "pdm config --local pypi.url \"https://test.pypi.org/simple\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config python.providers rye   # Rye source only\npdm config python.providers pyenv,asdf  # pyenv and asdf",
+   "cmd": "pdm config python.providers rye   # Rye source only",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nallow-prereleases = true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[tool.pdm.source]]\nname = \"private\"\nurl = \"https://private.pypi.org/simple\"\nverify_ssl = true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config pypi.extra.url \"https://extra.pypi.org/simple\"",
+   "cmd": "pdm config pypi.extra.url \"https://extra.pypi.org/simple\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 121,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [[tool.pdm.source]]\n    name = \"local\"\n    url = \"file:///${PROJECT_ROOT}/packages\"\n    type = \"find_links\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 139,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    [[tool.pdm.source]]\n    url = \"https://private.pypi.org/simple\"\n    verify_ssl = true\n    name = \"pypi\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 157,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nrespect-source-order = true\n\n[[tool.pdm.source]]\nname = \"private\"\nurl = \"https://private.pypi.org/simple\"\n\n[[tool.pdm.source]]\nname = \"pypi\"\nurl = \"https://pypi.org/simple\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 176,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[tool.pdm.source]]\nname = \"private\"\nurl = \"https://private.pypi.org/simple\"\ninclude_packages = [\"foo\", \"foo-*\"]\nexclude_packages = [\"bar-*\"]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (include_packages, exclude_packages)"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 198,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[pypi.private]\nurl = \"https://${PRIVATE_PYPI_USERNAME}:${PRIVATE_PYPI_PASSWORD}@private.pypi.org/simple\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 205,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[tool.pdm.source]]\nname = \"private\"\ninclude_packages = [\"my-company-*\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 217,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config pypi.ca_certs /path/to/ca_bundle.pem\npdm config repository.pypi.ca_certs /path/to/ca_bundle.pem",
+   "cmd": "pdm config pypi.ca_certs /path/to/ca_bundle.pem",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm self add truststore",
+   "cmd": "pdm self add truststore",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 244,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[tool.pdm.source]]\nname = \"private\"\nurl = \"https://private.pypi.org/simple\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 252,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config pypi.private.url \"https://private.pypi.org/simple\"\npdm config pypi.private.username \"foo\"\npdm config pypi.private.password \"bar\"",
+   "cmd": "pdm config pypi.private.url \"https://private.pypi.org/simple\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 268,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config install.cache on",
+   "cmd": "pdm config install.cache on",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 290,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[repository.pypi]\nusername = \"frostming\"\npassword = \"<secret>\"\n\n[repository.company]\nurl = \"https://pypi.company.org/legacy/\"\nusername = \"frostming\"\npassword = \"<secret>\"\nca_certs = \"/path/to/custom-cacerts.pem\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 325,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config repository.pypi.username \"__token__\"\npdm config repository.pypi.password \"my-pypi-token\"\n\npdm config repository.company.url \"https://pypi.company.org/legacy/\"\npdm config repository.company.ca_certs \"/path/to/custom-cacerts.pem\"",
+   "cmd": "pdm config repository.pypi.username \"__token__\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 339,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm self add keyring",
+   "cmd": "pdm self add keyring",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 355,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[tool.pdm.source]]\nname = \"NameOfFeed\"\nurl = \"https://pkgs.dev.azure.com/[org name]/_packaging/[feed name]/pypi/simple/\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 368,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nexcludes = [\"requests\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 385,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.options]\nadd = [\"--no-isolation\", \"--no-self\"]\ninstall = [\"--no-self\"]\nlock = [\"--platform=linux\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 413,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm]\nignore_package_warnings = [\"scipy\", \"tensorflow-*\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Besides, it is possible to use the system trust store, instead of the bundled certifi certificates for verifying HTTPS certificates. This approach will typically support corporate proxy certificates without additional configuration.",
+   "canon": "capability:corporate proxy",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/config.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "If a project defines a named upload repository, its URL must match the global URL for PDM to use global credentials, name-based keyring entries, environment credentials, or trusted publishing via OIDC. For a project-only repository, specify the upload URL directly with   or   to use environment cred",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 12,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add requests   # add requests\npdm add requests==2.25.1   # add requests with version constraint\npdm add requests[socks]   # add requests with extra dependency\npdm add \"flask>=1.0\" flask-sqlalchemy   # add multiple dependencies with different specifiers",
+   "cmd": "pdm add requests   # add requests",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 24,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nname = \"foo\"\nversion = \"0.1.0\"\n\n[project.optional-dependencies]\nsocks = [\"pysocks\"]\njwt = [\"pyjwt\"]\nall = [\"foo[socks,jwt]\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 41,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add ./sub-package\npdm add ./first-1.0.0-py2.py3-none-any.whl",
+   "cmd": "pdm add ./sub-package",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\ndependencies = [\n    \"sub-package @ file:///${PROJECT_ROOT}/sub-package\",\n    \"first @ file:///${PROJECT_ROOT}/first-1.0.0-py2.py3-none-any.whl\",\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Install gzipped package from a plain URL\npdm add \"https://github.com/numpy/numpy/releases/download/v1.20.0/numpy-1.20.0.tar.gz\"\n# Install wheel from a plain URL\npdm add \"https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.5.0/en_core_web_trf-3.5.0-py3-none-any.whl\"",
+   "cmd": "pdm add \"https://github.com/numpy/numpy/releases/download/v1.20.0/numpy-1.20.0.tar.gz\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Install pip repo on tag `22.0`\npdm add \"git+https://github.com/pypa/pip.git@22.0\"\n# Provide credentials in the URL\npdm add \"git+https://username:password@github.com/username/private-repo.git@master\"\n# Give a name to the dependency\npdm add \"pip @ git+https://github.com/pypa/pip.git@22.0\"\n# Or use the #egg fragment\npdm add \"git+https://github.com/pypa/pip.git@22.0#egg=pip\"\n# Install from a subdirectory\npdm add \"git+https://github.com/owner/repo.git@master#egg=pkg&subdirectory=subpackage\"",
+   "cmd": "pdm add \"git+https://github.com/pypa/pip.git@22.0\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 108,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add \"wheel @ git+ssh://git@github.com/pypa/wheel.git@main\"",
+   "cmd": "pdm add \"wheel @ git+ssh://git@github.com/pypa/wheel.git@main\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 114,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add \"wheel @ git+git@github.com:pypa/wheel.git@main\"",
+   "cmd": "pdm add \"wheel @ git+git@github.com:pypa/wheel.git@main\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 122,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\ndependencies = [\n  \"mypackage @ git+http://${VCS_USER}:${VCS_PASSWD}@test.git.com/test/mypackage.git@master\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 142,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add -dG test pytest",
+   "cmd": "pdm add -dG test pytest",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[dependency-groups]\ntest = [\"pytest\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 156,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[dependency-groups]\nlint = [\n    \"flake8\",\n    \"black\"\n]\ntest = [\"pytest\", \"pytest-cov\"]\ndoc = [\"mkdocs\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 178,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# A relative path to the directory\npdm add -e ./sub-package --dev\n# A file URL to a local directory\npdm add -e file:///path/to/sub-package --dev\n# A VCS URL\npdm add -e git+https://github.com/pallets/click.git@main#egg=click --dev",
+   "cmd": "pdm add -e ./sub-package --dev",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 206,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm update",
+   "cmd": "pdm update",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 212,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm update requests",
+   "cmd": "pdm update requests",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm update -G security -G http",
+   "cmd": "pdm update -G security -G http",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 224,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm update -G \"security,http\"",
+   "cmd": "pdm update -G \"security,http\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 230,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm update -G security cryptography",
+   "cmd": "pdm update -G security cryptography",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 238,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Update all default + dev-dependencies\npdm update -d\n# Update a package in the specified group of dev-dependencies\npdm update -dG test pytest",
+   "cmd": "pdm update -d",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Remove requests from the default dependencies\npdm remove requests\n# Remove h11 from the 'web' group of optional-dependencies\npdm remove -G web h11\n# Remove pytest-cov from the `test` group of dependency-groups\npdm remove -dG test pytest-cov",
+   "cmd": "pdm remove requests",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 281,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm outdated",
+   "cmd": "pdm outdated",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 287,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm outdated requests* flask*",
+   "cmd": "pdm outdated requests* flask*",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 295,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]  # This is production dependencies\ndependencies = [\"requests\"]\n\n[project.optional-dependencies]  # This is optional dependencies\nextra1 = [\"flask\"]\nextra2 = [\"django\"]\n\n[dependency-groups]  # This is dev dependencies\ndev1 = [\"pytest\"]\ndev2 = [\"mkdocs\"]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (extra1, extra2)"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 342,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution.overrides]\nasgiref = \"3.2.10\"  # exact version\nurllib3 = \">=1.26.2\"  # version range\npytz = \"https://mypypi.org/packages/pytz-2020.9-py3-none-any.whl\"  # absolute URL",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 372,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --override constraints.txt",
+   "cmd": "pdm lock --override constraints.txt",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 384,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm list",
+   "cmd": "pdm list",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 393,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm list --include dev\npdm list --exclude test",
+   "cmd": "pdm list --include dev",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 406,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm list --fields name,licenses,version",
+   "cmd": "pdm list --fields name,licenses,version",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 418,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm list --tree\ntempenv 0.0.0\n\u2514\u2500\u2500 click 7.0 [ required: <7.0.0,>=6.7 ]\nblack 19.10b0\n\u251c\u2500\u2500 appdirs 1.4.3 [ required: Any ]\n\u251c\u2500\u2500 attrs 19.3.0 [ required: >=18.1.0 ]\n\u251c\u2500\u2500 click 7.0 [ required: >=6.5 ]\n\u251c\u2500\u2500 pathspec 0.7.0 [ required: <1,>=0.6 ]\n\u251c\u2500\u2500 regex 2020.2.20 [ required: Any ]\n\u251c\u2500\u2500 toml 0.10.0 [ required: >=0.9.4 ]\n\u2514\u2500\u2500 typed-ast 1.4.1 [ required: >=1.4.0 ]\nbump2version 1.0.0",
+   "cmd": "pdm list --tree",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 439,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm list flask-* requests-*",
+   "cmd": "pdm list flask-* requests-*",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 449,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm list --tree --reverse certifi\ncertifi 2023.7.22\n\u2514\u2500\u2500 requests 2.31.0 [ requires: >=2017.4.17 ]\n    \u2514\u2500\u2500 cachecontrol[filecache] 0.13.1 [ requires: >=2.16.0 ]",
+   "cmd": "pdm list --tree --reverse certifi",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM also allows extra dependency groups by providing   option, and those dependencies will go to",
+   "canon": "capability:extra dependency",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM also supports downloading and installing packages directly from a web address.",
+   "canon": "capability:downloading and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM also supports defining groups of dependencies that are useful for development,",
+   "canon": "capability:defining groups",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM provides three different behaviors of what version specifier is saved for the dependency,",
+   "canon": "capability:three different",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM also supports reading dependency overrides from a requirements file. The file works similarly to the constraint file in pip( ), and the syntax is the same as the requirements file:",
+   "canon": "capability:reading dependency",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "and it doesn't support build features. The idea is taken from Haskell's stack.",
+   "canon": "capability:build features.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/dependency.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "you can provide the project path via   option.",
+   "canon": "capability:project path",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/hooks.md",
+   "line": 163,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\npre_script = \"\"\npost_script = \"\"\npre_test = \"\"\npost_test = \"\"\ntest = \"\"\npre_composite = \"\"\npost_composite = \"\"\ncomposite = {composite = [\"test\"]}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (pre_script, post_script)"
+  },
+  {
+   "file": "docs/usage/hooks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "It also provides hooks attached to these steps allowing for:",
+   "canon": "capability:hooks attached",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/hooks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To provides full flexibility, PDM allows to skip some hooks and tasks on demand.",
+   "canon": "capability:full flexibility",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nname = \"myproject\"\nrequires-python = \">=3.9\"\ndependencies = [\n    \"numpy<1.25; python_version < '3.9'\",\n    \"numpy>=1.25; python_version >= '3.9'\",\n    \"pywin32; sys_platform == 'win32'\",\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.lock]\ntargets = [\n    { platform = \"windows\" },\n    { platform = \"linux\" },\n    { platform = \"macos\" },\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 83,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Generate a lock file for Linux platform and Python 3.9, write the result to py38-linux.lock\npdm lock --platform=linux --python=\"==3.9.*\" --lockfile=py38-linux.lock",
+   "cmd": "pdm lock --platform=linux --python=\"==3.9.*\" --lockfile=py38-linux.lock",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 90,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm install --lockfile=py38-linux.lock",
+   "cmd": "pdm install --lockfile=py38-linux.lock",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 98,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Generate a lock file for Linux platform and Python 3.9, append the result to pdm.lock\npdm lock --platform=linux --python=\"==3.9.*\" --append",
+   "cmd": "pdm lock --platform=linux --python=\"==3.9.*\" --append",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 111,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nname = \"myproject\"\nrequires-python = \">=3.9\"\ndependencies = [\n    \"numpy<1.25; python_version < '3.10'\",\n    \"numpy>=1.25; python_version >= '3.10'\",\n    \"pandas\"\n]\n\n[project.optional-dependencies]\nwindows = [\"pywin32\"]\nmacos = [\"pyobjc\"]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (windows, macos)"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 128,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --python=\">=3.10\"\npdm lock --python=\"<3.10\" --append\n\npdm lock --platform=windows --python=\">=3.10\" --lockfile=py310-windows.lock --with windows\npdm lock --platform=macos --python=\">=3.10\" --lockfile=py310-macos.lock --with macos",
+   "cmd": "pdm lock --python=\">=3.10\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lock-targets.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM supports specifying one or more environment criteria when generating a lock file. These criteria include:",
+   "canon": "capability:specifying one",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Resolve all declared groups, including docs and development groups.\npdm lock -G:all\n# Install the requested group selection from that lock.\npdm install -G docs",
+   "cmd": "pdm lock -G:all",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nlock_inputs = true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --check",
+   "cmd": "pdm lock --check",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 106,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --check --strict",
+   "cmd": "pdm lock --check --strict",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 112,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --refresh",
+   "cmd": "pdm lock --refresh",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 129,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config lock.format pylock",
+   "cmd": "pdm config lock.format pylock",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.lock]\nformat = \"pylock\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 146,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[[package]]\nname = \"foo\"\nversion = \"1.0\"\nextras = [\"bar\", \"qux\"]\ndependencies = [\n    \"foo==1.0\",\n    'bar-dep; extra == \"bar\"',\n    'qux-dep; extra == \"qux\" and python_version >= \"3.10\"',\n    'shared>=1.0; extra == \"bar\"',\n    'shared>=2.0; extra == \"qux\"',\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm install --lockfile my-lockfile.lock",
+   "cmd": "pdm install --lockfile my-lockfile.lock",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nrequires-python = \">=3.7\"\ndependencies = [\"werkzeug\"]\n\n[dependency-groups]\ndev = [\"werkzeug @ file:///${PROJECT_ROOT}/dev/werkzeug\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 191,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Lock default + dev, write to pdm.lock\n# with the local copy of werkzeug pinned.\npdm lock\n# Lock default, write to pdm.prod.lock\n# with the release version of werkzeug pinned.\npdm lock --prod -L pdm.prod.lock",
+   "cmd": "pdm lock",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 206,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add --frozen-lockfile flask",
+   "cmd": "pdm add --frozen-lockfile flask",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 220,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock -S inherit_metadata,static_urls\npdm lock -S inherit_metadata -S static_urls",
+   "cmd": "pdm lock -S inherit_metadata,static_urls",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 227,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock -S no_static_urls",
+   "cmd": "pdm lock -S no_static_urls",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 239,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --strategy static_urls",
+   "cmd": "pdm lock --strategy static_urls",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 282,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --exclude-newer 2024-01-01\npdm lock --exclude-newer 7d",
+   "cmd": "pdm lock --exclude-newer 2024-01-01",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 289,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config strategy.exclude-newer 7d",
+   "cmd": "pdm config strategy.exclude-newer 7d",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 298,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nexclude-newer = \"7d\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 305,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\nexclude-newer = \"7d\"\n\n[tool.pdm.resolution.exclude-newer-override]\nmypackage = false\nanotherpackage = \"3d\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 318,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm lock --exclude-newer 7d --exclude-newer-override mypackage=false anotherpackage=3d",
+   "cmd": "pdm lock --exclude-newer 7d --exclude-newer-override mypackage=false anotherpackage=3d",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 339,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# No binary for werkzeug will be locked nor used for installation\nPDM_NO_BINARY=werkzeug pdm add flask\n# Only binaries will be locked in the lock file\nPDM_ONLY_BINARY=:all: pdm lock\n# No binaries will be used for installation\nPDM_NO_BINARY=:all: pdm install\n# Prefer binary distributions and even if sdist with higher version is available\nPDM_PREFER_BINARY=flask pdm install",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 353,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.resolution]\n# No binary for werkzeug and flask will be locked nor used for installation\nno-binary = \"werkzeug,flask\"\n# equivalent to\nno-binary = [\"werkzeug\", \"flask\"]\n# Only binaries will be locked in the lock file\nonly-binary = \":all:\"\n# Prefer binary distributions and even if sdist with higher version is available\nprefer-binary = \"flask\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 381,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm django==3.1.4 \"asgiref<3\"\n...\n\ud83d\udd12 Lock failed\nUnable to find a resolution for asgiref because of the following conflicts:\n    asgiref<3 (from project)\n    asgiref<4,>=3.2.10 (from <Candidate django 3.1.4 from https://pypi.org/simple/django/>)\nTo fix this, you could loosen the dependency version constraints in pyproject.toml. If that is not possible, you could also override the resolved version in `[tool.pdm.resolution.overrides]` table.",
+   "cmd": "pdm django==3.1.4 \"asgiref<3\"",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 397,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm export -o requirements.txt",
+   "cmd": "pdm export -o requirements.txt",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 409,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm export -f pylock -o pylock.toml",
+   "cmd": "pdm export -f pylock -o pylock.toml",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To create or overwrite the lock file, run  , and it supports the same update strategies as  . In addition, the   and   commands will also automatically create the   file.",
+   "canon": "capability:same update",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM supports two lock file formats:  (default file name is  ) and  (default file name is  ). The default format is  .",
+   "canon": "capability:two lock",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Added experimental support for the PEP 751 pylock file format. It's a standard lock file format designed to minimize discrepancies among different Python package managers, enhancing interoperability with other tools. It is set to become the default in a future version of PDM. Read the specification ",
+   "canon": "capability:for the",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/lockfile.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The package index must support the   field as specified in [PEP 700]. If the field is not present for",
+   "canon": "capability:the   field",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config python.use_venv False",
+   "cmd": "pdm config python.use_venv False",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    pdm --pep582 >> ~/.bash_profile",
+   "cmd": "pdm --pep582 >> ~/.bash_profile",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"python.autoComplete.extraPaths\": [\"__pypackages__/<major.minor>/lib\"],\n  \"python.analysis.extraPaths\": [\"__pypackages__/<major.minor>/lib\"]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    {\n        \"version\": \"0.2.0\",\n        \"configurations\": [\n            {\n                \"name\": \"pytest\",\n                \"type\": \"python\",\n                \"request\": \"launch\",\n                \"module\": \"pytest\",\n                \"args\": [\"tests\"],\n                \"justMyCode\": false,\n                \"env\": {\"PYTHONPATH\": \"__pypackages__/<major.minor>/lib\"}\n            }\n        ]\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"env\": {\"PYTHONPATH\": \"src:__pypackages__/<major.minor>/lib\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 113,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    {\n        \"exclude\": [\"__pypackages__\"]\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 161,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pyright]\nextraPaths = [\"__pypackages__/<major.minor>/lib/\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/pep582.md",
+   "line": 198,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add --dev --group devel pyright",
+   "cmd": "pdm add --dev --group devel pyright",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm python install 3.9.8",
+   "cmd": "pdm python install 3.9.8",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config python.auto_install false",
+   "cmd": "pdm config python.auto_install false",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm python list",
+   "cmd": "pdm python list",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm python remove 3.9.8",
+   "cmd": "pdm python remove 3.9.8",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm python install 3.13t",
+   "cmd": "pdm python install 3.13t",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 85,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "    pdm config python.install_root ~/.rye/py",
+   "cmd": "pdm config python.install_root ~/.rye/py",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm python install --min",
+   "cmd": "pdm python install --min",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 209,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm info\nPDM version:\n  2.0.0\nPython Interpreter:\n  /opt/homebrew/opt/python@3.9/bin/python3.9 (3.9)\nProject Root:\n  /Users/fming/wkspace/github/test-pdm\nProject Packages:\n  /Users/fming/wkspace/github/test-pdm/__pypackages__/3.9\n\n# Show environment info\n$ pdm info --env\n{\n  \"implementation_name\": \"cpython\",\n  \"implementation_version\": \"3.9.0\",\n  \"os_name\": \"nt\",\n  \"platform_machine\": \"AMD64\",\n  \"platform_release\": \"10\",\n  \"platform_system\": \"Windows\",\n  \"platform_version\": \"10.0.18362\",\n  \"python_full_version\": \"3.9.0\",\n  \"platform_python_implementation\": \"CPython\",\n  \"python_version\": \"3.9\",\n  \"sys_platform\": \"win32\"\n}",
+   "cmd": "pdm info",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM supports installing additional Python interpreters from @indygreg's python-build-standalone",
+   "canon": "capability:installing additional",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Because the dependency's   is  . In other words, the project promises to work on Python 3.9, 3.10, 3.11 (and so on), but the dependency doesn't support Python 3.11 (or any higher). Since PDM creates a cross-platform lockfile that should work on all Python versions within the   range, it can't find a",
+   "canon": "compat:python3.9",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Because the dependency's   is  . In other words, the project promises to work on Python 3.9, 3.10, 3.11 (and so on), but the dependency doesn't support Python 3.11 (or any higher). Since PDM creates a cross-platform lockfile that should work on all Python versions within the   range, it can't find a",
+   "canon": "compat:python3.11",
+   "status": "E2",
+   "evidence": "documented version present in CI matrix"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Although PDM run on Python 3.9 and above, you can still have lower Python versions for your **working project**. But remember, if your project is a library, which needs to be built, published or installed, you make sure the PEP 517 build backend being used supports the lowest Python version you need",
+   "canon": "compat:python3.7",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Although PDM run on Python 3.9 and above, you can still have lower Python versions for your **working project**. But remember, if your project is a library, which needs to be built, published or installed, you make sure the PEP 517 build backend being used supports the lowest Python version you need",
+   "canon": "compat:python3.6",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Although PDM run on Python 3.9 and above, you can still have lower Python versions for your **working project**. But remember, if your project is a library, which needs to be built, published or installed, you make sure the PEP 517 build backend being used supports the lowest Python version you need",
+   "canon": "compat:for python3.6",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Although PDM run on Python 3.9 and above, you can still have lower Python versions for your **working project**. But remember, if your project is a library, which needs to be built, published or installed, you make sure the PEP 517 build backend being used supports the lowest Python version you need",
+   "canon": "capability:lowest python",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/project.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Although PDM run on Python 3.9 and above, you can still have lower Python versions for your **working project**. But remember, if your project is a library, which needs to be built, published or installed, you make sure the PEP 517 build backend being used supports the lowest Python version you need",
+   "canon": "capability:for python",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 5,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm publish",
+   "cmd": "pdm publish",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm publish --repository testpypi\npdm publish --repository https://test.pypi.org/legacy/",
+   "cmd": "pdm publish --repository testpypi",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "on:\n  release:\n    types: [published]\n\njobs:\n  pypi-publish:\n    name: upload release to PyPI\n    runs-on: ubuntu-latest\n    permissions:\n      # This permission is needed for private repositories.\n      contents: read\n      # IMPORTANT: this permission is mandatory for trusted publishing\n      id-token: write\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: pdm-project/setup-pdm@v4\n\n      - name: Publish package distributions to PyPI\n        run: pdm publish",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (release, contents)"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "image: python:3.12-bookworm\nbefore_script:\n  - pip install pdm\n\npublish-package:\n  stage: release\n  environment: production\n  id_tokens:\n    PYPI_ID_TOKEN: # for testpypi: TESTPYPI_ID_TOKEN\n      aud: \"pypi\" # testpypi\n  script:\n    - pdm publish",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (environment, script)"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 71,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm build",
+   "cmd": "pdm build",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/publish.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm publish --no-build",
+   "cmd": "pdm publish --no-build",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm run flask run -p 54321",
+   "cmd": "pdm run flask run -p 54321",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart = \"flask run -p 54321\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 96,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm run start\nFlask server started at http://127.0.0.1:54321",
+   "cmd": "pdm run start",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 103,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm run start -h 0.0.0.0\nFlask server started at http://0.0.0.0:54321",
+   "cmd": "pdm run start -h 0.0.0.0",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 119,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart = {cmd = \"flask run -p 54321\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart = {cmd = [\n    \"flask\",\n    \"run\",\n    # Important comment here about always using port 54321\n    \"-p\", \"54321\"\n]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 142,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nfilter_error = {shell = \"cat error.log|grep CRITICAL > critical.log\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 151,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nfoobar = {call = \"foo_package.bar_module:main\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 158,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nfoobar = {call = \"foo_package.bar_module:main('dev')\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 167,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nlint = \"flake8\"\ntest = \"pytest\"\nall = {composite = [\"lint\", \"test\"]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 182,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nlint = \"flake8\"\ntest = \"pytest\"\nall.composite = [\"lint\", \"test\"]\nall.keep_going = true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nlint = \"flake8\"\ntest = \"pytest\"\nall = {composite = [\"lint mypackage/\", \"test -v tests/\"]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 206,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nmytask.composite = [\n    \"echo 'Hello'\",\n    \"echo 'World'\"\n]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 221,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart.cmd = \"flask run -p 54321\"\nstart.env = {FOO = \"bar\", FLASK_DEBUG = \"1\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 241,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart.cmd = \"flask run -p 54321\"\nstart.env_file = \".env\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 250,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart.cmd = \"flask run -p 54321\"\nstart.env_file.override = \".env\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 282,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nstart.cmd = \"flask run -p 54321\"\nstart.working_dir = \"subdir\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 311,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\n_.env_file = \".env\"\nstart = \"flask run -p 54321\"\nmigrate_db = \"flask db upgrade\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 329,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm run --env FOO=bar --env-file .env.staging --working-dir subdir start",
+   "cmd": "pdm run --env FOO=bar --env-file .env.staging --working-dir subdir start",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 356,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\ncmd = \"echo '--before {args} --after'\"\nshell = {shell = \"echo '--before {args} --after'\"}\ncomposite = {composite = [\"cmd --something\", \"shell {args}\"]}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (shell, composite)"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 365,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm run cmd --user --provided\n--before --user --provided --after\n$ pdm run cmd\n--before --after\n$ pdm run shell --user --provided\n--before --user --provided --after\n$ pdm run shell\n--before --after\n$ pdm run composite --user --provided\ncmd --something\nshell --before --user --provided --after\n$ pdm run composite\ncmd --something\nshell --before --after",
+   "cmd": "pdm run cmd --user --provided",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 384,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\ntest = \"echo '--before {args:--default --value} --after'\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 391,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm run test --user --provided\n--before --user --provided --after\n$ pdm run test\n--before --default --value --after",
+   "cmd": "pdm run test --user --provided",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 416,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\nwhoami = { shell = \"echo `{pdm} -V` was called as '{pdm} -V'\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 423,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm whoami\nPDM, version 0.1.dev2501+g73651b7.d20231115 was called as /usr/bin/python3 -m pdm -V\n\n$ pdm2.8 whoami\nPDM, version 2.8.0 was called as <snip>/venvs/pdm2-8/bin/python -m pdm -V",
+   "cmd": "pdm whoami",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 440,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\ncreate-symlinks = { shell = \"python tools/create_symlinks.py {run_cwd}\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 449,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm run --list\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Name        \u2502 Type  \u2502 Description               \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 test_cmd    \u2502 cmd   \u2502 flask db upgrade          \u2502\n\u2502 test_script \u2502 call  \u2502 call a python function    \u2502\n\u2502 test_shell  \u2502 shell \u2502 shell command             \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+   "cmd": "pdm run --list",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 469,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.scripts]\npre_compress = \"{{ Run BEFORE the `compress` script }}\"\ncompress = \"tar czvf compressed.tar.gz data/\"\npost_compress = \"{{ Run AFTER the `compress` script }}\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 523,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm run --skip pre_task1,task2 my-composite",
+   "cmd": "pdm run --skip pre_task1,task2 my-composite",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In contrast,   defines some tasks to be run in your project. It works for projects regardless of whether the   is   or  . The tasks are primarily for development and testing purposes and support more types and settings, as will be shown later., you can regard it as a replacement for  . It doesn't re",
+   "canon": "capability:more types",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "different repos. To make your scripts more robust you can use   to use the PDM entrypoint",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/usage/scripts.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Like  , PDM also supports tasks composition by pre and post scripts, pre script will be run before the given task and post script will be run after.",
+   "canon": "capability:tasks composition",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/template.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm init --cookiecutter gh:cjolowicz/cookiecutter-hypermodern-python\n# or\npdm init --copier gh:pawamoy/copier-pdm --UNSAFE",
+   "cmd": "pdm init --cookiecutter gh:cjolowicz/cookiecutter-hypermodern-python",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/template.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  command also supports the same template argument. The project will be initialized at the current directory, existing files with the same name will be overwritten.",
+   "canon": "capability:same template",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/template.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Therefore, we don't support name replacement if the import name isn't derived from the project name.",
+   "canon": "capability:name replacement",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/uv.md",
+   "line": 8,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config use_uv true",
+   "cmd": "pdm config use_uv true",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/uv.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm config python.install_root $(uv python dir --color never)",
+   "cmd": "pdm config python.install_root $(uv python dir --color never)",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/uv.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "PDM has experimental support for uv as the resolver and installer. To enable it:",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/usage/uv.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "uv also supports installing Python interpreters. To avoid overhead, you can configure PDM to reuse the Python installations of uv by:",
+   "canon": "capability:installing python",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Create a virtualenv based on 3.9 interpreter\npdm venv create 3.9\n# Assign a different name other than the version string\npdm venv create --name for-test 3.9\n# Use venv as the backend to create, support 3 backends: virtualenv(default), venv, conda\npdm venv create --with venv 3.10",
+   "cmd": "pdm venv create 3.9",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm use -f /path/to/venv",
+   "cmd": "pdm use -f /path/to/venv",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm venv list\nVirtualenvs created with this project:\n\n-  3.8.6: C:\\Users\\Frost Ming\\AppData\\Local\\pdm\\pdm\\venvs\\test-project-8Sgn_62n-3.8.6\n-  for-test: C:\\Users\\Frost Ming\\AppData\\Local\\pdm\\pdm\\venvs\\test-project-8Sgn_62n-for-test\n-  3.9.1: C:\\Users\\Frost Ming\\AppData\\Local\\pdm\\pdm\\venvs\\test-project-8Sgn_62n-3.9.1",
+   "cmd": "pdm venv list",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 76,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm venv --path for-test\npdm venv --python for-test",
+   "cmd": "pdm venv --path for-test",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 83,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "$ pdm venv remove for-test\nVirtualenvs created with this project:\nWill remove: C:\\Users\\Frost Ming\\AppData\\Local\\pdm\\pdm\\venvs\\test-project-8Sgn_62n-for-test, continue? [y/N]:y\nRemoved C:\\Users\\Frost Ming\\AppData\\Local\\pdm\\pdm\\venvs\\test-project-8Sgn_62n-for-test",
+   "cmd": "pdm venv remove for-test",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 182,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Run a script\npdm run --venv test test\n# Install packages\npdm sync --venv test\n# List the packages installed\npdm list --venv test\n# List the outdated packages\npdm outdated --venv test",
+   "cmd": "pdm run --venv test test",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 199,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Switch to a virtualenv named test\n$ pdm use --venv test\n# Switch to the in-project venv located at $PROJECT_ROOT/.venv\n$ pdm use --venv in-project",
+   "cmd": "pdm use --venv test",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Install pip in the virtual environment\npdm run python -m ensurepip\n# Install arbitrary dependencies\n# These dependencies are not checked for conflicts against lockfile dependencies!\npdm run python -m pip install coverage",
+   "cmd": "pdm run python -m ensurepip",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm venv create --with-pip 3.9",
+   "cmd": "pdm venv create --with-pip 3.9",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You can choose the backend used by PDM to create a virtualenv. Currently it supports three backends:",
+   "canon": "capability:three backends",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/venv.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "PDM doesn't provide a   command because many fancy shell functions may not work perfectly in a subshell, which brings a maintenance burden to support all the corner cases. However, you can still gain the ability via the following ways:",
+   "canon": "capability:command because",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.pdm.workspace]\nmembers = [\"packages/foo\", \"packages/bar\", \"tools/*\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 30,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm add packages/foo",
+   "cmd": "pdm add packages/foo",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 39,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm new packages/foo",
+   "cmd": "pdm new packages/foo",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 50,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm remove packages/foo",
+   "cmd": "pdm remove packages/foo",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "pdm remove foo",
+   "cmd": "pdm remove foo",
+   "status": "E2",
+   "evidence": "declared entry point pdm invoked in tests"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[project]\nname = \"foo\"\nversion = \"0.1.0\"\ndependencies = [\"bar\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/usage/workspace.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "[tool.uv.workspace]\nmembers = [\"packages/foo\"]\n\n[tool.uv.sources]\nfoo = { workspace = true }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 8749,
+ "size_kb": 15024,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 407,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

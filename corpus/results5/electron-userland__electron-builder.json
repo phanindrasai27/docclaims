@@ -1,0 +1,2574 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "electron-userland/electron-builder",
+  "n_docs": 40,
+  "n_units": 250,
+  "E1": 0,
+  "E2": 37,
+  "E3": 207,
+  "U": 6,
+  "checkable": 244,
+  "met": 37,
+  "met_share_of_checkable": 0.1516,
+  "uncheckable_share": 0.024,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 171,
+    "E2": 13
+   },
+   "USAGE": {
+    "E2": 2,
+    "E3": 3
+   },
+   "SECURITY_EVAL": {
+    "U": 3
+   },
+   "CLI": {
+    "E3": 19
+   },
+   "COMPAT": {
+    "E3": 8
+   },
+   "CAPABILITY": {
+    "E2": 21,
+    "E3": 5
+   },
+   "STATUS": {
+    "U": 3
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "yarn add electron-builder --dev\n// or npm, pnpm, bun",
+   "cmd": "yarn add electron-builder (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 137,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"build\": {\n      \"appId\": \"your.id\",\n      \"mac\": {\n        \"category\": \"your.app.category.type\"\n      }\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 151,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"scripts\": {\n      \"app:dir\": \"electron-builder --dir\",\n      \"app:dist\": \"electron-builder\"\n    }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// ESM (recommended)\nimport { build, Platform } from \"electron-builder\"\n\nawait build({\n  targets: Platform.MAC.createTarget(),\n  config: {\n    // build options \u2014 see https://www.electron.build/\n  }\n})",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (build, createTarget) in test/src/extrabuildresourcestest.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 182,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// CommonJS \u2014 also works on Node >=22.12.0\nconst { build, Platform } = require(\"electron-builder\")\n\nbuild({ targets: Platform.MAC.createTarget(), config: {} })\n  .then(() => { /* done */ })\n  .catch(console.error)",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (build, createTarget) in test/src/extrabuildresourcestest.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "* vite-electron-builder Secure boilerplate for Electron app based on Vite. Supports multiple frameworks.",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder migrate-schema           # apply changes\nelectron-builder migrate-schema --dry-run # preview only",
+   "cmd": "electron-builder migrate-schema           # apply changes",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "- uses: actions/setup-node@v4\n  with:\n    node-version: '22'",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// CJS \u2014 still works\nconst { build } = require(\"electron-builder\")\n\n// ESM \u2014 now the preferred style\nimport { build } from \"electron-builder\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"electronCompile\": true  // \u2190 remove this line\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "v27 migrates the entire electron-builder package ecosystem to **native ES modules** and requires **Node.js >=22.12.0**. Alongside ESM, this release hard-deletes the deprecated APIs that had accumulated since v22 and reorganizes several configuration properties into clearer groupings.",
+   "canon": "compat:node.js22.12",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "The   API is unchanged and CJS   from the package root continues to work on Node >=22.12 for the build tools; in the app, an unbundled CommonJS main process needs Electron 34.5 or later to   electron-updater 7 (electron-updater 7 is an ES module). Renamed or restructured config keys are rewritten by",
+   "canon": "compat:node22.12",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "The   API is unchanged and CJS   from the package root continues to work on Node >=22.12 for the build tools; in the app, an unbundled CommonJS main process needs Electron 34.5 or later to   electron-updater 7 (electron-updater 7 is an ES module). Renamed or restructured config keys are rewritten by",
+   "canon": "compat:electron34.5",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "> **Toolsets default to  .** In v27 every   property defaults to the **newest published bundle**: an unset property and the literal   both resolve to the latest version for that toolset (  is rejected by the schema;   removes it). The effective defaults moved (v26 defaulted to the legacy bundles) \u2014 ",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 92,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "linux:\n  desktop:\n    entry:\n      Name: My Application\n      Comment: A great application\n      Categories: Office;Productivity\n      Keywords: productivity;tool\n      StartupWMClass: myapp\n    desktopActions:\n      NewWindow:\n        Name: New Window\n        Exec: myapp --new-window",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 113,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "linux:\n  mimeTypes:\n    - application/x-myapp-document",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "publish:\n  provider: github   # or s3, generic, etc.",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 168,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "toolsets:\n  appimage: \"0.0.0\"   # legacy FUSE2 runtime \u2014 only if you need it",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 190,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appImage:\n  compression: zstd   # gzip | zstd | xz (mapped to zstd)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appimage.md",
+   "line": 199,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appImage:\n  license: build/EULA.txt",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  applicationId: \"MyApp\"                       # must be alphanumeric, no spaces\n  identityName: \"MyCompany.MyApp\"              # unique within the Store\n  publisher: \"CN=My Company, O=My Company, C=US\"  # must match certificate Subject\n  publisherDisplayName: \"My Company\"\n  displayName: \"My Application\"               # displayed in Start menu",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  capabilities:\n    - runFullTrust                  # default \u2014 allows unrestricted execution\n    - internetClient               # outbound internet access\n    - privateNetworkClientServer   # local network\n    - webcam                       # camera access\n    - microphone                   # microphone access",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 83,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  backgroundColor: \"#2c2c2c\"    # tile background color (CSS color)\n  showNameOnTiles: false        # show app name on tile (default: false)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  languages:\n    - en-US\n    - de-DE\n    - fr-FR\n    - ja-JP",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  minVersion: \"10.0.17763.0\"       # Windows 10 1809 minimum\n  maxVersionTested: \"10.0.22621.0\" # Windows 11 22H2 tested maximum",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 112,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  addAutoLaunchExtension: false    # Default: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  customManifestPath: build/AppxManifest.xml",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/appx.md",
+   "line": 134,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appx:\n  customExtensionsPath: build/appx-extensions.xml",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Build for a specific architecture\nelectron-builder --mac --x64\nelectron-builder --mac --arm64\nelectron-builder --mac --universal\n\n# Build multiple architectures in sequence\nelectron-builder --win --x64 --arm64\n\n# Build for all configured targets and architectures\nelectron-builder --mac --win --linux",
+   "cmd": "electron-builder --mac --x64",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  target:\n    - target: dmg\n      arch:\n        - x64\n        - arm64\n        - universal\n    - target: zip\n      arch: universal",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac --universal",
+   "cmd": "electron-builder --mac --universal",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 70,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  target:\n    - target: dmg\n      arch: universal",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 83,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  universal:                # v27: universal-build options live under mac.universal\n    mergeASARs: true        # Default: true \u2014 merge the two per-arch ASARs into one\n    singleArchFiles: \"\"     # Glob of files allowed in only one of the two ASARs; unpacked matches are not lipo-merged\n    x64ArchFiles: \"\"        # Glob of single-arch Mach-O files that are identical in both builds",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 95,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  universal:\n    mergeASARs: true\n    singleArchFiles: \"node_modules/canvas/**\"   # only exists in x64",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 104,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  universal:\n    mergeASARs: true\n    x64ArchFiles: \"node_modules/my-module/build/Release/my_module.node\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --win --arm64",
+   "cmd": "electron-builder --win --arm64",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# For Raspberry Pi 4+ and ARM servers\nelectron-builder --linux --arm64\n\n# For older Raspberry Pi (32-bit OS)\nelectron-builder --linux --armv7l",
+   "cmd": "electron-builder --linux --arm64",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 230,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  universal:\n    mergeASARs: true\n    singleArchFiles: \"node_modules/serialport/**/*.node\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/architecture.md",
+   "line": 243,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build:\n    strategy:\n      matrix:\n        include:\n          - os: macos-latest\n            args: --mac --universal\n          - os: windows-latest\n            args: --win --x64 --arm64\n          - os: ubuntu-latest\n            args: --linux --x64\n\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n      - run: npm ci\n      - run: npx electron-builder ${{ matrix.args }} --publish always\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (strategy, matrix)"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 6,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder\n\nBuild\n\nCommands:\n  electron-builder build                           Build                         [default]\n  electron-builder install-app-deps                Install app deps\n  electron-builder node-gyp-rebuild                Rebuild own native code\n  electron-builder publish                         Publish a list of artifacts\n  electron-builder create-self-signed-cert         Create self-signed code signing cert fo\n                                         r Windows apps\n  electron-builder start                           Run application in a development mode u\n                                         sing electron-webpack\n  electron-builder clear-cache                     Clear the electron-builder default cach\n                                         e directory\n  electron-builder create-update-key               Generate an Ed25519 keypair for signing\n                                          auto-update manifests\n  electron-builder sign-update-manifest <files..>  Re-sign edited auto-update manifests (l\n                                         atest*.yml) in place, or verify them\n  electron-builder migrate-schema                  Migrate build config from v26 to v27 fo\n                                         rmat\n  electron-builder verify [dir]                    Verify code signatures, notarization an\n                                         d update-manifest signatures of built a\n                                         rtifacts\n\nBuilding:\n  -m, -o, --mac, --macos       Build for macOS, accepts target list (see https:/\n                               /www.electron.build/mac).                 [array]\n  -l, --linux                  Build for Linux, accepts target list (see https:/\n                               /www.electron.build/linux)                [array]\n  -w, --win, --windows         Build for Windows, accepts target list (see https\n                               ://www.electron.build/win)                [array]\n      --x64                ",
+   "cmd": "electron-builder",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder sign-update-manifest latest.yml latest-mac.yml                       # keys from the config or the environment\nelectron-builder sign-update-manifest latest.yml -c electron-builder.release.yml      # a different config file\nelectron-builder sign-update-manifest latest.yml -c.updateManifest.signingKeyFile=k.pem # override one setting\nelectron-builder sign-update-manifest latest.yml --verify                             # check against updateManifest.publicKey; nothing is written\nelectron-builder sign-update-manifest dist/latest-linux.yml --rehash                  # take sha512 and size from the listed files, then sign",
+   "cmd": "electron-builder sign-update-manifest latest.yml latest-mac.yml                       # keys from the config or the envi",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 107,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder migrate-schema            # apply changes in place\nelectron-builder migrate-schema --dry-run  # preview without writing (alias: -n)",
+   "cmd": "electron-builder migrate-schema            # apply changes in place",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder verify                    # the output directory (directories.output) of the project configuration\nelectron-builder verify path/to/dist       # another directory, e.g. downloaded build artifacts\nelectron-builder verify --allow-unverified # only warn about checks that cannot run on this host",
+   "cmd": "electron-builder verify                    # the output directory (directories.output) of the project configuration",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac --publish never\nelectron-builder verify\nelectron-builder publish -f dist/*.dmg dist/*.zip dist/*.blockmap dist/latest-mac.yml",
+   "cmd": "electron-builder --mac --publish never",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 198,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"build\": {\n  \"win\": {\n    \"target\": [\n      {\n        \"target\": \"nsis\",\n        \"arch\": [\n          \"x64\",\n          \"arm64\"\n        ]\n      }\n    ]\n  },\n  \"mac\": {\n    \"target\": [\n      {\n        \"target\": \"dmg\",\n        \"arch\": [\n          \"universal\"\n        ]\n      }\n    ]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 225,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "win:\n  target:\n    - target: nsis\n      arch:\n        - x64\n        - arm64\nmac:\n  target:\n    - target: dmg\n      arch: universal",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- Rewrites **static** configs ( / / / ) and **programmatic** ones ( / / / : the exported config object and the   of each   call, via an AST codemod that preserves comments and formatting and needs the TypeScript 5 or 6 compiler API, from   5.x/6.x or from   next to TypeScript 7, installed in the pro",
+   "canon": "compat:typescript5",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "website/docs/cli.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- Rewrites **static** configs ( / / / ) and **programmatic** ones ( / / / : the exported config object and the   of each   call, via an AST codemod that preserves comments and formatting and needs the TypeScript 5 or 6 compiler API, from   5.x/6.x or from   next to TypeScript 7, installed in the pro",
+   "canon": "compat:typescript7",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "website/docs/configuration.md",
+   "line": 10,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   \"build\": {\n     \"appId\": \"com.example.app\"\n   }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/configuration.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   appId: \"com.example.app\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/configuration.md",
+   "line": 78,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"electronGet\": {\n      \"mirrorOptions\": { \"mirror\": \"https://npmmirror.com/mirrors/electron/\" }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 35,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"!src/**\"           # exclude source files\n    - \"!tests/**\"         # exclude test directory\n    - \"!**/*.map\"         # exclude source maps\n    - \"out/**\"            # include out directory",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"!src/**\"\n    - \"!*.ts\"\n    - \"!tsconfig*.json\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 63,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - out/**\n    - assets/**\n    - node_modules/**     # production node_modules (already automatic)\n    - package.json        # always included, but can be explicit",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 74,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"!node_modules/**/README*\"\n    - \"!node_modules/**/*.md\"\n    - \"!node_modules/**/*.map\"\n    - \"!**/test/**\"\n    - \"!**/__tests__/**\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - from: out\n      to: .\n      filter:\n        - \"**/*\"\n        - \"!**/*.map\"\n    - from: assets\n      to: assets",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - from: out/main.js\n      to: app.js",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 118,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - from: ../shared/assets\n      to: shared-assets",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 140,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  extraResources:\n    - from: native-binaries/\n      to: bin\n      filter:\n        - \"**/*\"\n    - \"assets/icon.png\"     # string shorthand \u2014 copies to resources/assets/icon.png",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 156,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  extraFiles:\n    - from: config/\n      to: config\n    - \"LICENSE\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 204,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  allowExternalLinks:\n    - ../shared-lib\nlinux:\n  fileOptions:\n    allowExternalLinks: true   # any link, for Linux builds only",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "asar: {}    # ASAR is enabled by default \u2014 pass an object to configure, or set asar: false to disable",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 244,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "asar:\n  unpack:\n    - \"**/*.node\"                   # all native modules\n    - \"resources/ffmpeg\"            # large binary\n    - \"**/**/node_modules/sharp/**\" # specific module",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 256,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "asar:\n  smartUnpack: true    # Default: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 267,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "asar:\n  ordering: build/asar-ordering.txt",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 290,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"!src/**\"\n    - \"!**/*.ts\"\n    - \"!**/*.map\"\nasar:\n  unpack:\n    - \"**/*.node\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 304,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"!src/**\"\n    - \"!videos/**\"      # exclude from ASAR\n  extraResources:\n    - from: videos/\n      to: videos         # place outside ASAR, accessible via process.resourcesPath",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 317,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "directories:\n  app: packages/app   # app directory is not the project root\n\nfileOptions:\n  files:\n    - \"**/*\"\n    - \"!src/**\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 338,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"**/*.obj\"        # keep Wavefront .obj 3D models that are excluded by default",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 347,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - \"**/.github/**\"   # keep the .github directory that is excluded by default",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  allows symlinks that are intended to lead outside the app, the workspace and the package-manager store. It is   by default.",
+   "canon": "capability:symlinks that",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/contents.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- A list of paths, relative to the project directory or absolute, allows a symlink only when the real path of what it points to is inside (the real path of) one of them. A listed path that does not exist fails the build.",
+   "canon": "capability:symlink only",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 25,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  window:\n    x: 130\n    y: 220\n    width: 540\n    height: 380",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  background: build/background.png",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  backgroundColor: \"#2c2c2c\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  contents:\n    - x: 130\n      y: 220\n      type: file\n    - x: 410\n      y: 220\n      type: link\n      path: /Applications",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 88,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  # Badge icon shown in Finder when the DMG is mounted\n  badgeIcon: build/icon.icns\n\n  # Volume icon (what appears as the disk image itself in Finder)\n  icon: build/volume-icon.icns\n\n  # Title shown in the Finder window title bar when mounted\n  title: \"${productName} ${version}\"\n\n  # Icon size inside the DMG window\n  iconSize: 80\n\n  # Font size for icon labels\n  iconTextSize: 12",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 132,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  filesystem: \"HFS+\"   # only for pre-10.13 (High Sierra) compatibility",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  size: \"500m\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 156,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  sign: true   # Default: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 173,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  license: \"build/license.rtf\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 180,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  license:\n    en_US: \"build/license.rtf\"\n    de_DE: \"build/license_de.txt\"\n    fr_FR: \"build/license_fr.txt\"\n    ja_JP: \"build/license_ja.txt\"\n    zh_CN: \"build/license_zh.txt\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 220,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"languageName\": \"English\",\n  \"agree\": \"Accept\",\n  \"disagree\": \"Decline\",\n  \"print\": \"Print\",\n  \"save\": \"Save\",\n  \"message\": \"Please read the license agreement below.\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  background: build/dmg-background.png\n  window:\n    x: 130\n    y: 220\n    width: 540\n    height: 380\n  contents:\n    - x: 130\n      y: 220\n      type: file\n    - x: 410\n      y: 220\n      type: link\n      path: /Applications\n  iconSize: 80\n  iconTextSize: 12\n  title: \"${productName} ${version}\"\n  format: UDZO\n  # Single-language license\n  license: \"build/license.rtf\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/dmg.md",
+   "line": 261,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  background: build/dmg-background.png\n  license:\n    en_US: \"build/license.rtf\"\n    de_DE: \"build/license_de.txt\"\n    fr_FR: \"build/license_fr.txt\"\n  window:\n    width: 540\n    height: 380\n  format: UDZO",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/environment-variables.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "electron-builder detects the release tag and repository from standard CI variables. These are normally **set by your CI provider**, not by you \u2014 the exception is  , which you can set manually (e.g. on GitLab or self-hosted CI) to provide the tag.",
+   "canon": "capability:the tag.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 547,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "version: 1.1.0\nfiles:\n  - url: TestApp Setup 1.1.0.exe\n    sha512: Dj51I0q8aPQ3ioaz9LMqGYujAYRbDNblAQbodDRXAMxmY6hsHqEl3F6SvhfJj5oPhcqdX1ldsgEvfMNXGUXBIw==\n    size: 62021782\nstagingPercentage: 10",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 600,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac --x64 --arm64 --publish always\nelectron-builder --win --x64 --arm64 --publish always",
+   "cmd": "electron-builder --mac --x64 --arm64 --publish always",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 609,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  version: 1.1.0\n  files:\n    - url: MyApp-1.1.0-mac.zip\n      sha512: ...\n      size: 98123456\n    - url: MyApp-1.1.0-arm64-mac.zip\n      sha512: ...\n      size: 94123456",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 622,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "  electron-builder publish -p always -f dist/*.dmg dist/*.zip dist/*.blockmap dist/latest-mac.yml",
+   "cmd": "electron-builder publish -p always -f dist/*.dmg dist/*.zip dist/*.blockmap dist/latest-mac.yml",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 651,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"electronUpdaterCompatibility\": \">=7\",\n  \"blockmap\": \"v3\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 660,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"nsis\": { \"differentialPackage\": \"store-asar\" },\n  \"asar\": { \"contentAlignment\": 512 }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   package offers a different functionality compared to Electron's built-in auto-updater. Here are the differences:",
+   "canon": "capability:different functionality",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "* the feed of an   publish configuration in  :   for a range that includes only electron-updater 7 and later, a   feed on its   for a range that includes earlier versions, which read no   feed (and for an app whose own electron-updater is 7.0.0-alpha.0 to 7.0.0-alpha.4, which read none either);",
+   "canon": "status:alpha",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A channel file ( ) larger than 10 MiB fails the update check with  . Release feeds and provider API responses (such as the GitHub releases feed or a list of releases) are not limited, since their size grows with the release history. To allow larger channel files, set   (in bytes) in the   configurat",
+   "canon": "capability:larger channel",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "1. **The user is an administrator in sudoers.** sudo runs   for the install of the package and the package manager itself for a repair, so the user needs a rule that allows every command, such as the default   on Debian and Ubuntu or   on Fedora. sudoers entries that name only the package manager do",
+   "canon": "capability:every command",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "1. **The user is an administrator in sudoers.** sudo runs   for the install of the package and the package manager itself for a repair, so the user needs a rule that allows every command, such as the default   on Debian and Ubuntu or   on Fedora. sudoers entries that name only the package manager do",
+   "canon": "capability:the install",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/auto-update.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- **Use a channel per architecture**, with   in the   configuration. The builds then write   and   (macOS:   and  ), and each app reads its own. Installed apps built without it still read  . If the app sets  , the value needs the architecture too ( ). With GitHub this works for stable releases only.",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "website/docs/features/build-lifecycle.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder build\n\u2502\n\u251c\u2500 1. Configuration & Validation\n\u2502   \u2514\u2500 Load config, merge platform defaults, resolve output paths\n\u2502\n\u251c\u2500 2. For each Platform \u00d7 Architecture\n\u2502   \u2502\n\u2502   \u251c\u2500 2a. Pre-Pack\n\u2502   \u2502   \u2514\u2500 \ud83e\ude9d beforePack\n\u2502   \u2502\n\u2502   \u251c\u2500 2b. Install / Rebuild Native Deps\n\u2502   \u2502   \u2514\u2500 \ud83e\ude9d beforeBuild\n\u2502   \u2502\n\u2502   \u251c\u2500 2c. Extract Electron Binary \u2192 staging dir\n\u2502   \u2502   \u2514\u2500 \ud83e\ude9d afterExtract\n\u2502   \u2502\n\u2502   \u251c\u2500 2d. Copy App Files\n\u2502   \u2502   \u251c\u2500 Filter via files / file patterns\n\u2502   \u2502   \u251c\u2500 Pack node_modules (honor onNodeModuleFile)\n\u2502   \u2502   \u251c\u2500 Create ASAR archive (if enabled)\n\u2502   \u2502   \u251c\u2500 Copy extraResources\n\u2502   \u2502   \u2514\u2500 Copy extraFiles\n\u2502   \u2502\n\u2502   \u251c\u2500 2e. Post-Pack (before signing)\n\u2502   \u2502   \u2514\u2500 \ud83e\ude9d afterPack\n\u2502   \u2502\n\u2502   \u251c\u2500 2f. Patch the Electron binary (before signing)\n\u2502   \u2502   \u251c\u2500 Embed the ASAR integrity digest (macOS, Electron 41+)\n\u2502   \u2502   \u2514\u2500 Apply Electron Fuses (if configured)\n\u2502   \u2502\n\u2502   \u251c\u2500 2g. Code Sign the .app / .exe\n\u2502   \u2502   \u2514\u2500 \ud83e\ude9d afterSign  (only fires if signing actually ran)\n\u2502   \u2502\n\u2502   \u2514\u2500 2h. Build Distributables \u2014 For each Target\n\u2502       \u251c\u2500 \ud83e\ude9d artifactBuildStarted\n\u2502       \u251c\u2500 [Target-specific build \u2014 see per-target section below]\n\u2502       \u2514\u2500 \ud83e\ude9d artifactBuildCompleted\n\u2502           \u2514\u2500 Publish Manager schedules artifact upload\n\u2502\n\u251c\u2500 3. All Builds Complete\n\u2502   \u2514\u2500 \ud83e\ude9d afterAllArtifactBuild\n\u2502\n\u2514\u2500 4. Publish\n    \u2514\u2500 Upload all queued artifacts to configured providers",
+   "cmd": "electron-builder build",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/features/build-lifecycle.md",
+   "line": 249,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# electron-builder.yml\nmac:\n  sign: ./scripts/custom-sign.js\nwin:\n  sign:\n    type: signtool\n    sign: ./scripts/custom-sign.js\n    publisherName: \"CN=My Company, O=My Company, C=US\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/features/build-lifecycle.md",
+   "line": 422,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# electron-builder.yml\nconcurrency:\n  jobs: 2   # pack up to 2 platform/arch combos simultaneously",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/features/build-lifecycle.md",
+   "line": 446,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "concurrency:\n  jobs: 4   # safe upper bound on most systems",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing-mac.md",
+   "line": 15,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"mac\": {\n    \"sign\": {\n      \"allowedCredentials\": [\"CSC_LINK\"]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing-mac.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "electron-builder handles this for you: when   is   and hardened runtime is enabled, it signs the app **and** its nested binaries with a built-in ad-hoc entitlements file that grants   and  . This applies only to ad-hoc builds \u2014 builds signed with a real identity keep library validation on.",
+   "canon": "sec:hardened",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing-win.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Windows code signing is supported and runs automatically once you configure a signing method \u2014 or simply provide signing credentials through environment variables. electron-builder signs every executable and installer it produces so that Windows SmartScreen and your auto-updater can verify your app'",
+   "canon": "capability:signing credentials",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing-win.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "The   Azure Trusted Signing integration introduced in v27 is a **beta** feature. It is the default path on current toolsets; the legacy PowerShell fallback remains available only when you explicitly pin   below   (see Legacy PowerShell fallback below). Please report issues if you encounter problems.",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing.md",
+   "line": 144,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build-mac:\n    runs-on: macos-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Build and sign\n        run: npx electron-builder --mac\n        env:\n          CSC_LINK: ${{ secrets.CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (runs-on, steps)"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing.md",
+   "line": 165,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build-windows:\n    runs-on: windows-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Build and sign\n        run: npx electron-builder --win\n        env:\n          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}\n          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (runs-on, steps)"
+  },
+  {
+   "file": "website/docs/features/code-signing/code-signing.md",
+   "line": 181,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "forceCodeSigning: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/code-signing/notarization.md",
+   "line": 29,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  sign:\n    hardenedRuntime: true\n    entitlements: build/entitlements.mac.plist\n    entitlementsInherit: build/entitlements.mac.inherit.plist",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/code-signing/notarization.md",
+   "line": 102,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <key>com.apple.security.cs.allow-jit</key>\n  <true/>\n</dict>\n</plist>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/code-signing/notarization.md",
+   "line": 136,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build-mac:\n    runs-on: macos-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Build, sign, and notarize\n        run: npx electron-builder --mac\n        env:\n          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (runs-on, steps)"
+  },
+  {
+   "file": "website/docs/features/code-signing/notarization.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": ":   names a file that does not exist \u2014 a relative path resolves against the directory electron-builder runs in. To provide the key's contents instead of a path, base64-encode the   file (see Option B above).",
+   "canon": "capability:the key",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "website/docs/features/deep-links.md",
+   "line": 7,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "protocols:\n  - name: My App link\n    schemes: [myapp]\nfileAssociations:\n  - ext: myext                      # without the period\n    description: My App document\n    mimeType: application/x-myapp   # needed on Linux",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 16,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "name: Build and Release\n\non:\n  push:\n    branches: [main]\n    tags: ['v*']\n\njobs:\n  build:\n    strategy:\n      matrix:\n        os: [macos-latest, windows-latest, ubuntu-latest]\n\n    runs-on: ${{ matrix.os }}\n\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Build\n        run: npx electron-builder --publish never\n        env:\n          # macOS signing\n          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}\n          # Windows signing\n          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}\n          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}\n\n      - name: Upload artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: dist-${{ matrix.os }}\n          path: dist/",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (branches, strategy)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 64,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "name: Release\n\non:\n  push:\n    tags: ['v*']\n\njobs:\n  release:\n    strategy:\n      matrix:\n        os: [macos-latest, windows-latest, ubuntu-latest]\n\n    runs-on: ${{ matrix.os }}\n\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Publish\n        run: npx electron-builder --publish always\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}\n          # macOS signing + notarization\n          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}\n          # Windows signing\n          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}\n          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (release, strategy)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 116,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# In electron-builder.yml\npublish:\n  provider: github\n  releaseType: draft",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (publish, provider)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 145,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  build-mac:\n    runs-on: macos-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Build and notarize\n        run: npx electron-builder --mac --publish always\n        env:\n          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (runs-on, steps)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 197,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      - name: Build and sign (Azure)\n        run: npx electron-builder --win --publish always\n        env:\n          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}\n          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}\n          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (AZURE_TENANT_ID, AZURE_CLIENT_SECRET)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 214,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm    # caches ~/.npm\n\n      - name: Cache Electron\n        uses: actions/cache@v4\n        with:\n          path: |\n            ~/.cache/electron\n            ~/.cache/electron-builder\n          key: ${{ runner.os }}-electron-${{ hashFiles('**/package-lock.json') }}\n          restore-keys: |\n            ${{ runner.os }}-electron-",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (node-version, cache)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      - name: Build and publish Snap\n        run: npx electron-builder --linux snap --publish always\n        env:\n          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (SNAPCRAFT_STORE_CREDENTIALS, GH_TOKEN)"
+  },
+  {
+   "file": "website/docs/features/github-actions.md",
+   "line": 247,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "name: Release\n\non:\n  push:\n    tags: ['v*.*.*']\n\npermissions:\n  contents: write\n\njobs:\n  build-mac:\n    runs-on: macos-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n      - uses: actions/cache@v4\n        with:\n          path: ~/.cache/electron\n          key: mac-electron-${{ hashFiles('**/package-lock.json') }}\n      - run: npm ci\n      - run: npx electron-builder --mac --publish always\n        env:\n          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}\n          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}\n          APPLE_ID: ${{ secrets.APPLE_ID }}\n          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}\n          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}\n\n  build-windows:\n    runs-on: windows-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n      - uses: actions/cache@v4\n        with:\n          path: ~\\AppData\\Local\\electron\n          key: win-electron-${{ hashFiles('**/package-lock.json') }}\n      - run: npm ci\n      - run: npx electron-builder --win --publish always\n        env:\n          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}\n          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}\n\n  build-linux:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n          cache: npm\n      - uses: actions/cache@v4\n        with:\n          path: ~/.cache/electron\n          key: linux-electron-${{ hashFiles('**/package-lock.json') }}\n      - run: npm ci\n     ",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (permissions, contents)"
+  },
+  {
+   "file": "website/docs/features/hooks.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# electron-builder.yml\nafterPack: ./scripts/afterPack.js",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/features/hooks.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "afterPack: my-electron-builder-plugin",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/features/hooks.md",
+   "line": 98,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"**/*\"\n    - from: node_modules\n      to: node_modules",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/hooks.md",
+   "line": 306,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  sign: \"./scripts/sign.js\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/hooks.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Enable verbose electron-builder logging to see the full build lifecycle:",
+   "canon": "capability:verbose electron-builder",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  icon: build/icon.svg\n\nwin:\n  icon: build/icon.svg",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 128,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "linux:\n  icon: build/icons/",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 157,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "dmg:\n  background: build/background.png\n  backgroundColor: \"#ffffff\"   # fallback if no background image\n  icon: build/dmg-icon.icns    # volume badge icon (optional)\n  iconSize: 80\n  iconTextSize: 12",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 187,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "nsis:\n  installerHeader: build/installerHeader.bmp\n  installerSidebar: build/installerSidebar.bmp\n  uninstallerSidebar: build/uninstallerSidebar.bmp\n  installerIcon: build/installerIcon.ico\n  uninstallerIcon: build/uninstallerIcon.ico",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 225,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"toolsets\": { \"icons\": { \"url\": \"file:///path/to/icons-bundle\" } } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/icons-and-images.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To provide a pre-built Linux set, create a directory and name each PNG with its pixel dimensions:",
+   "canon": "capability:pre-built linux",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "website/docs/features/key-rotation.md",
+   "line": 49,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# electron-builder.yml\nupdateManifest:\n  publicKey:\n    - |               # CURRENT key \u2014 the one CI signs with\n      -----BEGIN PUBLIC KEY-----\n      MCowBQYDK2VwAyEA...\n      -----END PUBLIC KEY-----\n    - |               # NEXT key \u2014 private half stored offline, not yet used\n      -----BEGIN PUBLIC KEY-----\n      MCowBQYDK2VwAyEA...\n      -----END PUBLIC KEY-----",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (updateManifest, publicKey)"
+  },
+  {
+   "file": "website/docs/features/key-rotation.md",
+   "line": 93,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "updateManifest:\n  publicKey: |          # NEW key only\n    -----BEGIN PUBLIC KEY-----\n    MCowBQYDK2VwAyEA...\n    -----END PUBLIC KEY-----\n  allowSigningKeyOutsideTrustList: true # this release only \u2014 CI still signs with the OLD key",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/key-rotation.md",
+   "line": 177,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "win:\n  sign:\n    type: signtool            # or hsm / pkcs11 / azure\n    publisherName:\n      - \"CN=Old Name, O=Old Company Inc, C=US\"\n      - \"CN=New Name, O=New Company Ltd, C=GB\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/key-rotation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**3. Keep dual-signing for your support window.** Every release you publish while both keys are configured is a bridge release: old installs verify it via the old signature, updated installs via either. How long to keep the old key depends on how far back you support updating from; measure adoption ",
+   "canon": "capability:updating from",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/key-rotation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **Manifest signature.** The Ed25519 signature on   is the integrity layer electron-builder provides for every Linux target, and it rotates as described above. The downloaded file's   is checked against that manifest like on every other platform.",
+   "canon": "capability:for every",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/features/multi-platform-build.md",
+   "line": 163,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  additionalArgs:\n    flatpakBuilder:\n      - \"--disable-rofiles-fuse\"\n    buildExport:\n      - \"--disable-sandbox\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/multi-platform-build.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "The   toolset provides   (for  ) and, on x64 and arm64,   (for  ). It needs glibc 2.28 or newer on x64 and arm64 (2.17 on ia32) and does not run on musl (e.g. Alpine); there, set  . With  , and on 32-bit Linux for  , install the tools:",
+   "canon": "compat:glibc2.28",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "website/docs/features/security.md",
+   "line": 74,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --publish always   # explicit",
+   "cmd": "electron-builder --publish always   # explicit",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/features/security.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"toolsets\": {\n      \"nsis\": {\n        \"url\": \"https://example.com/my-nsis-bundle.tar.gz\",\n        \"checksum\": \"sha256:abc123\u2026\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 76,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "env:\n  ELECTRON_BUILDER_UPDATE_SIGN_KEY: ${{ secrets.ELECTRON_BUILDER_UPDATE_SIGN_KEY }}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "updateManifest:\n  # Ed25519 private key(s), PEM (PKCS#8). Secret \u2014 prefer ELECTRON_BUILDER_UPDATE_SIGN_KEY (base64-encoded) in CI.\n  # A string (which may contain several concatenated PEM blocks) or an array of strings.\n  signingKey: null\n  # Path(s) to file(s) containing private key(s). Alternative to signingKey. String or array.\n  # Relative paths resolve against the project directory.\n  signingKeyFile: null\n  # Public key(s) (PEM or base64 SPKI) embedded into app-update.yml as the updater's trust list.\n  # Optional \u2014 derived automatically from the private key(s) when omitted. String or array.\n  # When set, it must include a signing key, or a publishing build fails (see below).\n  publicKey: null\n  # Lets a publishing build sign only with keys that are not in publicKey: a deliberate cutover\n  # release. Only warns then. Ignored when publicKey is not set.\n  allowSigningKeyOutsideTrustList: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 116,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "updateManifest: false # publishes UNSIGNED manifests; warns on every build",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 148,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "updateManifest: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 171,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "signature: b0Qk\u2026               # legacy single field: the FIRST signing key's signature\nsignatures:\n  - keyId: 3f9c\u2026e1             # hex SHA-256 of the signing key's public key (SPKI DER), as printed by create-update-key\n    signature: b0Qk\u2026           # same value as `signature` above\n  - keyId: a71d\u202604             # one more entry per additional signing key\n    signature: Xr2w\u2026",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/features/signed-update-manifests.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- **It short-circuits the environment variables.** A leftover   in CI cannot re-enable signing behind the back of the opt-out, so   means unsigned everywhere, deterministically.",
+   "canon": "capability:signing behind",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/file-patterns.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"fileOptions\": {\n      \"files\": [\n        \"**/*\",\n        \"**/*.obj\"  // opt a default-excluded extension back in\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/file-patterns.md",
+   "line": 65,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"fileOptions\": {\n      \"excludedExts\": [\"default\", \"!pdb\", \"map\"]  // the defaults except .pdb, plus .map\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/file-patterns.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "fileOptions:\n  files:\n    - \"!prebuilds\"\nwin:\n  fileOptions:\n    files:\n      - from: prebuilds/win32-${arch}\n        to: prebuilds/win32-${arch}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  installOrUpdateRefs: []   # or, for example, [\"runtime\", \"sdk\"] to leave only the base app as installed",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 118,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  runtimeVersion: \"26.08\"   # runtime and SDK\n  baseVersion: \"26.08\"      # base app \u2014 not derived from runtimeVersion",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 151,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  finishArgs:\n    - \"--socket=wayland\"\n    - \"--socket=x11\"\n    - \"--share=ipc\"\n    - \"--device=dri\"\n    - \"--socket=pulseaudio\"\n    - \"--filesystem=xdg-download\"\n    - \"--share=network\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 209,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  branch: stable    # Default: master",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 220,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  modules:\n    - name: libfoo\n      buildsystem: meson\n      sources:\n        - type: archive\n          url: https://example.com/libfoo-1.2.3.tar.xz\n          sha256: \"<sha256 of the archive>\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 241,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  files:\n    - - build/extra-binary     # source: a path on the build machine\n      - /bin/extra-binary      # destination: /app/bin/extra-binary in the sandbox\n  symlinks:\n    - - /bin/extra-binary      # target: /app/bin/extra-binary\n      - /bin/extra-alias       # link: /app/bin/extra-alias",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 296,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"desktopName\": \"com.mycompany.my_app.desktop\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 312,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appImage:\n  executableArgs: [\"--no-sandbox\"]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 321,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "flatpak:\n  useWaylandFlags: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 366,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --linux flatpak\n# This produces dist/myapp-1.0.0-x86_64.flatpak\n\n# Install it (no root required)\nflatpak install --user dist/myapp-1.0.0-x86_64.flatpak\n\n# Run it\nflatpak run com.mycompany.myapp\n\n# Remove it again\nflatpak uninstall --user com.mycompany.myapp",
+   "cmd": "electron-builder --linux flatpak",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Flatpak apps run against a runtime that provides base libraries. To build a bundle, three things have to be installed on the build machine \u2014 all of them, including the SDK:",
+   "canon": "capability:base libraries.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "  are the permissions of the sandboxed app: everything it may reach outside its sandbox. Each one is a grant, not a requirement: it widens what code running in the app can do, so grant what the app uses. Flatpak's sandbox permissions guide describes them all.",
+   "canon": "sec:sandboxed",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "website/docs/flatpak.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "When a   or   command fails, that tool's own output is printed as part of the build error. To also log every command electron-builder runs, enable debug logging:",
+   "canon": "capability:debug logging",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/glossary.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": ": The prefix for environment variables that provide code signing credentials to electron-builder ( ,  , etc.). See Code Signing.",
+   "canon": "capability:code signing",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/glossary.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": ": The toolchain used by electron-builder internally to produce MSI packages. Provides advanced Windows installer features like component tracking, repair, and rollback. You can pass additional WiX arguments via  .",
+   "canon": "capability:advanced windows",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 33,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "linux:\n  target:\n    - AppImage\n    - deb\n    - rpm\n  category: Utility                  # freedesktop.org category\n  synopsis: \"A short description\"    # one-line description\n  description: \"Full description\"    # longer description\n  maintainer: \"Name <email>\"         # package maintainer\n  vendor: \"My Company\"               # package vendor\n  mimeTypes:\n    - application/x-myapp\n  executableArgs:\n    - --enable-features=WebContentsFocusOnResize",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 58,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "linux:\n  desktop:\n    entry:\n      Name: My Application\n      Comment: A fantastic application\n      Categories: Office;Productivity\n      Keywords: productivity;notes;organizer\n      StartupWMClass: my-app       # helps window managers match window to icon\n      Terminal: false\n      Type: Application\n    desktopActions:\n      NewWindow:\n        Name: New Window\n        Exec: my-app --new-window\n      NewFile:\n        Name: New File\n        Exec: my-app --new-file",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"desktopName\": \"com.example.MyApp\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "deb:\n  depends:\n    - libgtk-3-0\n    - libnotify4\n    - libnss3\n    - libxss1\n    - libxtst6\n    - xdg-utils\n    - libatspi2.0-0\n    - libuuid1\n    - libsecret-1-0\n  recommends:\n    - libappindicator3-1    # system tray support\n  packageCategory: utils\n  priority: optional",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 170,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rpm:\n  depends:\n    - libXScrnSaver\n    - libnotify\n    - libappindicator\n    - nss\n    - gtk3\n  compression: xzmt   # gzip | bzip2 | xz | xzmt (default: xzmt)\n  packageCategory: Applications/Internet",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 190,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rpm:\n  fpm:\n    - \"--rpm-rpmbuild-define=_build_id_links compat\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 200,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "rpm:\n  afterInstall: build/scripts/after-install.sh\n  afterRemove: build/scripts/after-remove.sh",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "pacman:\n  depends:\n    - gtk3\n    - libnotify\n    - nss\n    - libxss\n    - libxtst\n    - xdg-utils\n    - at-spi2-core\n    - libsecret",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "apk:\n  depends:\n    - gtk+3.0\n    - libnotify\n    - nss",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 251,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "freebsd:\n  depends:\n    - gtk3\n    - libnotify\n    - nss",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 263,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "deb:\n  fpm:\n    - \"--deb-changelog=CHANGELOG.md\"\n    - \"--deb-no-default-config-files\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 274,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "deb:\n  appArmorProfile: build/apparmor-profile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "electron-builder supports a wide range of Linux package formats. Choose based on your target audience and distribution method:",
+   "canon": "capability:wide range",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/linux.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- a key, in   or in an action, is empty, contains   or a line break, or has brackets other than around a trailing locale of letters, digits,  ,  ,   and  , right after the key, such as   or  . These are the keys that GLib, which most desktops read the file with, rejects, and it then ignores the whol",
+   "canon": "capability:but desktop",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 29,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "appId: \"com.mycompany.myapp\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 66,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  universal:\n    mergeASARs: true\n    singleArchFiles: \"**/*.node\"   # keep native modules as separate arch files",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 89,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  sign:\n    identity: \"My Company (TEAM1234AB)\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 133,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <!-- Required for JIT compilation (e.g., V8 in Electron) -->\n  <key>com.apple.security.cs.allow-jit</key>\n  <true/>\n  <!-- Add only the capabilities your app actually uses, e.g.: -->\n  <!-- <key>com.apple.security.device.camera</key> -->\n  <!-- <true/> -->\n</dict>\n</plist>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 164,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  sign:\n    entitlements: build/entitlements.mac.plist\n    entitlementsInherit: build/entitlements.mac.inherit.plist",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 193,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  extendInfo:\n    NSMicrophoneUsageDescription: \"This app uses the microphone for...\"\n    NSCameraUsageDescription: \"This app uses the camera for...\"\n    LSMultipleInstancesProhibited: true",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 205,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  extendInfo:\n    NSAppTransportSecurity:\n      NSAllowsArbitraryLoads: false",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 235,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mac:\n  sign:\n    binaries:\n      - Contents/MacOS/my-native-helper\n      - Contents/Frameworks/MyFramework.framework/Versions/A/MyFramework",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "electron-builder supports building for multiple CPU architectures:",
+   "canon": "capability:building for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/mac.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  is required for notarization on macOS 10.15+. It restricts what the app can do \u2014 you may need entitlements to allow capabilities. The default is   for standard   builds and   for Mac App Store builds (  /  ).",
+   "canon": "capability:capabilities. the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 42,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mas:\n  sign:\n    provisioningProfile: build/MyApp_AppStore.provisionprofile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 56,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <!-- Required for sandboxed MAS apps -->\n  <key>com.apple.security.app-sandbox</key>\n  <true/>\n  <!-- Allow JIT compilation -->\n  <key>com.apple.security.cs.allow-jit</key>\n  <true/>\n  <!-- Network access (if needed) -->\n  <key>com.apple.security.network.client</key>\n  <true/>\n</dict>\n</plist>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 76,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <key>com.apple.security.app-sandbox</key>\n  <true/>\n  <key>com.apple.security.inherit</key>\n  <true/>\n</dict>\n</plist>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "mas:\n  sign:\n    entitlements: build/entitlements.mas.plist\n    entitlementsInherit: build/entitlements.mas.inherit.plist\n    provisioningProfile: build/MyApp_AppStore.provisionprofile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 119,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "masDev:\n  sign:\n    provisioningProfile: build/MyApp_Dev.provisionprofile\n    entitlements: build/entitlements.mas.plist\n    entitlementsInherit: build/entitlements.mas.inherit.plist",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 129,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac mas-dev",
+   "cmd": "electron-builder --mac mas-dev",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/mas.md",
+   "line": 135,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac mas",
+   "cmd": "electron-builder --mac mas",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"engines\": { \"node\": \">=22.12.0\" } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 159,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// CJS require() \u2014 still works\nconst { build } = require(\"electron-builder\")\n\n// ESM import \u2014 now the preferred style\nimport { build } from \"electron-builder\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "electron-builder's own Docker images for Linux builds have been updated and are available in both node 22 and 24 flavors: https://github.com/electron-userland/electron-builder/pkgs/container/builder. They moved from Docker Hub ( , no longer updated) to   \u2014 see Docker images moved to ghcr.io.",
+   "canon": "compat:node22",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- [ ] **Update-manifest signing:** it is required on publishing builds \u2014 run   once, store the PEM base64-encoded on one line ( ) as a CI secret and expose it as  , or set   to keep publishing unsigned manifests (warned about on every build). Every pipeline that can publish a release needs the key. ",
+   "canon": "capability:deliberate cutover",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- [ ] ** :** also requires notarization and signed update manifests, and verifies signatures \u2014 if you set it, provide the notarization credentials (macOS) and the update-manifest signing key, also to builds that do not publish, or opt out explicitly with   /  . macOS builds with it fail on a host ot",
+   "canon": "capability:notarization credentials",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/migration/v26-to-v27.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- [ ] **TypeScript in a CommonJS project:**   rejects an import of the electron-builder packages (TS1479) \u2014 use   with TypeScript 5.8 or later,  , or an ES module build script.",
+   "canon": "compat:typescript5.8",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "website/docs/migration/v27-breaking-changes.md",
+   "line": 27,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder migrate-schema            # apply changes in place\nelectron-builder migrate-schema --dry-run  # preview only",
+   "cmd": "electron-builder migrate-schema            # apply changes in place",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 157,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"toolsets\": { \"winCodeSign\": \"0.0.0\", \"nsis\": \"0.0.0\", \"appimage\": \"0.0.0\", \"wine\": \"0.0.0\", \"wix\": \"0.0.0\" } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 179,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"toolsets\": { \"winCodeSign\": \"1.2.1\" } } } // or \"0.0.0\" \u2014 forces the legacy PowerShell signing path",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Remote bundle (URL)\n{ \"build\": { \"toolsets\": { \"nsis\": { \"url\": \"https://example.com/my-nsis-bundle-1.0.tar.gz\", \"checksum\": \"<SHA-256 hex or base64 SHA-512 of the archive>\", \"version\": \"my-custom-1.0\" } } } }\n\n// Local directory (no checksum required)\n{ \"build\": { \"toolsets\": { \"appimage\": { \"url\": \"file:///path/to/my-appimage-tools-dir\" } } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 238,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"toolsets\": { \"executables\": { \"snapcraft\": \"file:///run/current-system/sw/bin/snapcraft\" } } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 274,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"ignoredProductionDependencies\": [\"electron\", \"electron-builder\"]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 286,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"build\": {\n      \"ignoredProductionDependencies\": [\"electron\", \"electron-builder\", \"react\", \"react-dom\"]\n    }\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 317,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"allowMissingDependencies\": true } }   // restore the v26 warn-only behavior\n{ \"build\": { \"allowMissingDependencies\": [\"some-pkg\"] } }  // allow only specific names",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 342,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"nativeModules\": { \"verifyNativeBinaries\": \"warn\" } } }  // log mismatches, keep packaging\n{ \"build\": { \"nativeModules\": { \"verifyNativeBinaries\": false } } }   // skip the check",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 488,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"win\": { \"sign\": { \"publisherName\": \"My Company\" } } }                                  // v26: matched the CN \u2014 fails in v27\n{ \"win\": { \"sign\": { \"publisherName\": \"CN=My Company, O=My Company, C=US\" } } }           // v27",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 506,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// certificate subject: CN=\"Acme \"\"Corp\"\"\", O=Acme Corporation, C=US\n{ \"win\": { \"sign\": { \"publisherName\": \"CN=Acme Corp, O=Acme Corporation\" } } }          // fails the build\n{ \"win\": { \"sign\": { \"publisherName\": 'CN=\"Acme \"\"Corp\"\"\", O=Acme Corporation' } } }    // matches",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 526,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"win\": { \"sign\": false } }                                                                     // fails the build: app-update.yml would have no publisherName\n{ \"win\": { \"sign\": { \"type\": \"signtool\", \"publisherName\": [\"CN=My Company, O=My Company, C=US\"] } } } // v27: signed outside electron-builder\n{ \"win\": { \"sign\": false, \"verifyUpdateCodeSignature\": false } }                                 // v27: explicit opt-out",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 573,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "electron-builder --mac -c.forceCodeSigning=false      # pull-request or local builds without credentials\nelectron-builder --mac -c.mac.forceCodeSigning=false  # when the mac block sets it: a platform value wins over the root one",
+   "cmd": "electron-builder --mac -c.forceCodeSigning=false      # pull-request or local builds without credentials",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 722,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "updateManifest:\n  publicKey: \"-----BEGIN PUBLIC KEY-----\\n\u2026\" # the NEW key only\n  allowSigningKeyOutsideTrustList: true     # this release is still signed with the OLD key",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 814,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"publish\": {\n  \"provider\": \"s3\",\n  \"bucket\": \"my-bucket\",\n  \"awsCredentials\": { \"source\": \"env\" }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 824,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"awsCredentials\": { \"source\": \"profile\", \"profile\": \"release\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 830,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"awsCredentials\": { \"source\": \"sso-role-chain\", \"profile\": \"deploy\" }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 838,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"awsCredentials\": { \"source\": \"env\", \"env\": { \"accessKeyId\": \"RELEASE_S3_KEY_ID\", \"secretAccessKey\": \"RELEASE_S3_SECRET\" } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "In v26, listing   or   under   aborted the build with a hard  . In v27 these packages are **excluded from the copied  ** (logged once) and the build proceeds. They stay valid production dependencies for tooling such as SBOM, license, and vulnerability tracking \u2014 electron-builder simply provides them",
+   "canon": "capability:them another",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/migration/v27-build-changes.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "**Action is required only if** a build fails here: add the linked package to the workspace ( ,   in  ), install it from a tarball ( ) or the registry, or replace the symlink with a copy of what it points to (or exclude it with a   pattern). Allow an intended link with  :  , or a list of the director",
+   "canon": "capability:intended link",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 59,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"electronCompile\": true } }  // \u2190 delete this line",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"framework\": \"electron\",    // \u2190 delete; \"electron\" was and remains the default\n    \"nodeVersion\": \"current\",   // \u2190 delete; no effect\n    \"launchUiVersion\": \"0.1.0\"  // \u2190 delete; no effect\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"build\": {\n    \"disableDefaultIgnoredFiles\": true,  // \u2190 delete this line\n    \"fileOptions\": {\n      \"files\": [\n        \"**/*\",\n        \"**/*.obj\"  // \u2190 add a glob for the default-excluded files you want to keep\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 109,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"name\": \"my-app\", \"directories\": { \"output\": \"dist\" } }              // Before\n{ \"name\": \"my-app\", \"build\": { \"directories\": { \"output\": \"dist\" } } } // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 118,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (v26) \u2014 opt-in\n{ \"build\": { \"linux\": { \"syncDesktopName\": true } } }  // \u2190 delete this line",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 131,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"publish\": { \"provider\": \"github\", \"vPrefixedTagName\": false } }   // Before\n{ \"publish\": { \"provider\": \"github\", \"tagNamePrefix\": \"\" } }         // After (empty string = no prefix)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 158,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (electron-builder 26 rejected it too)\n{ \"npmSkipBuildFromSource\": true }\n// After\n{ \"nativeModules\": { \"buildDependenciesFromSource\": false } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 169,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"helper-bundle-id\": \"com.example.helper\" } }            // Before\n{ \"build\": { \"mac\": { \"helperBundleId\": \"com.example.helper\" } } }   // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 178,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"squirrelWindows\": { \"noMsi\": true } } }   // Before\n{ \"build\": { \"squirrelWindows\": { \"msi\": false } } }    // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 196,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (removed):\n{ \"squirrelWindows\": { \"customSquirrelVendorDir\": \"./my-vendor\" } }\n// After: a custom toolset bundle whose electron-winstaller/vendor/ holds the binaries.\n// A bare file:// directory is used as-is (no checksum); a remote/archive url needs a checksum.\n{ \"toolsets\": { \"squirrel\": { \"url\": \"file:///abs/path/to/squirrel-toolset\" } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 224,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (v26):\n// Custom NSIS artifacts provided via 2 separate bundles\n{\n  \"nsis\": {\n    \"customNsisBinary\": {\n      \"url\": \"https://example.com/my-nsis-executable.7z\",\n      \"checksum\": \"<checksum>\",\n      \"version\": \"3.10\",\n      \"debugLogging\": true\n    },\n    \"customNsisResources\": {\n      \"url\": \"https://example.com/my-nsis-resources.7z\",\n      \"checksum\": \"<checksum>\",\n      \"version\": \"3.4.1\"\n    }\n  }\n}\n// After:\n// Custom NSIS artifacts provided by a unified toolset\n// Note: debug logging is set on nsis, not in toolsets.nsis\n{\n  \"toolsets\": {\n    \"nsis\": {\n      \"url\": \"https://example.com/my-nsis.7z\",\n      \"checksum\": \"<checksum>\",\n      \"version\": \"3.10\"\n    }\n  },\n  \"nsis\": { \"installerDebugLogging\": true }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 286,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (v26)\n{ \"build\": { \"buildDependenciesFromSource\": true, \"nodeGypRebuild\": false, \"npmRebuild\": true, \"nativeRebuilder\": \"parallel\" } }\n\n// After (v27)\n{ \"build\": { \"nativeModules\": { \"buildDependenciesFromSource\": true, \"nodeGypRebuild\": false, \"npmRebuild\": true, \"rebuildMode\": \"parallel\" } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 320,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before\n{ \"build\": { \"asarUnpack\": [\"**/*.node\"], \"disableSanityCheckAsar\": true, \"disableAsarIntegrity\": true } }\n\n// After\n{\n  \"build\": {\n    \"asar\": {\n      \"unpack\": [\"**/*.node\"],\n      \"disableSanityCheck\": true,\n      \"disableIntegrity\": true\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 340,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (v26)\n{ \"asarUnpack\": [\"**/*.node\"], \"mac\": { \"asarUnpack\": [\"Resources/**\"] } }\n// After (v27)\n{ \"asar\": { \"unpack\": [\"**/*.node\"] }, \"mac\": { \"asar\": { \"unpack\": [\"**/*.node\", \"Resources/**\"] } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 358,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"build\": { \"asar\": true } }  // Valid, but redundant\n{ \"build\": { \"asar\": {} } }    // Equivalent; or omit the key entirely",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 376,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"fileOptions\": { \"files\": [\"dist/**/*\", \"package.json\"], \"extraResources\": [{ \"from\": \"assets/bin\", \"to\": \"bin\" }] },\n  \"mac\": { \"fileOptions\": { \"extraFiles\": [\"mac-only/**\"] } }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 432,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before (v26)\n{ \"build\": { \"includePdb\": true } }\n// After (v27) \u2014 the default extensions except pdb\n{ \"build\": { \"fileOptions\": { \"excludedExts\": [\"default\", \"!pdb\"] } } }\n\n// Before (v26) \u2014 the default, which also overrode an includePdb: true of another config layer (e.g. an extends parent)\n{ \"build\": { \"extends\": \"./base.json\", \"includePdb\": false } }\n// After (v27) \u2014 the default list, written out so that it keeps replacing that layer's [\"default\", \"!pdb\"]\n{ \"build\": { \"extends\": \"./base.json\", \"fileOptions\": { \"excludedExts\": [\"default\"] } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 444,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"fileOptions\": { \"excludedExts\": [\"default\", \"map\"] },              // the defaults plus .map files\n  \"win\": { \"fileOptions\": { \"excludedExts\": [\"default\", \"!pdb\"] } }   // Windows keeps .pdb files \u2014 and .map files, since this list replaces the root one\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 484,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before\n{ \"mac\": { \"identity\": \"My Company (TEAMID)\", \"hardenedRuntime\": true, \"signIgnore\": [\"**/*.txt\"] } }\n\n// After\n{ \"mac\": { \"sign\": { \"identity\": \"My Company (TEAMID)\", \"hardenedRuntime\": true, \"ignore\": [\"**/*.txt\"] } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 521,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"mac\": { \"mergeASARs\": true, \"singleArchFiles\": \"*.node\" } }                       // Before\n{ \"mac\": { \"universal\": { \"mergeASARs\": true, \"singleArchFiles\": \"*.node\" } } }      // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 538,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"win\": { \"signtoolOptions\": { \"certificateFile\": \"cert.pfx\", \"publisherName\": \"CN=ACME Inc\" } } }              // Before\n{ \"win\": { \"sign\": { \"type\": \"signtool\", \"certificateFile\": \"cert.pfx\", \"publisherName\": \"CN=ACME Inc\" } } }     // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 545,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before\n{ \"win\": { \"azureSignOptions\": { \"endpoint\": \"https://weu.codesigning.azure.net/\", \"certificateProfileName\": \"my-profile\", \"codeSigningAccountName\": \"my-account\", \"publisherName\": \"CN=My Company, O=My Company, C=US\", \"ExcludeCredentials\": \"ManagedIdentityCredential\" } } }\n\n// After\n{ \"win\": { \"sign\": { \"type\": \"azure\", \"endpoint\": \"https://weu.codesigning.azure.net/\", \"certificateProfileName\": \"my-profile\", \"codeSigningAccountName\": \"my-account\", \"publisherName\": \"CN=My Company, O=My Company, C=US\", \"additionalMetadata\": { \"ExcludeCredentials\": \"ManagedIdentityCredential\" } } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 562,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"win\": {\n    \"sign\": {\n      \"type\": \"pkcs11\",\n      \"pkcs11Module\": \"/usr/lib/x86_64-linux-gnu/opensc-pkcs11.so\",\n      \"pkcs11KeyUri\": \"pkcs11:token=MyToken;object=MyKey;type=private\",\n      \"certificateFile\": \"cert.pem\"\n    }\n  },\n  \"toolsets\": { \"winCodeSign\": \"1.3.0\" }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 582,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"win\": { \"signtoolOptions\": { \"sign\": \"./customSign.js\" } } }          // Before (v26)\n{ \"win\": { \"sign\": { \"type\": \"signtool\", \"sign\": \"./customSign.js\" } } } // After (v27)",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 635,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"electronDownload\": { \"mirror\": \"https://my-mirror/\" } }                  // Before\n{ \"electronGet\": { \"mirrorOptions\": { \"mirror\": \"https://my-mirror/\" } } }  // After",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-config-changes.md",
+   "line": 655,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// Before\n{ \"build\": { \"snap\": { \"confinement\": \"strict\", \"stagePackages\": [\"libfoo\"], \"base\": \"core22\" } } }\n\n// After\n{ \"build\": { \"snapcraft\": { \"base\": \"core22\", \"core22\": { \"confinement\": \"strict\", \"stagePackages\": [\"libfoo\"] } } } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "website/docs/migration/v27-developer-changes.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "// CJS require() \u2014 still works\nconst { build, Platform } = require(\"electron-builder\")\n\n// ESM import \u2014 now the preferred style\nimport { build, Platform } from \"electron-builder\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test exercises the documented API"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 14750,
+ "size_kb": 166327,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 1974,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "numman-ali/openskills",
+  "n_docs": 3,
+  "n_units": 3,
+  "E1": 0,
+  "E2": 0,
+  "E3": 2,
+  "U": 1,
+  "checkable": 2,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.3333,
+  "by_type": {
+   "CONFIG": {
+    "E3": 2
+   },
+   "PERF_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<available_skills>\n<skill>\n<name>pdf</name>\n<description>Comprehensive PDF manipulation toolkit for extracting text and tables...</description>\n<location>plugin</location>\n</skill>\n</available_skills>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 90,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "<skills_system priority=\"1\">\n\n## Available Skills\n\n<!-- SKILLS_TABLE_START -->\n<usage>\nWhen users ask you to perform tasks, check if any of the available skills below can help complete the task more effectively.\n\nHow to use skills:\n- Invoke: `npx openskills read <skill-name>` (run in your shell)\n- The skill content will load with detailed instructions\n- Base directory provided in output for resolving bundled resources\n\nUsage notes:\n- Only use skills listed in <available_skills> below\n- Do not invoke a skill that is already loaded in your context\n</usage>\n\n<available_skills>\n\n<skill>\n<name>pdf</name>\n<description>Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms...</description>\n<location>project</location>\n</skill>\n\n</available_skills>\n<!-- SKILLS_TABLE_END -->\n\n</skills_system>",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "MCP and skills solve different problems. OpenSkills keeps skills lightweight and universal.",
+   "canon": "perf:lightweight",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 10850,
+ "size_kb": 204,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 94,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

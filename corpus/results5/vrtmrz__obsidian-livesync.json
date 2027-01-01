@@ -1,0 +1,683 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "vrtmrz/obsidian-livesync",
+  "n_docs": 40,
+  "n_units": 62,
+  "E1": 0,
+  "E2": 35,
+  "E3": 21,
+  "U": 6,
+  "checkable": 56,
+  "met": 35,
+  "met_share_of_checkable": 0.625,
+  "uncheckable_share": 0.0968,
+  "by_type": {
+   "SECURITY_EVAL": {
+    "U": 3
+   },
+   "CAPABILITY": {
+    "E2": 34,
+    "E3": 14
+   },
+   "COMPAT": {
+    "E3": 5
+   },
+   "STATUS": {
+    "U": 3
+   },
+   "SECURITY_OBS": {
+    "E2": 1
+   },
+   "CONFIG": {
+    "E3": 2
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "Self-hosted LiveSync is a community-developed synchronisation plug-in available on all Obsidian-compatible platforms. It leverages robust server solutions such as CouchDB or object storage systems (e.g., MinIO, S3, R2, etc.) to ensure reliable data synchronisation.",
+   "canon": "sec:robust",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Additionally, it supports peer-to-peer synchronisation using WebRTC, enabling devices to exchange notes without a central data-storage server. A signalling relay is still required for peer discovery. See How peer-to-peer synchronisation works.",
+   "canon": "capability:peer-to-peer synchronisation",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "We can use any backup solution we prefer. Differential ZIP Backup (DiffZip) can automatically back up our files in standard ZIP archives, so we can restore them without Self-hosted LiveSync. It also supports lightweight synchronisation by comparing individual files and selectively applying changes.",
+   "canon": "capability:lightweight synchronisation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "If we host our own server, we are responsible for maintaining it and keeping it secure.",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "3. **Verify two-way synchronisation**. Create a test note on the first device and check that it appears on the second. Edit it on the second device and check that the change reaches the first. Enable optional features such as Customisation Sync or Hidden File Sync only after this check succeeds.",
+   "canon": "capability:optional features",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- Self-hosted LiveSync 1.0 requires Obsidian 1.7.2 or later. If you need to use 1.0 on an earlier Obsidian version, please open an issue with your version, platform, and reason for remaining on it so that we can assess whether extending support is practical. The standard Community Plugins installer ",
+   "canon": "compat:obsidian1.7.2",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- Self-hosted LiveSync 1.0 requires Obsidian 1.7.2 or later. If you need to use 1.0 on an earlier Obsidian version, please open an issue with your version, platform, and reason for remaining on it so that we can assess whether extending support is practical. The standard Community Plugins installer ",
+   "canon": "compat:to use1.0",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "devs.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "- **CLI E2E** ( ): Node.js 26 native TypeScript and   subprocess workflows. Host-independent consumer workflows. The canonical Compose P2P suite covers ordinary two-peer synchronisation, replacement of the current Replicator followed by transfer with the same peer, and explicit relay disconnection f",
+   "canon": "compat:node.js26",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "devs.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- A **serviceFeature** provides behaviour for the user, including automatic behaviour such as pausing synchronisation when a database cannot be verified. Its registration function connects handlers, commands, or UI to the Services and ServiceModules it declares. Keep it independent of   and legacy M",
+   "canon": "capability:behaviour for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "devs.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Commonlib owns one stable  , its  , and the replaceable Trystero room session. Host commands, event handlers, and views consume the focused transport, connection-probe admission, directory, peer-admission, transfer, change-relay, configuration, and diagnostic views returned by the service feature. T",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "devs.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Commonlib owns the typed English fallback for messages requested by its services. LiveSync owns the multilingual application catalogue and injects its translator into the Obsidian, CLI, and browser service compositions. Adding a Commonlib message therefore requires its canonical English definition i",
+   "canon": "capability:translations here",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "devs.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The scenario uses only fixed in-memory inputs. It does not read or write the Vault, database, settings, remote storage, or user content. It does not expose a hash-method setting or use a fixed performance threshold. The developer-only adapter in   imports   from Commonlib's public   entry and   from",
+   "canon": "capability:hash-method setting",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "updates.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "Well then, everyone: it has been roughly a year since I declared the 0.25 beta. During that time, we have concentrated mainly on fixing defects and completing the features that the project needed.",
+   "canon": "status:beta",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "updates.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_OBS",
+   "text": "None of this would have been possible without your issue reports, pull requests, sponsorship, and the support provided through OpenAI's Codex for Open Source. I would like to express my gratitude once again. As with every pull request contributed to the project, code produced with Codex and similar ",
+   "canon": "sec:audited",
+   "status": "E2",
+   "evidence": "tests touch the property named"
+  },
+  {
+   "file": "updates.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "None of this would have been possible without your issue reports, pull requests, sponsorship, and the support provided through OpenAI's Codex for Open Source. I would like to express my gratitude once again. As with every pull request contributed to the project, code produced with Codex and similar ",
+   "canon": "capability:provided through",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_06_real_obsidian_e2e.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The first implementation uses Obsidian's CLI for orchestration and readiness checks. The CLI handles vault opening through  , enables community plug-ins through  , reloads Self-hosted LiveSync through  , and verifies that   is loaded.",
+   "canon": "capability:community plug-ins",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_06_real_obsidian_e2e.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This keeps E2E-only behaviour out of the production plug-in bundle. The runner should not require Self-hosted LiveSync to write marker files or expose a test server merely to prove that Obsidian loaded it.",
+   "canon": "capability:test server",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_06_real_obsidian_e2e.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The DevTools protocol remains useful for diagnostics. Obsidian's CLI exposes developer commands such as  ,  , and  , so the runner should prefer the CLI path first and fall back to direct DevTools attachment only if the CLI cannot provide the required signal.",
+   "canon": "capability:developer commands",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_06_real_obsidian_e2e.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The DevTools protocol remains useful for diagnostics. Obsidian's CLI exposes developer commands such as  ,  , and  , so the runner should prefer the CLI path first and fall back to direct DevTools attachment only if the CLI cannot provide the required signal.",
+   "canon": "capability:required signal.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_bounded_remote_activity.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Rebuilder-owned confirmation before destructive work and completion dialogues remain outside the boundary so a person cannot hold a Wake Lock indefinitely merely by leaving a dialogue open. P2P peer discovery and selection during a rebuild deliberately remain inside the boundary. They occur after de",
+   "canon": "capability:display sleep",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_chunk_arrival_quiescence.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Finite replication provides a stronger boundary than elapsed wall-clock time. In the absence of an error, a finite replication does not complete until it has reached the latest sequence in its scope. Once it completes, that replication cannot deliver another chunk. An on-demand fetch is a separate f",
+   "canon": "capability:stronger boundary",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_chunk_arrival_quiescence.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Its purpose is to prevent a faulty integration, a never-settling Promise, or a stalled transport from retaining logical ownership indefinitely. When it fires, the coordinator releases the per-identifier claim and its waiter. If the bounded activity callback has been entered, resolving the claim also",
+   "canon": "capability:associated wake",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_chunk_arrival_quiescence.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The broad count includes operations which cannot provide the requested chunk. Using it as the delivery gate lets unrelated work delay a read and makes its completion semantically meaningless. A separate finite-replication count avoids that leak.",
+   "canon": "capability:requested chunk.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_common_library_package_boundary.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "This adapter is not an operating-system filesystem sandbox. The CLI assumes that the host-selected Vault root and its local filesystem are trusted and are not concurrently rewritten by an untrusted local process. A privileged CLI must therefore not use a Vault root which is writable by a less-truste",
+   "canon": "sec:trusted",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/adr/2026_07_common_library_package_boundary.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Commonlib's   entry exposes a narrow   contract for command-line composition. It reads UTF-8 standard input, asks one line-oriented question, and writes text or binary chunks to standard output and standard error without adding delimiters. Commonlib's   entry supplies  , which binds that contract to",
+   "canon": "capability:narrow   contract",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_common_library_package_boundary.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The package-owned Trystero transport also completes the canonical Compose P2P synchronisation workflow with a local relay and two isolated CLI peers. In real Obsidian, the plug-in starts with one consistent  , the representative server-selection and Setup URI Svelte dialogues mount and close through",
+   "canon": "capability:only the",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_feature_maturity_for_1_0.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "- Peer-to-Peer Synchronisation is supported. Commonlib owns the transport lifecycle, the Compose suite covers transfer, replacement, disconnect, and reconnect behaviour, and the Obsidian host verifies its current pane boundary. Documentation must describe environmental WebRTC limitations without cal",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/adr/2026_07_p2p_connection_check.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "WebPeer provides a separate page labelled 'P2P connection check'. It acts as a temporary reference peer and creates a fresh, random P2P configuration locally in the browser. The page displays an encrypted Setup URI, a QR code containing that URI, and the separate Setup URI passphrase.",
+   "canon": "capability:separate page",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_p2p_connection_check.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "After the first connection succeeds, the page can scroll back to the existing QR code without generating new credentials. It also offers an optional same-room second-device attempt. This keeps the browser and first device connected, records the current diagnostic totals and active   identifiers as a",
+   "canon": "capability:optional same-room",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_p2p_connection_check.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "All credentials are generated with Web Crypto in the browser. The Setup URI is encrypted, its passphrase is shown separately, and neither value is uploaded merely by preparing the check. Their read-only fields disable browser autocomplete and spell-check; copying either value to the system clipboard",
+   "canon": "capability:usual p2p",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_p2p_connection_check.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The diagnostic totals are cumulative and do not attribute an   to a named target device. Separate random rooms provide a clearer result. Same-room reuse is retained only as an explicit convenience, with a counter baseline and another simultaneous active connection required for its result.",
+   "canon": "capability:clearer result.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_07_release_notes_and_database_compatibility.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- A future local database change which requires compatibility review must increment  , provide an actionable review message, and test both the pending and acknowledged states. A new remote representation must declare its feature before use and verify remote admission independently. A major SemVer in",
+   "canon": "capability:actionable review",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_couchdb_remote_connection_ownership.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The public connection does not expose its internal signal because no caller",
+   "canon": "capability:its internal",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Self-hosted LiveSync still supports Obsidian versions before 1.13 through its",
+   "canon": "compat:obsidian versions before1.13",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Self-hosted LiveSync still supports Obsidian versions before 1.13 through its",
+   "canon": "capability:obsidian versions",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "first implementation will expose a small adapter over its existing methods",
+   "canon": "capability:small adapter",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  controls. It provides a useful proof without introducing",
+   "canon": "capability:useful proof",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Stage B does not enable the native declarative renderer. It proves that the",
+   "canon": "capability:native declarative",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- a setting pending application exposes its Apply action on the native root",
+   "canon": "capability:its apply",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_declarative_settings_adapter.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "it offers a source device and local Vault preparation without presenting a",
+   "canon": "capability:source device",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_fast_fetch_transport_eligibility.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "restrictions. This API exposes a completed response as text, JSON, or an",
+   "canon": "capability:completed response",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_fast_fetch_transport_eligibility.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": " ; it does not expose the network response progressively or accept",
+   "canon": "capability:network response",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_p2p_transport_compatibility.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "TURN is normally a fallback. Forcing it by default adds latency and bandwidth cost, and exposes more connection metadata even when a direct path works.",
+   "canon": "capability:more connection",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_replicator_capabilities_01_core_contract.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "its command context; other hosts may ignore it. No host may expose the context's",
+   "canon": "capability:the context",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_replicator_capabilities_01_core_contract.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "it can enable a competing timer. A failed operation is logged and releases the",
+   "canon": "capability:competing timer.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_replicator_capabilities_03_migration_plan.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "supports its real download workflow, and exposes no central facility;",
+   "canon": "capability:its real",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/adr/2026_08_replicator_capabilities_03_migration_plan.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "that queue so quiescing cannot prevent the operation which allows its own drain",
+   "canon": "capability:its own",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/adr/2026_10_unicode_path_identity.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The CLI exposes explicit   and   commands. Both require",
+   "canon": "capability:explicit   and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/chunk_aggregation_by_prefix.md",
+   "line": 38,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "        {\n            \"_id\": \"idx:a9f1b\",\n            \"_rev\": \"...\",\n            \"chunks\": {\n                \"a9f1b12...\": \"dat:a9f1b-001\",\n                \"a9f1b34...\": \"dat:a9f1b-001\",\n                \"a9f1b56...\": \"dat:a9f1b-002\"\n            }\n        }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/design_docs/chunk_aggregation_by_prefix.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "        {\n            \"_id\": \"dat:a9f1b-001\",\n            \"_rev\": \"...\",\n            \"chunks\": {\n                \"a9f1b12...\": \"...\", // base64 data\n                \"a9f1b34...\": \"...\"  // base64 data\n            }\n        }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/design_docs/chunk_aggregation_by_prefix.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This design directly addresses the scalability limitations of the original chunk-per-document model. By aggregating chunks into sets, it significantly reduces the document count, which in turn improves database performance and makes maintenance feasible. The explicit handling of write conflicts and ",
+   "canon": "capability:solid foundation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/design_docs/chunk_retrieval_and_waiting.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This document records how LiveSync retrieves chunks after file metadata has been found, which operation provides each terminal condition, and what the remaining time value means. It is an implementation specification for developers; it is not a user configuration guide.",
+   "canon": "capability:each terminal",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/chunk_retrieval_and_waiting.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "A normal local save creates and persists the chunks before it writes the metadata document which refers to them. LiveSync must preserve this invariant: publishing metadata first can expose a reference which no client can satisfy.",
+   "canon": "capability:reference which",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/chunk_retrieval_and_waiting.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The fuse bounds retention if a faulty activity runner never enters its task, a Promise never settles, or a transport stops making observable progress. It prevents the per-identifier claim and waiter from remaining live forever. Once the bounded activity callback has entered, releasing the claim also",
+   "canon": "capability:wake lock",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/configurable_id_derivation.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "the   tag, provides the construction described here. It replaces the",
+   "canon": "capability:construction described",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/design_docs/database_to_vault_deletion_recovery.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "exposes a gap after a received deletion reaches the local database but its Vault",
+   "canon": "capability:gap after",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/database_to_vault_deletion_recovery.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "boundaries, uses Node.js 24.18.0, and performs no real Vault I/O. It verifies",
+   "canon": "compat:node.js24.18",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/design_docs/database_to_vault_deletion_recovery.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  enables namespace enumeration only when its host",
+   "canon": "capability:namespace enumeration",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/design_docs/file_path_index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The index expresses LiveSync path identity and belongs in Commonlib under the package-boundary ADR.   and   are sufficient data structures; no new utility dependency is needed. Host instances own the index and watcher lifetime, consistent with Commonlib's storage-path design. Fancy Kit's runtime com",
+   "canon": "capability:incremental identity",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/design_docs/file_path_index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "  builds a candidate state and publishes it only after validation succeeds. A failed replacement leaves the previous data structure intact, while the host can still mark that structure unavailable. Returning arrays must not expose internal mutable sets. Candidate results are sorted using the same st",
+   "canon": "capability:internal mutable",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/design_docs/file_path_index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "When   is false, the CLI adapter does not provide the indexed   capability. Whole-name requests use the existing fresh CLI enumeration, and candidate queries use the base fallback. Queries never start a watcher in this mode. This applies to the current  ,  , and   commands. Do not retain a name snap",
+   "canon": "capability:indexed   capability.",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/design_docs/file_path_index.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "- Current-directory lookup alone is a smaller correction and remains useful for freshness checks. It does not provide the shared inventory used by other name-list consumers.",
+   "canon": "capability:shared inventory",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 13344,
+ "size_kb": 36369,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1330,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

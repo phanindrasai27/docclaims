@@ -1,0 +1,83 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "tamaratran/fast-jev-compaction",
+  "n_docs": 1,
+  "n_units": 3,
+  "E1": 0,
+  "E2": 1,
+  "E3": 2,
+  "U": 0,
+  "checkable": 3,
+  "met": 1,
+  "met_share_of_checkable": 0.3333,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "INSTALL": {
+    "E3": 1
+   },
+   "USAGE": {
+    "E2": 1
+   },
+   "CONFIG": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": false,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 61,
+   "kind": "code_block",
+   "type": "INSTALL",
+   "body": "npm install fast-jev-compaction\nexport TYPESAFE_API_KEY=...",
+   "cmd": "npm install fast-jev-compaction (npm)",
+   "status": "E3",
+   "evidence": "no CI step installs the documented artifact from the registry"
+  },
+  {
+   "file": "README.md",
+   "line": 66,
+   "kind": "code_block",
+   "type": "USAGE",
+   "body": "import { compactMessages, reductionRatio, type Message } from 'fast-jev-compaction';\n\nconst transcript: Message[] = [\n  { role: 'user', text: 'Fix the failing test. Never edit src/generated.', toolUses: [] },\n  {\n    role: 'assistant',\n    text: '',\n    toolUses: [{ tool_use_id: 'toolu_1', tool: 'Read', input: { file_path: 'src/a.ts' } }],\n  },\n  { role: 'user', text: '', toolUses: [], toolResults: [{ tool_use_id: 'toolu_1', text: '\u2026file\u2026' }] },\n  // \u2026\n];\n\nconst result = await compactMessages(transcript, { preserveRecentMessages: 4 });\nconsole.log(result.messages, result.decisions, result.stats);\nif (reductionRatio(result) < 0.25) {\n  // not worth it: keep the original transcript, or summarize instead\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "tests exercise the same API (compactMessages, reductionRatio) in tests/fast-jev-compaction.test.ts"
+  },
+  {
+   "file": "README.md",
+   "line": 141,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"env\": { \"CLAUDE_CODE_ENABLE_FUNCTION_HOOKS\": \"1\", \"TYPESAFE_API_KEY\": \"<your key>\" } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8083,
+ "size_kb": 245,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 26,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

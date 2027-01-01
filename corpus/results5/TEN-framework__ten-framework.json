@@ -1,0 +1,908 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "TEN-framework/ten-framework",
+  "n_docs": 38,
+  "n_units": 85,
+  "E1": 0,
+  "E2": 4,
+  "E3": 81,
+  "U": 0,
+  "checkable": 85,
+  "met": 4,
+  "met_share_of_checkable": 0.0471,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E2": 1,
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 73,
+    "E2": 3
+   },
+   "OUTPUT": {
+    "E3": 6
+   },
+   "COMPAT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "1. Run the TEN backend on any container-friendly platform (a VM with Docker, Fly.io, Render, ECS, Cloud Run, or similar). Use the example Docker image without modifying it and expose port   from that service.",
+   "canon": "capability:port   from",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/ai/L1/02_architecture.md",
+   "line": 48,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"predefined_graphs\": [{\n      \"name\": \"voice_assistant\",\n      \"auto_start\": true,\n      \"graph\": {\n        \"nodes\": [\n          {\"type\": \"extension\", \"name\": \"stt\", \"addon\": \"deepgram_asr_python\", \"property\": {}},\n          {\"type\": \"extension\", \"name\": \"llm\", \"addon\": \"openai_llm2_python\", \"property\": {}},\n          {\"type\": \"extension\", \"name\": \"tts\", \"addon\": \"elevenlabs_tts2_python\", \"property\": {}}\n        ],\n        \"connections\": [...]\n      }\n    }]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/03_code_map.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"api\": {\"interface\": [{\"import_uri\": \"../../system/ten_ai_base/api/tts-interface.json\"}]}}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/04_conventions.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"params\": {\"api_key\": \"${env:DEEPGRAM_API_KEY}\", \"region\": \"${env:AZURE_REGION|}\"}}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/05_workflows.md",
+   "line": 72,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\"type\": \"extension\", \"name\": \"my_tts\", \"addon\": \"my_tts_python\",\n    \"extension_group\": \"tts\",\n    \"property\": {\"params\": {\"api_key\": \"${env:MY_API_KEY}\"}}}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/05_workflows.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\"extension\": \"my_tts\",\n    \"data\": [{\"name\": \"tts_text_input\", \"source\": [{\"extension\": \"main\"}]}],\n    \"audio_frame\": [{\"name\": \"pcm_frame\", \"dest\": [{\"extension\": \"agora_rtc\"}]}]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/05_workflows.md",
+   "line": 86,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "   {\"path\": \"../../../ten_packages/extension/my_tts_python\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 21,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"request_id\": \"uuid\",\n  \"channel_name\": \"test_channel\",\n  \"user_uid\": 176573,\n  \"graph_name\": \"voice_assistant\",\n  \"properties\": {\n    \"llm\": {\"model\": \"gpt-4o-mini\"}\n  },\n  \"timeout\": 60\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"extension\": \"main\", \"cmd\": [\n  {\"names\": [\"tool_register\"], \"dest\": [{\"extension\": \"llm\"}]},\n  {\"names\": [\"on_user_joined\"], \"source\": [{\"extension\": \"agora_rtc\"}]}\n]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 55,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"extension\": \"llm\", \"data\": [\n  {\"name\": \"text_data\", \"source\": [{\"extension\": \"main\"}]},\n  {\"name\": \"text_data\", \"dest\": [{\"extension\": \"tts\"}]}\n]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 67,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"extension\": \"agora_rtc\", \"audio_frame\": [\n  {\"name\": \"pcm_frame\", \"dest\": [{\"extension\": \"stt\"}]}\n]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"extension\": \"agora_rtc\", \"video_frame\": [\n  {\"name\": \"video_frame\", \"dest\": [{\"extension\": \"vision\"}]}\n]}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/06_interfaces.md",
+   "line": 139,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"api\": {\n    \"interface\": [\n      {\"import_uri\": \"../../system/ten_ai_base/api/tts-interface.json\"}\n    ],\n    \"property\": {\n      \"properties\": {\n        \"params\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"api_key\": {\"type\": \"string\"},\n            \"model\": {\"type\": \"string\"},\n            \"sample_rate\": {\"type\": \"int32\"}\n          }\n        }\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/08_security.md",
+   "line": 17,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"api_key\": \"${env:DEEPGRAM_API_KEY}\",\n  \"region\": \"${env:AZURE_REGION|eastus}\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/asr_plugin_design_review.md",
+   "line": 322,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"managed-by-the-base-class\",\n  \"text\": \"hello\",\n  \"final\": false,\n  \"start_ms\": 0,\n  \"duration_ms\": 120,\n  \"language\": \"en-US\",\n  \"words\": [],\n  \"metadata\": {\n    \"session_id\": \"session-123\",\n    \"asr_info\": {\n      \"vendor\": \"vendor-name\"\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/asr_plugin_design_review.md",
+   "line": 538,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"vendor_info\": {\n    \"vendor\": \"vendor-name\",\n    \"code\": \"vendor-native-code-as-a-string\",\n    \"message\": \"vendor-native-message\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/deployment.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "services:\n  ten_agent_dev:\n    image: ghcr.io/ten-framework/ten_agent_build:0.7.14\n    container_name: ten_agent_dev\n    ports:\n      - \"49483:49483\"   # TMAN Designer\n      - \"3000:3000\"     # Playground\n      - \"8000-9001:8000-9001\"  # API + worker range\n    volumes:\n      - .:/app\n    environment:\n      - LOG_PATH=${LOG_PATH}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (services, image)"
+  },
+  {
+   "file": "docs/ai/L1/L2/deployment.md",
+   "line": 99,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "server {\n    listen [::]:443 ssl ipv6only=on;\n    listen 443 ssl;\n    ssl_certificate /etc/letsencrypt/live/oai.agora.io/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/oai.agora.io/privkey.pem;\n    include /etc/letsencrypt/options-ssl-nginx.conf;\n    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;\n\n    # API endpoints\n    location ~ ^/(health|ping|token|start|stop|graphs|list)(/|$) {\n        proxy_pass http://localhost:8080;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    # Playground (with WebSocket upgrade)\n    location / {\n        proxy_pass http://localhost:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n    }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/deployment.md",
+   "line": 152,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// In property.json\n{\n  \"ten\": {\n    \"exporter\": {\n      \"enabled\": true,\n      \"type\": \"prometheus\",\n      \"prometheus\": {\n        \"listen_address\": \"0.0.0.0\",\n        \"listen_port\": 49484\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/deployment.md",
+   "line": 174,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// In property.json\n{\n  \"ten\": {\n    \"exporter\": {\n      \"enabled\": true,\n      \"type\": \"otlp\",\n      \"otlp\": {\n        \"endpoint\": \"http://otel-collector:4317\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 105,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"extension\",\n  \"name\": \"my_vendor_tts_python\",\n  \"version\": \"0.1.0\",\n  \"dependencies\": [\n    {\"type\": \"system\", \"name\": \"ten_runtime_python\", \"version\": \"0.11\"}\n  ],\n  \"api\": {\n    \"interface\": [\n      {\"import_uri\": \"../../system/ten_ai_base/api/tts-interface.json\"}\n    ],\n    \"property\": {\n      \"properties\": {\n        \"dump\": {\"type\": \"bool\"},\n        \"dump_path\": {\"type\": \"string\"},\n        \"params\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"api_key\": {\"type\": \"string\"},\n            \"base_url\": {\"type\": \"string\"},\n            \"model\": {\"type\": \"string\"},\n            \"sample_rate\": {\"type\": \"int32\"}\n          }\n        }\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 140,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"params\": {\n    \"api_key\": \"${env:MY_VENDOR_API_KEY}\",\n    \"model\": \"default-model\",\n    \"sample_rate\": 24000\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 360,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"uuid\",\n  \"text\": \"hello world\",\n  \"final\": true,\n  \"start_ms\": 120,\n  \"duration_ms\": 340,\n  \"language\": \"en-US\",\n  \"metadata\": {\n    \"session_id\": \"session-123\",\n    \"asr_info\": {\n      \"vendor\": \"xai\",\n      \"locked\": false\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 380,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"module\": \"tts\",\n  \"code\": -1000,\n  \"message\": \"Unauthorized\",\n  \"vendor_info\": {\n    \"vendor\": \"xai\",\n    \"code\": \"401\",\n    \"message\": \"Unauthorized\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 447,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// tts_audio_start\n{\"request_id\": \"req1\", \"metadata\": {\"session_id\": \"sess1\", \"turn_id\": 1}}\n\n// tts_audio_end\n{\n  \"request_id\": \"req1\",\n  \"request_event_interval_ms\": 1500,\n  \"request_total_audio_duration_ms\": 3200,\n  \"reason\": 1,\n  \"metadata\": {\"session_id\": \"sess1\", \"turn_id\": 1}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 475,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// tts_flush (incoming signal)\n{\"flush_id\": \"flush_abc123\", \"metadata\": {\"session_id\": \"sess1\"}}\n\n// tts_flush_end (your extension's response \u2014 sent automatically by base class)\n{\"flush_id\": \"flush_abc123\", \"metadata\": {\"session_id\": \"sess1\"}}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 541,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"predefined_graphs\": [{\n      \"name\": \"voice_assistant\",\n      \"graph\": {\n        \"nodes\": [\n          {\"name\": \"tts\", \"addon\": \"my_vendor_tts_python\",\n           \"property\": {\"params\": {\"model\": \"high-quality\", \"sample_rate\": 24000}}}\n        ],\n        \"connections\": [...]\n      }\n    }]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 564,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dump\": true,\n  \"dump_path\": \"./tests/dump_output/\",\n  \"params\": {\"key\": \"${env:MY_VENDOR_API_KEY}\", \"sample_rate\": 16000}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 592,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"params\": {\n    \"key\": \"${env:ELEVENLABS_TTS_KEY}\",\n    \"model_id\": \"eleven_turbo_v2_5\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 602,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dump\": true,\n  \"dump_path\": \"./tests/keep_dump_output/\",\n  \"params\": {\n    \"sample_rate\": 16000,\n    \"key\": \"${env:ELEVENLABS_TTS_KEY}\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 614,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dump\": true,\n  \"dump_path\": \"./tests/keep_dump_output/\",\n  \"params\": {\n    \"sample_rate\": 24000,\n    \"key\": \"${env:ELEVENLABS_TTS_KEY}\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/extension_development.md",
+   "line": 626,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"params\": {\"key\": \"\"}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [...]\n    },\n    \"predefined_graphs\": [\n      {\n        \"name\": \"voice_assistant\",\n        \"auto_start\": true,\n        \"graph\": {\n          \"nodes\": [...],\n          \"connections\": [...]\n        }\n      }\n    ]\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 40,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"extension\",\n  \"name\": \"stt\",\n  \"addon\": \"deepgram_asr_python\",\n  \"extension_group\": \"stt\",\n  \"property\": {\n    \"params\": {\n      \"api_key\": \"${env:DEEPGRAM_API_KEY}\",\n      \"model\": \"nova-2\",\n      \"language\": \"en-US\",\n      \"sample_rate\": 16000\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 69,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"extension\": \"main_control\",\n  \"cmd\": [\n    {\"names\": [\"flush\"], \"dest\": [{\"extension\": \"llm\"}, {\"extension\": \"tts\"}]},\n    {\"names\": [\"on_user_joined\"], \"source\": [{\"extension\": \"agora_rtc\"}]}\n  ],\n  \"data\": [\n    {\"name\": \"text_data\", \"source\": [{\"extension\": \"llm\"}]},\n    {\"name\": \"text_data\", \"dest\": [{\"extension\": \"tts\"}]}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 94,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"name\": \"voice_assistant\",\n  \"auto_start\": false,\n  \"graph\": {\n    \"nodes\": [\n      {\n        \"type\": \"extension\", \"name\": \"agora_rtc\", \"addon\": \"agora_rtc\",\n        \"extension_group\": \"default\",\n        \"property\": {\"app_id\": \"${env:AGORA_APP_ID}\", \"channel\": \"default\"}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"stt\", \"addon\": \"deepgram_asr_python\",\n        \"extension_group\": \"stt\",\n        \"property\": {\"params\": {\"api_key\": \"${env:DEEPGRAM_API_KEY}\", \"model\": \"nova-2\"}}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"llm\", \"addon\": \"openai_llm2_python\",\n        \"extension_group\": \"chatgpt\",\n        \"property\": {\"api_key\": \"${env:OPENAI_API_KEY}\", \"model\": \"${env:OPENAI_MODEL}\"}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"tts\", \"addon\": \"elevenlabs_tts2_python\",\n        \"extension_group\": \"tts\",\n        \"property\": {\"params\": {\"api_key\": \"${env:ELEVENLABS_TTS_KEY}\"}}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"main_control\", \"addon\": \"main_python\",\n        \"extension_group\": \"control\",\n        \"property\": {}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"message_collector\", \"addon\": \"message_collector2\",\n        \"extension_group\": \"transcriber\",\n        \"property\": {}\n      },\n      {\n        \"type\": \"extension\", \"name\": \"streamid_adapter\", \"addon\": \"streamid_adapter\",\n        \"property\": {}\n      }\n    ],\n    \"connections\": [\n      {\n        \"extension\": \"main_control\",\n        \"cmd\": [\n          {\"names\": [\"on_user_joined\", \"on_user_left\"], \"source\": [{\"extension\": \"agora_rtc\"}]}\n        ],\n        \"data\": [\n          {\"name\": \"asr_result\", \"source\": [{\"extension\": \"stt\"}]}\n        ]\n      },\n      {\n        \"extension\": \"agora_rtc\",\n        \"audio_frame\": [\n          {\"name\": \"pcm_frame\", \"dest\": [{\"extension\": \"streamid_adapter\"}]},\n          {\"name\": \"pcm_frame\", \"source\": [{\"extension\": \"tts\"}]}\n        ],\n        \"data\": [\n          {\"name\": \"data\", \"source\": [{\"extension\": \"message_collector\"}]}\n        ]",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 184,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "// CORRECT \u2014 split at agora_rtc (source)\n{\n  \"extension\": \"agora_rtc\",\n  \"audio_frame\": [\n    {\"name\": \"pcm_frame\", \"dest\": [\n      {\"extension\": \"stt\"},\n      {\"extension\": \"vad\"}\n    ]}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 332,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dependencies\": [\n    {\"path\": \"../../../ten_packages/extension/my_vendor_tts_python\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/graph_configuration.md",
+   "line": 342,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dependencies\": [\n    {\"type\": \"extension\", \"name\": \"agora_rtc\", \"version\": \"=0.23.9-t1\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/testing.md",
+   "line": 194,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"dump\": true,\n  \"dump_path\": \"./tests/keep_dump_output/\",\n  \"params\": {\n    \"sample_rate\": 16000,\n    \"api_key\": \"${env:MY_VENDOR_API_KEY}\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/testing.md",
+   "line": 265,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"params\": {\n    \"key\": \"${env:DEEPGRAM_API_KEY}\",\n    \"model\": \"nova-2\",\n    \"sample_rate\": 16000,\n    \"encoding\": \"linear16\",\n    \"language\": \"en-US\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ai/L1/L2/testing.md",
+   "line": 285,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"app\",\n  \"name\": \"tts_guarder\",\n  \"version\": \"0.1.0\",\n  \"dependencies\": [\n    {\"path\": \"../../ten_packages/extension/{{extension_name}}\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [\n        {\n          \"matchers\": [\n            {\n              \"level\": \"debug\",\n              \"category\": \"my_extension\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"plain\",\n            \"colored\": true\n          },\n          \"emitter\": {\n            \"type\": \"console\",\n            \"config\": {\n              \"stream\": \"stdout\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 271,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"level\": \"info\",      // \u65e5\u5fd7\u7ea7\u522b: \"off\", \"debug\", \"info\", \"warn\", \"error\"\n  \"category\": \"auth\"    // \u53ef\u9009\uff1a\u65e5\u5fd7\u5206\u7c7b\uff08\u5b57\u7b26\u4e32\uff09\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 290,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"plain\",      // \u683c\u5f0f\u7c7b\u578b: \"plain\" \u6216 \"json\"\n  \"colored\": true       // \u53ef\u9009\uff1a\u662f\u5426\u542f\u7528\u989c\u8272\u8f93\u51fa\uff08\u4ec5\u5bf9 plain \u683c\u5f0f\u6709\u6548\uff09\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 306,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"console\",\n  \"config\": {\n    \"stream\": \"stdout\",  // \"stdout\" \u6216 \"stderr\"\n    \"encryption\": {      // \u53ef\u9009\uff1a\u52a0\u5bc6\u914d\u7f6e\n      \"enabled\": true,\n      \"algorithm\": \"AES-CTR\",\n      \"params\": {\n        \"key\": \"your-encryption-key\",\n        \"nonce\": \"your-nonce\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 325,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"file\",\n  \"config\": {\n    \"path\": \"/path/to/logfile.log\",  // \u65e5\u5fd7\u6587\u4ef6\u8def\u5f84\n    \"encryption\": {                  // \u53ef\u9009\uff1a\u52a0\u5bc6\u914d\u7f6e\n      \"enabled\": true,\n      \"algorithm\": \"AES-CTR\",\n      \"params\": {\n        \"key\": \"your-encryption-key\",\n        \"nonce\": \"your-nonce\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 346,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"otlp\",\n  \"config\": {\n    \"endpoint\": \"http://localhost:4317\",  // OTLP \u63a5\u6536\u7aef\u70b9\u5730\u5740\n    \"protocol\": \"grpc\",                   // \u53ef\u9009\uff1a\u4f20\u8f93\u534f\u8bae\uff0c\"grpc\"\uff08\u9ed8\u8ba4\uff09\u6216 \"http\"\n    \"headers\": {                          // \u53ef\u9009\uff1a\u81ea\u5b9a\u4e49 HTTP \u5934\n      \"Authorization\": \"Bearer token\",\n      \"X-Custom-Header\": \"value\"\n    },\n    \"service_name\": \"my-service\"          // \u53ef\u9009\uff1a\u670d\u52a1\u540d\u79f0\uff0c\u7528\u4e8e\u6807\u8bc6\u65e5\u5fd7\u6765\u6e90\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 372,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [\n        {\n          \"matchers\": [\n            {\n              \"level\": \"error\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"json\"\n          },\n          \"emitter\": {\n            \"type\": \"file\",\n            \"config\": {\n              \"path\": \"/var/log/app/errors.log\"\n            }\n          }\n        },\n        {\n          \"matchers\": [\n            {\n              \"level\": \"info\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"plain\",\n            \"colored\": true\n          },\n          \"emitter\": {\n            \"type\": \"console\",\n            \"config\": {\n              \"stream\": \"stdout\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 418,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [\n        {\n          \"matchers\": [\n            {\n              \"level\": \"debug\",\n              \"category\": \"database\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"json\"\n          },\n          \"emitter\": {\n            \"type\": \"file\",\n            \"config\": {\n              \"path\": \"/var/log/app/database.log\"\n            }\n          }\n        },\n        {\n          \"matchers\": [\n            {\n              \"level\": \"info\",\n              \"category\": \"api\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"plain\"\n          },\n          \"emitter\": {\n            \"type\": \"console\",\n            \"config\": {\n              \"stream\": \"stdout\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 465,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [\n        {\n          \"matchers\": [\n            {\n              \"level\": \"info\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"json\"\n          },\n          \"emitter\": {\n            \"type\": \"file\",\n            \"config\": {\n              \"path\": \"/secure/logs/app.log\",\n              \"encryption\": {\n                \"enabled\": true,\n                \"algorithm\": \"AES-CTR\",\n                \"params\": {\n                  \"key\": \"your-32-character-encryption-key\",\n                  \"nonce\": \"your-16-character-nonce\"\n                }\n              }\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.cn.md",
+   "line": 502,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"log\": {\n      \"handlers\": [\n        {\n          \"matchers\": [\n            {\n              \"level\": \"info\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"json\"\n          },\n          \"emitter\": {\n            \"type\": \"otlp\",\n            \"config\": {\n              \"endpoint\": \"http://localhost:4317\",\n              \"protocol\": \"grpc\",\n              \"service_name\": \"ten-framework-app\"\n            }\n          }\n        },\n        {\n          \"matchers\": [\n            {\n              \"level\": \"error\"\n            }\n          ],\n          \"formatter\": {\n            \"type\": \"json\"\n          },\n          \"emitter\": {\n            \"type\": \"otlp\",\n            \"config\": {\n              \"endpoint\": \"https://api.monitoring.example.com/v1/logs\",\n              \"protocol\": \"http\",\n              \"headers\": {\n                \"Authorization\": \"Bearer your-api-token\",\n                \"X-Environment\": \"production\"\n              },\n              \"service_name\": \"ten-framework-app\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (handlers, matchers)"
+  },
+  {
+   "file": "docs/api/log.md",
+   "line": 271,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"level\": \"info\",      // Log level: \"off\", \"debug\", \"info\", \"warn\", \"error\"\n  \"category\": \"auth\"    // Optional: log category (string)\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.md",
+   "line": 290,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"plain\",      // Format type: \"plain\" or \"json\"\n  \"colored\": true       // Optional: enable colored output (only for plain format)\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.md",
+   "line": 306,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"console\",\n  \"config\": {\n    \"stream\": \"stdout\",  // \"stdout\" or \"stderr\"\n    \"encryption\": {      // Optional: encryption configuration\n      \"enabled\": true,\n      \"algorithm\": \"AES-CTR\",\n      \"params\": {\n        \"key\": \"your-encryption-key\",\n        \"nonce\": \"your-nonce\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.md",
+   "line": 325,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"file\",\n  \"config\": {\n    \"path\": \"/path/to/logfile.log\",  // Log file path\n    \"encryption\": {                  // Optional: encryption configuration\n      \"enabled\": true,\n      \"algorithm\": \"AES-CTR\",\n      \"params\": {\n        \"key\": \"your-encryption-key\",\n        \"nonce\": \"your-nonce\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/log.md",
+   "line": 346,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"otlp\",\n  \"config\": {\n    \"endpoint\": \"http://localhost:4317\",  // OTLP receiver endpoint URL\n    \"protocol\": \"grpc\",                   // Optional: transport protocol, \"grpc\" (default) or \"http\"\n    \"headers\": {                          // Optional: custom HTTP headers\n      \"Authorization\": \"Bearer token\",\n      \"X-Custom-Header\": \"value\"\n    },\n    \"service_name\": \"my-service\"          // Optional: service name for identifying log source\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/runtime_stats.cn.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ten\": {\n    \"services\": {\n      \"telemetry\": {\n        \"enabled\": true,\n        \"metrics\": {\n          \"enabled\": true\n        }\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/runtime_stats.cn.md",
+   "line": 46,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"enabled\": true,\n  \"metrics\": {\n    \"enabled\": true,\n    \"exporter\": { \"type\": \"otlp\" }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/api/runtime_stats.cn.md",
+   "line": 75,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"metrics\": {\n    \"resourceMetrics\": [\n      {\n        \"resource\": { \"attributes\": [] },\n        \"scopeMetrics\": [\n          {\n            \"scope\": { \"name\": \"ten-framework\" },\n            \"metrics\": []\n          }\n        ]\n      }\n    ]\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (metrics, resource)"
+  },
+  {
+   "file": "docs/api/runtime_stats.cn.md",
+   "line": 129,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{ \"metrics\": { \"resourceMetrics\": [] } }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/how_to_develop_with_ext.cn.md",
+   "line": 224,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"standalone test (lldb, launch)\",\n      \"type\": \"lldb\",\n      \"request\": \"launch\",\n      \"program\": \"${workspaceFolder}/bin/my_example_ext_cpp_test\",\n      \"cwd\": \"${workspaceFolder}\"\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/how_to_develop_with_ext.cn.md",
+   "line": 401,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"standalone test (go, launch)\",\n      \"type\": \"go\",\n      \"request\": \"launch\",\n      \"mode\": \"test\",\n      \"program\": \"${workspaceFolder}/tests/\",\n      \"env\": {\n        \"CGO_LDFLAGS\": \"-L${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime/lib -L${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime_go/lib -lten_runtime -lten_runtime_go\",\n        \"LD_LIBRARY_PATH\": \"${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime/lib:${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime_go/lib\"\n      },\n      \"args\": [\"-test.v\"]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/how_to_develop_with_ext.cn.md",
+   "line": 575,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"standalone test (debugpy, launch)\",\n      \"type\": \"debugpy\",\n      \"request\": \"launch\",\n      \"python\": \"/usr/bin/python3\",\n      \"module\": \"pytest\",\n      \"args\": [\"-s\", \"${workspaceFolder}/tests/test_basic.py\"],\n      \"env\": {\n        \"TEN_ENABLE_PYTHON_DEBUG\": \"true\",\n        \"PYTHONPATH\": \"${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime_python/lib:${workspaceFolder}/.ten/app/ten_packages/system/ten_runtime_python/interface:${workspaceFolder}\"\n      },\n      \"console\": \"integratedTerminal\"\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/how_to_develop_with_ext.cn.md",
+   "line": 882,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": {\n    \"allowJs\": false,\n    \"composite\": true,\n    \"module\": \"NodeNext\",\n    \"target\": \"es6\",\n    \"moduleResolution\": \"NodeNext\",\n    \"outDir\": \"build\",\n    \"removeComments\": false,\n    \"sourceMap\": true,\n    \"noImplicitAny\": true,\n    \"noImplicitThis\": true,\n    \"noImplicitReturns\": true,\n    \"strictNullChecks\": true,\n    \"experimentalDecorators\": true,\n    \"emitDecoratorMetadata\": true,\n    \"rootDir\": \"src\",\n    \"strict\": true,\n    \"forceConsistentCasingInFileNames\": true,\n  },\n  \"exclude\": [\n    \"node_modules\"\n  ],\n  \"include\": [\n    \"src/**/*\"\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/how_to_develop_with_ext.cn.md",
+   "line": 918,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"standalone test (nodejs) (mocha, launch)\",\n      \"type\": \"node\",\n      \"request\": \"launch\",\n      \"program\": \"node_modules/mocha/bin/_mocha\",\n      \"stopOnEntry\": true,\n      \"args\": [\n        \"--no-timeouts\",\n        \"--package\",\n        \"package.json\",\n      ],\n      \"cwd\": \"${workspaceFolder}/tests\",\n      \"env\": {\n        \"NODE_PATH\": \"../.ten/app/ten_packages/system/ten_runtime_nodejs/lib:$NODE_PATH\",\n      },\n      \"runtimeArgs\": [\n        \"--expose-gc\",\n        \"--loader\",\n        \"ts-node/esm\",\n        \"--no-warnings\",\n      ]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 57,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"pipeline\": \"asr-zh-tw-std\",\n  \"options\": {\n    \"s3CusModelKey\": \"optional-custom-model-id\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 68,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"success\": true,\n  \"auth_token\": \"one-time-token\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\"status\": \"ok\"}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 285,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"url\": \"wss://asr.api.yating.tw/ws/v1/\",\n  \"dump\": false,\n  \"dump_path\": \"/tmp\",\n  \"auto_connect\": true,\n  \"params\": {\n    \"api_key\": \"${env:YATING_ASR_API_KEY|}\",\n    \"token_url\": \"https://asr.api.yating.tw/v1/token\",\n    \"pipeline\": \"asr-zh-tw-std\",\n    \"language\": \"zh-TW\",\n    \"s3_cus_model_key\": \"\",\n    \"chunk_size_bytes\": 2000,\n    \"finalize_mode\": \"empty_frame_then_reconnect\",\n    \"connect_timeout_ms\": 10000,\n    \"finalize_timeout_ms\": 15000,\n    \"reconnect_initial_delay_ms\": 500,\n    \"reconnect_max_delay_ms\": 10000,\n    \"max_reconnect_attempts\": 0,\n    \"audio_buffer_byte_limit\": 10485760\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 339,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"url\": \"wss://asr.api.yating.tw/ws/v1/\",\n  \"token_url\": \"https://asr.api.yating.tw/v1/token\",\n  \"pipeline\": \"asr-zh-tw-std\",\n  \"language\": \"zh-TW\",\n  \"custom_model\": false\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 544,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"text\": \"\u4eca\u5929\u5929\u6c23\u5f88\u597d\",\n  \"final\": true,\n  \"start_ms\": 4386,\n  \"duration_ms\": 4627,\n  \"language\": \"zh-TW\",\n  \"words\": [\n    {\n      \"word\": \"\u4eca\u5929\",\n      \"start_ms\": 4386,\n      \"duration_ms\": 1170,\n      \"stable\": true\n    }\n  ],\n  \"metadata\": {\n    \"session_id\": \"session-123\",\n    \"asr_info\": {\n      \"vendor\": \"yating\",\n      \"pipeline\": \"asr-zh-tw-std\",\n      \"locked\": false,\n      \"confidence\": 0.91\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/development/yating_asr_extension_design.md",
+   "line": 707,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"vendor_info\": {\n    \"vendor\": \"yating\",\n    \"code\": \"401\",\n    \"message\": \"sanitized vendor message\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/getting-started/quick-start.cn.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "go version\n# \u5e94\u663e\u793a: go version go1.20 \u6216\u66f4\u9ad8\u7248\u672c\n\n$env:CGO_ENABLED = \"1\"\n# Windows\u4e0b\u9700\u8981\u663e\u5f0f\u542f\u7528CGO",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/quick-start.cn.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "node --version\nnpm --version\n# \u786e\u4fdd node \u548c npm \u547d\u4ee4\u53ef\u7528",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/quick-start.md",
+   "line": 87,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "go version\n# Should display: go version go1.20 or higher\n\n$env:CGO_ENABLED = \"1\"\n# CGO must be explicitly enabled on Windows",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/quick-start.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "node --version\nnpm --version\n# Ensure node and npm commands are available",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/quick-start.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "> \ud83d\udca1 **Important**: TEN Framework currently only supports Python 3.10. It's recommended to use   or   to manage your Python environment:",
+   "canon": "compat:python3.10",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.cn.md",
+   "line": 211,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"extension\",\n  \"name\": \"stt\",\n  \"addon\": \"azure_asr_python\",\n  \"extension_group\": \"stt\",\n  \"property\": {\n    \"params\": {\n      \"key\": \"${env:AZURE_STT_KEY}\",\n      \"region\": \"${env:AZURE_STT_REGION}\",\n      \"language\": \"en-US\"\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.cn.md",
+   "line": 229,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"extension\",\n  \"name\": \"tts\",\n  \"addon\": \"minimax_tts_websocket_python\",\n  \"extension_group\": \"tts\",\n  \"property\": {\n    \"params\": {\n      \"api_key\": \"${env:MINIMAX_TTS_API_KEY|}\",\n      \"group_id\": \"${env:MINIMAX_TTS_GROUP_ID|}\",\n      \"model\": \"speech-02-turbo\",\n      \"audio_setting\": {\n        \"sample_rate\": 16000\n      },\n      \"voice_setting\": {\n        \"voice_id\": \"female-shaonv\"\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.cn.md",
+   "line": 289,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"matchers\": [{ \"level\": \"info\" }],\n  \"formatter\": { \"type\": \"json\", \"colored\": false },\n  \"emitter\": {\n    \"type\": \"otlp\",\n    \"config\": {\n      \"endpoint\": \"http://localhost:4317\",\n      \"service_name\": \"websocket-example\"\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.cn.md",
+   "line": 307,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"telemetry\": {\n    \"enabled\": true,\n    \"metrics\": {\n      \"enabled\": true,\n      \"exporter\": {\n        \"type\": \"otlp\",\n        \"config\": {\n          \"endpoint\": \"http://localhost:4317\",\n          \"service_name\": \"websocket-example\"\n        }\n      }\n    }\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.cn.md",
+   "line": 402,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u68c0\u67e5 Python \u8def\u5f84\npython -c \"import sys; print(sys.prefix)\"\n\n# \u5c06 Python DLL \u76ee\u5f55\u6dfb\u52a0\u5230 PATH\uff08\u6839\u636e\u5b9e\u9645\u8def\u5f84\u8c03\u6574\uff09\n$env:Path += \";C:\\Python310;C:\\Python310\\DLLs\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.md",
+   "line": 401,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Check Python path\npython -c \"import sys; print(sys.prefix)\"\n\n# Add Python DLL directory to PATH (adjust to your actual path)\n$env:Path += \";C:\\Python310;C:\\Python310\\DLLs\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/getting-started/websocket-voice-assistant-quick-start.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This guide helps you run a complete voice assistant demo locally. It supports real-time voice conversations and tool calling. The demo includes:",
+   "canon": "capability:real-time voice",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 11303,
+ "size_kb": 129103,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 31615,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

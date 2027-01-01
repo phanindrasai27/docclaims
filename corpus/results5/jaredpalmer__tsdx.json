@@ -1,0 +1,310 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "jaredpalmer/tsdx",
+  "n_docs": 3,
+  "n_units": 25,
+  "E1": 0,
+  "E2": 7,
+  "E3": 17,
+  "U": 1,
+  "checkable": 24,
+  "met": 7,
+  "met_share_of_checkable": 0.2917,
+  "uncheckable_share": 0.04,
+  "by_type": {
+   "CLI": {
+    "E2": 6
+   },
+   "CONFIG": {
+    "E3": 12
+   },
+   "OUTPUT": {
+    "E3": 4
+   },
+   "CAPABILITY": {
+    "E2": 1,
+    "E3": 1
+   },
+   "PERF_EVAL": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 77,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsdx build\n\n# Skip cleaning dist folder\ntsdx build --no-clean",
+   "cmd": "tsdx build",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 90,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsdx dev",
+   "cmd": "tsdx dev",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Run tests once\ntsdx test\n\n# Watch mode\ntsdx test --watch\n\n# With coverage\ntsdx test --coverage\n\n# Update snapshots\ntsdx test --update",
+   "cmd": "tsdx test",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 118,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Lint src and test directories (default)\ntsdx lint\n\n# Lint specific paths\ntsdx lint src lib\n\n# Auto-fix issues\ntsdx lint --fix\n\n# Use custom config\ntsdx lint --config .oxlintrc.json",
+   "cmd": "tsdx lint",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 136,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "# Format all files\ntsdx format\n\n# Check formatting without changes\ntsdx format --check\n\n# Format specific paths\ntsdx format src test",
+   "cmd": "tsdx format",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 151,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "tsdx typecheck\n\n# Watch mode\ntsdx typecheck --watch",
+   "cmd": "tsdx typecheck",
+   "status": "E2",
+   "evidence": "declared entry point tsdx invoked in tests"
+  },
+  {
+   "file": "README.md",
+   "line": 220,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"module\",\n  \"main\": \"./dist/index.cjs\",\n  \"module\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./dist/index.d.ts\",\n        \"default\": \"./dist/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/index.d.cts\",\n        \"default\": \"./dist/index.cjs\"\n      }\n    },\n    \"./package.json\": \"./package.json\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 260,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"strict\": true,\n    \"declaration\": true,\n    \"declarationMap\": true\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 292,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"rules\": {\n    \"no-unused-vars\": \"warn\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 304,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"indentWidth\": 2,\n  \"lineWidth\": 100\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 343,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Build the package\nbun run build\n\n# Publish to npm\nnpm publish",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Modern TypeScript library development, simplified. TSDX provides a zero-config CLI that helps you develop, test, and publish TypeScript packages with ease.",
+   "canon": "capability:zero-config cli",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_EVAL",
+   "text": "> **TSDX 2.0** is a complete rewrite using modern, high-performance Rust-based tooling. See the Migration Guide if upgrading from v0.x",
+   "canon": "perf:high-performance",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Bun provides significantly faster package installation and script execution. It's compatible with npm packages and the Node.js ecosystem.",
+   "canon": "capability:significantly faster",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "CLAUDE.md",
+   "line": 11,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "bun install              # Install dependencies\nbun run build            # Build CLI with bunchee\nbun run dev              # Watch mode (rebuilds on changes)\nbun run test             # Run all tests with vitest\nbun run test:watch       # Run tests in watch mode\nbun run test test/cli.test.ts   # Run a specific test file\nbun run lint             # Lint with oxlint\nbun run typecheck        # TypeScript type checking\nbun run format           # Format with oxfmt\nbun run format:check     # Check formatting",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 36,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"scripts\": {\n    \"dev\": \"tsdx dev\",\n    \"build\": \"tsdx build\",\n    \"test\": \"tsdx test\",\n    \"lint\": \"tsdx lint\",\n    \"format\": \"tsdx format\",\n    \"typecheck\": \"tsdx typecheck\",\n    \"prepublishOnly\": \"bun run build\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 54,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Remove old dependencies\nbun remove tsdx rollup @rollup/plugin-* babel-* @babel/* jest ts-jest eslint @typescript-eslint/* prettier husky lint-staged\n\n# Add new tsdx\nbun add -D tsdx typescript",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 112,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"lib\": [\"ES2022\", \"DOM\"],\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true,\n    \"forceConsistentCasingInFileNames\": true,\n    \"declaration\": true,\n    \"declarationMap\": true,\n    \"outDir\": \"./dist\",\n    \"rootDir\": \"./src\",\n    \"resolveJsonModule\": true,\n    \"isolatedModules\": true,\n    \"noEmit\": true\n  },\n  \"include\": [\"src\"],\n  \"exclude\": [\"node_modules\", \"dist\"]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 140,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"module\",\n  \"main\": \"./dist/index.cjs\",\n  \"module\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./dist/index.d.ts\",\n        \"default\": \"./dist/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/index.d.cts\",\n        \"default\": \"./dist/index.cjs\"\n      }\n    },\n    \"./package.json\": \"./package.json\"\n  },\n  \"files\": [\"dist\", \"src\"],\n  \"engines\": {\n    \"node\": \">=20\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 168,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Install dependencies\nbun install\n\n# Run tests\nbun run test\n\n# Build\nbun run build\n\n# Lint\nbun run lint",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 298,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"semi\": true,\n  \"singleQuote\": true,\n  \"tabWidth\": 2\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 317,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node: [12, 14, 16]\n    steps:\n      - uses: actions/checkout@v3\n      - uses: actions/setup-node@v3\n        with:\n          node-version: ${{ matrix.node }}\n      - run: yarn install\n      - run: yarn build\n      - run: yarn test",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 335,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "jobs:\n  build:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        node: ['20', '22']\n        os: [ubuntu-latest, windows-latest, macos-latest]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: oven-sh/setup-bun@v2\n        with:\n          bun-version: latest\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node }}\n      - run: bun install\n      - run: bun run lint\n      - run: bun run typecheck\n      - run: bun run build\n      - run: bun run test",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 422,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"compilerOptions\": {\n    \"moduleResolution\": \"bundler\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "MIGRATION.md",
+   "line": 433,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"type\": \"module\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 11453,
+ "size_kb": 4276,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 86,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

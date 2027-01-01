@@ -1,0 +1,337 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "VSCodeVim/Vim",
+  "n_docs": 3,
+  "n_units": 28,
+  "E1": 0,
+  "E2": 19,
+  "E3": 7,
+  "U": 2,
+  "checkable": 26,
+  "met": 19,
+  "met_share_of_checkable": 0.7308,
+  "uncheckable_share": 0.0714,
+  "by_type": {
+   "CONFIG": {
+    "E2": 16,
+    "E3": 7
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "CAPABILITY": {
+    "E2": 3
+   },
+   "ENDORSE": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 84,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"vim.easymotion\": true,\n  \"vim.incsearch\": true,\n  \"vim.useSystemClipboard\": true,\n  \"vim.useCtrlKeys\": true,\n  \"vim.hlsearch\": true,\n  \"vim.insertModeKeyBindings\": [\n    {\n      \"before\": [\"j\", \"j\"],\n      \"after\": [\"<Esc>\"]\n    }\n  ],\n  \"vim.normalModeKeyBindingsNonRecursive\": [\n    {\n      \"before\": [\"<leader>\", \"d\"],\n      \"after\": [\"d\", \"d\"]\n    },\n    {\n      \"before\": [\"<C-n>\"],\n      \"commands\": [\":nohl\"]\n    },\n    {\n      \"before\": [\"K\"],\n      \"commands\": [\"lineBreakInsert\"],\n      \"silent\": true\n    }\n  ],\n  \"vim.leader\": \"<space>\",\n  \"vim.handleKeys\": {\n    \"<C-a>\": false,\n    \"<C-f>\": false\n  },\n  // To improve performance\n  \"extensions.experimental.affinity\": {\n    \"vscodevim.vim\": 1\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (before, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 182,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.insertModeKeyBindings\": [\n        {\n            \"before\": [\"j\", \"j\"],\n            \"after\": [\"<Esc>\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (before, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 193,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.normalModeKeyBindings\": [\n        {\n            \"before\": [\"\u00a3\"],\n            \"after\": [\"#\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.normalModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 204,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.normalModeKeyBindings\": [\n        {\n            \"before\": [\":\"],\n            \"commands\": [\n                \"workbench.action.showCommands\",\n            ],\n            \"silent\": true\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.normalModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 218,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.normalModeKeyBindings\": [\n        {\n            \"before\": [\"<leader>\", \"m\"],\n            \"commands\": [\n                \"bookmarks.toggle\"\n            ]\n        },\n        {\n            \"before\": [\"<leader>\", \"b\"],\n            \"commands\": [\n                \"bookmarks.list\"\n            ]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.normalModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 237,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.normalModeKeyBindings\": [\n        {\n            \"before\":[\"<C-n>\"],\n            \"commands\": [\n                \":nohl\",\n            ]\n        },\n        {\n            \"before\": [\"<leader>\", \"w\"],\n            \"commands\": [\n                \"workbench.action.files.save\",\n            ]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.normalModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 256,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.operatorPendingModeKeyBindings\": [\n        {\n            \"before\": [\"{\"],\n            \"after\": [\"w\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (before, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 267,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.operatorPendingModeKeyBindings\": [\n        {\n            \"before\": [\"L\"],\n            \"after\": [\"$\"]\n        },\n        {\n            \"before\": [\"H\"],\n            \"after\": [\"^\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (before, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 282,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.visualModeKeyBindings\": [\n        {\n            \"before\": [\n                \">\"\n            ],\n            \"commands\": [\n                \"editor.action.indentLines\"\n            ]\n        },\n        {\n            \"before\": [\n                \"<\"\n            ],\n            \"commands\": [\n                \"editor.action.outdentLines\"\n            ]\n        },\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.visualModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 305,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.visualModeKeyBindings\": [\n        {\n            \"before\": [\n                \"<leader>\", \"v\", \"i\", \"m\"\n            ],\n            \"commands\": [\n                {\n                    \"command\": \"git.clone\",\n                    \"args\": [ \"https://github.com/VSCodeVim/Vim.git\" ]\n                }\n            ]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.visualModeKeyBindings, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 326,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.normalModeKeyBindingsNonRecursive\": [\n        {\n            \"before\": [\"j\"],\n            \"after\": [\"k\"]\n        },\n        {\n            \"before\": [\"k\"],\n            \"after\": [\"j\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.normalModeKeyBindingsNonRecursive, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 341,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.operatorPendingModeKeyBindingsNonRecursive\": [\n        {\n            \"before\": [\"(\"],\n            \"after\": [\"i(\"]\n        }\n    ]",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (before, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 352,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.visualModeKeyBindingsNonRecursive\": [\n        {\n            \"before\": [\n                \"p\",\n            ],\n            \"after\": [\n                \"p\",\n                \"g\",\n                \"v\",\n                \"y\"\n            ]\n        }\n    ],",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (vim.visualModeKeyBindingsNonRecursive, before)"
+  },
+  {
+   "file": "README.md",
+   "line": 406,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"key\": \"YOUR_KEY_COMBINATION\",\n  \"command\": \"vim.remap\",\n  \"when\": \"inputFocus && vim.mode == 'VIM_MODE_YOU_WANT_TO_REBIND'\",\n  \"args\": {\n    \"after\": [\"YOUR_VIM_ACTION\"]\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (command, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 419,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"key\": \"ctrl+shift+y\",\n  \"command\": \"vim.remap\",\n  \"when\": \"inputFocus && vim.mode == 'Normal'\",\n  \"args\": {\n    \"after\": [\"y\", \"y\"]\n  }\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (command, after)"
+  },
+  {
+   "file": "README.md",
+   "line": 454,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "\"when\": \"vim.mode == 'Normal' || vim.mode == 'Visual'\",",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 516,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "    \"vim.statusBarColorControl\": true,\n    \"vim.statusBarColors.normal\": [\"#8FBCBB\", \"#434C5E\"],\n    \"vim.statusBarColors.insert\": \"#BF616A\",\n    \"vim.statusBarColors.visual\": \"#B48EAD\",\n    \"vim.statusBarColors.visualline\": \"#B48EAD\",\n    \"vim.statusBarColors.visualblock\": \"#A3BE8C\",\n    \"vim.statusBarColors.replace\": \"#D08770\",\n    \"vim.statusBarColors.commandlineinprogress\": \"#007ACC\",\n    \"vim.statusBarColors.searchinprogressmode\": \"#007ACC\",\n    \"vim.statusBarColors.easymotionmode\": \"#007ACC\",\n    \"vim.statusBarColors.easymotioninputmode\": \"#007ACC\",\n    \"vim.statusBarColors.surroundinputmode\": \"#007ACC\",",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 697,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      \"vim.autoSwitchInputMethod.enable\": true,\n      \"vim.autoSwitchInputMethod.defaultIM\": \"com.apple.keylayout.US\",\n      \"vim.autoSwitchInputMethod.obtainIMCmd\": \"/usr/local/bin/im-select\",\n      \"vim.autoSwitchInputMethod.switchIMCmd\": \"/usr/local/bin/im-select {im}\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 708,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "      \"vim.autoSwitchInputMethod.enable\": true,\n      \"vim.autoSwitchInputMethod.defaultIM\": \"1033\",\n      \"vim.autoSwitchInputMethod.obtainIMCmd\": \"D:\\\\bin\\\\im-select.exe\",\n      \"vim.autoSwitchInputMethod.switchIMCmd\": \"D:\\\\bin\\\\im-select.exe {im}\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 800,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"key\": \"shift+;\",\n    \"command\": \"vim.showQuickpickCmdLine\",\n    \"when\": \"editorTextFocus && vim.mode != 'Insert'\"\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 810,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"key\": \"shift+;\",\n    \"command\": \"vim.showQuickpickCmdLine\",\n    \"when\": \"inZenMode && vim.mode != 'Insert'\"\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 823,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  {\n    \"key\": \"up\",\n    \"command\": \"cursorUp\",\n    \"when\": \"editorTextFocus && vim.active && !inDebugRepl && !suggestWidgetMultipleSuggestions && !suggestWidgetVisible\"\n  },\n  {\n    \"key\": \"down\",\n    \"command\": \"cursorDown\",\n    \"when\": \"editorTextFocus && vim.active && !inDebugRepl && !suggestWidgetMultipleSuggestions && !suggestWidgetVisible\"\n  },\n  {\n    \"key\": \"k\",\n    \"command\": \"cursorUp\",\n    \"when\": \"editorTextFocus && vim.active && !inDebugRepl && vim.mode == 'Normal' && !suggestWidgetMultipleSuggestions && !suggestWidgetVisible\"\n  },\n  {\n    \"key\": \"j\",\n    \"command\": \"cursorDown\",\n    \"when\": \"editorTextFocus && vim.active && !inDebugRepl && vim.mode == 'Normal' && !suggestWidgetMultipleSuggestions && !suggestWidgetVisible\"\n  }",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (command, command)"
+  },
+  {
+   "file": "README.md",
+   "line": 856,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "  \"extensions.experimental.affinity\": {\n    \"vscodevim.vim\": 1\n  }",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "> :warning: Experimental feature. Please leave feedback on neovim integration here.",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "It is highly recommended to remap keys using vim commands like   (see here). But sometimes the usual remapping commands are not enough as they do not support every key combination possible (for example   or  ). In this case it is possible to create new keybindings inside keybindings.json. To do so: ",
+   "canon": "capability:every key",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "ENDORSE",
+   "text": "Here are all the modes used by VSCodeVim:",
+   "canon": "endorse:used by",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Based on vim-indent-object, it allows for treating blocks of code at the current indentation level as text objects. Useful in languages that don't use braces around statements (e.g. Python).",
+   "canon": "capability:for treating",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Based on vim-sneak, it allows for jumping to any location specified by two characters.",
+   "canon": "capability:for jumping",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 15224,
+ "size_kb": 23625,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 333,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

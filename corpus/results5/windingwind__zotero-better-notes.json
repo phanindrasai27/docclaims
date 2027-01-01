@@ -1,0 +1,121 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "windingwind/zotero-better-notes",
+  "n_docs": 3,
+  "n_units": 7,
+  "E1": 0,
+  "E2": 2,
+  "E3": 5,
+  "U": 0,
+  "checkable": 7,
+  "met": 2,
+  "met_share_of_checkable": 0.2857,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E2": 2,
+    "E3": 1
+   },
+   "CONFIG": {
+    "E3": 4
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "BN supports direct markdown paste. You can paste markdown content into the note editor, and it will be converted to the rich text format automatically.",
+   "canon": "capability:direct markdown",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The Zotero-GPT plugin provides GPT Integration. If you also have Better Notes installed, you can wake up its chatting pane in the note editor and insert/modify content in the note.",
+   "canon": "capability:gpt integration.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Most of the time, it is recommended to use the   API to interact with the content of the note, as it supports undo/redo and other features provided by editor. The   API provides a set of powerful functions to analyze and manipulate the content in the note editor. Most of them needs an   instance as ",
+   "canon": "capability:undo/redo and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/about-note-template.md",
+   "line": 13,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# This template is specifically for importing/sharing, using better\n# notes 'import from clipboard': copy the content and\n# goto Zotero menu bar, click Tools->New Template from Clipboard.\n# Do not copy-paste this to better notes template editor directly.\nname: \"[Text] Current Time\"\ncontent: |-\n  // @use-markdown\n  // @author windingwind\n  // @link https://github.com/windingwind/zotero-better-notes/blob/master/docs/about-note-template.md\n\n  # Template Example: Current Time\n\n  > Author: windingwind\n  >\n  > from: [GitHub-Zotero Better Notes: Write Note Template](https://github.com/windingwind/zotero-better-notes/blob/master/docs/about-note-template.md)\n\n  **Current Time**: ${new Date().toLocaleString()}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/about-note-template.md",
+   "line": 150,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# This template is specifically for importing/sharing, using better\n# notes 'import from clipboard': copy the content and\n# goto Zotero menu bar, click Tools->New Template from Clipboard.\n# Do not copy-paste this to better notes template editor directly.\nname: \"[Item] Example Item Template\"\ncontent: |-\n  // @beforeloop-begin\n  // @use-markdown\n  # Hi! This only renders once\n  // @beforeloop-end\n  // @default-begin\n  <p>Title: <span style=\"color: #ffcb00\">${topItem.getField(\"title\")}</span></p>\n  // @default-end\n  // @afterloop-begin\n  > Done! But Markdown is not rendered correctly. Try to add \n  \\`// @use-markdown\\` pragma before this line.\n  // @afterloop-end",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/about-note-template.md",
+   "line": 410,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# This template is specifically for importing/sharing, using better\n# notes 'import from clipboard': copy the content and\n# goto Zotero menu bar, click Tools->New Template from Clipboard.\n# Do not copy-paste this to better notes template editor directly.\nname: \"[TYPE] TEMPLATE NAME\"\ncontent: |-\n  // @author YOUR NAME\n  // @link PUBLISH PAGE URL\n  TEMPLATE CONTENT HERE",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/about-note-template.md",
+   "line": 424,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"name\": \"[TYPE] TEMPLATE NAME\",\n  \"content\": \"// @author YOUR NAME\\n// @link PUBLISH PAGE URL\\nTEMPLATE CONTENT HERE\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 8574,
+ "size_kb": 18004,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 422,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

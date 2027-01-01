@@ -1,0 +1,1084 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "ACE-Music/ACE-Step-1.5",
+  "n_docs": 40,
+  "n_units": 102,
+  "E1": 0,
+  "E2": 8,
+  "E3": 92,
+  "U": 2,
+  "checkable": 100,
+  "met": 8,
+  "met_share_of_checkable": 0.08,
+  "uncheckable_share": 0.0196,
+  "by_type": {
+   "CONFIG": {
+    "E3": 41,
+    "E2": 2
+   },
+   "CAPABILITY": {
+    "E3": 9,
+    "E2": 5
+   },
+   "QUALITY": {
+    "U": 1
+   },
+   "LICENSE": {
+    "E2": 1
+   },
+   "OUTPUT": {
+    "E3": 42
+   },
+   "STATUS": {
+    "U": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README-XPU.md",
+   "line": 100,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "# Gradio UI Settings\nPORT=7860\nSERVER_NAME=127.0.0.1\nLANGUAGE=en\n\n# Model Settings\nACESTEP_CONFIG_PATH=acestep-v15-turbo\nACESTEP_LM_MODEL_PATH=acestep-5Hz-lm-4B\nACESTEP_OFFLOAD_TO_CPU=true\n\n# API Settings\nACESTEP_API_KEY=your-secret-key",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "\ud83d\ude80 We present ACE-Step v1.5, a highly efficient open-source music foundation model that brings commercial-grade generation to consumer hardware. On commonly used evaluation metrics, ACE-Step v1.5 achieves quality beyond most commercial music models while remaining extremely fast\u2014under 2 seconds per f",
+   "canon": "capability:lightweight personalization",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "QUALITY",
+   "text": "\ud83d\udd2e Beyond standard synthesis, ACE-Step v1.5 unifies precise stylistic control with versatile editing capabilities\u2014such as cover generation, repainting, and vocal-to-BGM conversion\u2014while maintaining strict adherence to prompts across 50+ languages. This paves the way for powerful tools that seamlessly",
+   "canon": "quality:powerful",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "LICENSE",
+   "text": "This project is licensed under MIT",
+   "canon": "license:mit",
+   "status": "E2",
+   "evidence": "LICENSE file matches claim (MIT)"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ACE-Step enables original music generation across diverse genres, with applications in creative production, education, and entertainment. While designed to support positive and artistic use cases, we acknowledge potential risks such as unintentional copyright infringement due to stylistic similarity",
+   "canon": "capability:original music",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "ACE-Step enables original music generation across diverse genres, with applications in creative production, education, and entertainment. While designed to support positive and artistic use cases, we acknowledge potential risks such as unintentional copyright infringement due to stylistic similarity",
+   "canon": "capability:positive and",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "AGENTS.md",
+   "line": 18,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Install dependencies\nuv sync\n\n# Run all tests (unittest-based, discovery in */*_test.py and test_*.py)\nuv run python -m unittest discover -s . -p \"*_test.py\"\nuv run python -m unittest discover -s . -p \"test_*.py\"\n\n# Run a single test file\nuv run python -m unittest acestep.training.test_lora_utils\n\n# Run a specific test class\nuv run python -m unittest acestep.training.test_lora_utils.TestUnwrapDecoder\n\n# Run a single test method\nuv run python -m unittest acestep.training.test_lora_utils.TestUnwrapDecoder.test_returns_module_directly\n\n# Run all tests in a directory\nuv run python -m unittest discover -s acestep/training -p \"*_test.py\"",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 44,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ai_token\": \"your-api-key\",\n  \"prompt\": \"upbeat pop song\",\n  ...\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 79,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": { ... },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 269,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"task_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"queued\",\n    \"queue_position\": 1\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 389,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": [\n    {\n      \"task_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"status\": 1,\n      \"result\": \"[{\\\"file\\\": \\\"/v1/audio?path=...\\\", \\\"wave\\\": \\\"\\\", \\\"status\\\": 1, \\\"create_time\\\": 1700000000, \\\"env\\\": \\\"development\\\", \\\"prompt\\\": \\\"upbeat pop song\\\", \\\"lyrics\\\": \\\"Hello world\\\", \\\"metas\\\": {\\\"bpm\\\": 120, \\\"duration\\\": 30, \\\"genres\\\": \\\"\\\", \\\"keyscale\\\": \\\"C Major\\\", \\\"timesignature\\\": \\\"4\\\"}, \\\"generation_info\\\": \\\"...\\\", \\\"seed_value\\\": \\\"12345,67890\\\", \\\"lm_model\\\": \\\"acestep-5Hz-lm-0.6B\\\", \\\"dit_model\\\": \\\"acestep-v15-turbo\\\"}]\"\n    }\n  ],\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 454,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"caption\": \"Enhanced music description\",\n    \"lyrics\": \"Formatted lyrics...\",\n    \"bpm\": 120,\n    \"key_scale\": \"C Major\",\n    \"time_signature\": \"4\",\n    \"duration\": 180,\n    \"vocal_language\": \"en\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 503,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"caption\": \"Upbeat pop song with guitar accompaniment\",\n    \"lyrics\": \"[Verse 1]\\nSunshine on my face...\",\n    \"bpm\": 120,\n    \"key_scale\": \"G Major\",\n    \"time_signature\": \"4\",\n    \"duration\": 180,\n    \"vocal_language\": \"en\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 542,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"models\": [\n      {\n        \"name\": \"acestep-v15-turbo\",\n        \"is_default\": true\n      },\n      {\n        \"name\": \"acestep-v15-turbo-shift3\",\n        \"is_default\": false\n      }\n    ],\n    \"default_model\": \"acestep-v15-turbo\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 592,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"message\": \"Model initialization completed\",\n    \"slot\": 2,\n    \"loaded_model\": \"acestep-v15-base\",\n    \"loaded_lm_model\": null,\n    \"models\": [\n      {\"name\": \"acestep-v15-base\", \"is_default\": false, \"is_loaded\": true},\n      {\"name\": \"acestep-v15-turbo\", \"is_default\": true, \"is_loaded\": true}\n    ],\n    \"lm_models\": [],\n    \"llm_initialized\": false\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 647,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"jobs\": {\n      \"total\": 100,\n      \"queued\": 5,\n      \"running\": 1,\n      \"succeeded\": 90,\n      \"failed\": 4\n    },\n    \"queue_size\": 5,\n    \"queue_maxsize\": 200,\n    \"avg_job_seconds\": 8.5\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 711,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"status\": \"ok\",\n    \"service\": \"ACE-Step API\",\n    \"version\": \"1.0\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (status, service)"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 852,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"detail\": \"Error message describing the issue\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The API supports optional API key authentication. When enabled, a valid key must be provided in requests.",
+   "canon": "capability:optional api",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/API.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The API server exposes endpoints for fine-tuning adapters from preprocessed tensor datasets. Training runs asynchronously in the background; use the status and stop endpoints to monitor and control training.",
+   "canon": "capability:endpoints for",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 54,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Basic profile (text2music, default settings)\npython profile_inference.py\n\n# Profile with LLM thinking enabled\npython profile_inference.py --thinking\n\n# Run benchmark matrix\npython profile_inference.py --mode benchmark\n\n# Profile on Apple Silicon\npython profile_inference.py --device mps --lm-backend mlx\n\n# Profile with cProfile function-level analysis\npython profile_inference.py --detailed",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 146,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python profile_inference.py --mode create_sample\npython profile_inference.py --mode create_sample --sample-query \"a soft Bengali love song\"\npython profile_inference.py --mode create_sample --instrumental",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 164,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Test all tiers (4, 6, 8, 12, 16, 20, 24 GB)\npython profile_inference.py --mode tier-test\n\n# Test specific VRAM sizes\npython profile_inference.py --mode tier-test --tiers 6 8 16\n\n# Test with LM enabled (where the tier supports it)\npython profile_inference.py --mode tier-test --tier-with-lm\n\n# Quick test: skip torch.compile for non-quantized tiers\npython profile_inference.py --mode tier-test --tier-skip-compile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 211,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run boundary tests across all tiers\npython profile_inference.py --mode tier-test --tier-boundary\n\n# Boundary test with LM enabled\npython profile_inference.py --mode tier-test --tier-boundary --tier-with-lm\n\n# Save boundary results to JSON\npython profile_inference.py --mode tier-test --tier-boundary --benchmark-output boundary_results.json",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run batch boundary tests\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm\n\n# Test specific tiers\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm --tiers 8 12 16 24",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 325,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# NVIDIA GPU\npython profile_inference.py --device cuda --lm-backend vllm\n\n# Apple Silicon\npython profile_inference.py --device mps --lm-backend mlx\n\n# CPU baseline\npython profile_inference.py --device cpu --lm-backend pt",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 338,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Lightweight (0.6B)\npython profile_inference.py --lm-model acestep-5Hz-lm-0.6B\n\n# Default (1.7B)\npython profile_inference.py --lm-model acestep-5Hz-lm-1.7B\n\n# Large (4B)\npython profile_inference.py --lm-model acestep-5Hz-lm-4B",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 351,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Without thinking (faster)\npython profile_inference.py --mode benchmark\n\n# With thinking (better quality, slower)\npython profile_inference.py --thinking --use-cot-metas --use-cot-caption",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/BENCHMARK.md",
+   "line": 368,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run full benchmark matrix and save results\npython profile_inference.py --mode benchmark --benchmark-output benchmark_results.json\n\n# Then inspect the JSON\ncat benchmark_results.json | python -m json.tool",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GPU_COMPATIBILITY.md",
+   "line": 110,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Test all tiers automatically\npython profile_inference.py --mode tier-test\n\n# Test specific tiers\npython profile_inference.py --mode tier-test --tiers 6 8 16\n\n# Test with LM enabled (where supported)\npython profile_inference.py --mode tier-test --tier-with-lm\n\n# Quick test (skip torch.compile for non-quantized tiers)\npython profile_inference.py --mode tier-test --tier-skip-compile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GPU_COMPATIBILITY.md",
+   "line": 140,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run boundary tests across all tiers\npython profile_inference.py --mode tier-test --tier-boundary\n\n# Test specific tiers with boundary testing\npython profile_inference.py --mode tier-test --tier-boundary --tiers 8 12 16 20 24\n\n# Boundary test with LM enabled (where supported)\npython profile_inference.py --mode tier-test --tier-boundary --tier-with-lm\n\n# Save results to JSON for further analysis\npython profile_inference.py --mode tier-test --tier-boundary --benchmark-output boundary_results.json",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GPU_COMPATIBILITY.md",
+   "line": 172,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Run batch boundary tests with LM enabled\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm\n\n# Test specific tiers\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm --tiers 8 12 16 24",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GPU_TROUBLESHOOTING.md",
+   "line": 159,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "   # Via command-line flag\n   uv run acestep --backend pt\n\n   # Or via environment variable\n   ACESTEP_LM_BACKEND=pt uv run acestep",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GRADIO_GUIDE.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Basic launch\npython app.py\n\n# With pre-initialization\npython app.py --config acestep-v15-turbo --init-llm\n\n# With specific port\npython app.py --port 7860",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/GRADIO_GUIDE.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This guide provides comprehensive documentation for using the ACE-Step Gradio web interface for music generation, including all features and settings.",
+   "canon": "capability:comprehensive documentation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 73,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Activate your environment first, then:\npython acestep/acestep_v15_pipeline.py          # Gradio UI\npython acestep/api_server.py                     # REST API",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 417,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 1. Ensure you have Python 3.12 installed\npython --version  # Should show Python 3.12.x\n\n# 2. Create and activate a virtual environment\npython -m venv venv_rocm\nvenv_rocm\\Scripts\\activate\n\n# 3. Follow the installation steps in requirements-rocm.txt\n# This installs ROCm SDK and PyTorch wheels from AMD's repository\n\n# 4. Install dependencies\npip install -r requirements-rocm.txt\n\n# 5. Launch with the ROCm-specific launcher\nstart_gradio_ui_rocm.bat\n# OR\nstart_api_server_rocm.bat",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 441,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 1. Create and activate a virtual environment\npython -m venv .venv\nsource .venv/bin/activate\n\n# 2. Install ROCm-compatible PyTorch\npip install torch --index-url https://download.pytorch.org/whl/rocm6.0\n\n# 3. Install ACE-Step\npip install -e .\n\n# 4. Start the service\npython -m acestep.acestep_v15_pipeline --port 7680",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 607,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Public access with Chinese UI\nuv run acestep --server-name 0.0.0.0 --share --language zh\n\n# Pre-initialize models on startup\nuv run acestep --init_service true --config_path acestep-v15-turbo\n\n# Set default batch size to 4\nuv run acestep --batch_size 4\n\n# Enable API endpoints with authentication\nuv run acestep --enable-api --api-key sk-your-secret-key --port 8001\n\n# Use ModelScope as download source\nuv run acestep --download-source modelscope",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 632,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv run acestep-download                              # Download main model\nuv run acestep-download --all                         # Download all models\nuv run acestep-download --download-source modelscope  # From ModelScope\nuv run acestep-download --model acestep-v15-sft       # Specific model\nuv run acestep-download --list                        # List all available",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 711,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Add dependencies\nuv add package-name\nuv add --dev package-name\n\n# Update all dependencies\nuv sync --upgrade",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "> **Note:**   is not available for AMD ROCm GPUs due to CUDA-specific dependencies. ACE-Step automatically uses   as a fallback for audio I/O, which provides full functionality on ROCm platforms.",
+   "canon": "capability:full functionality",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/en/INSTALL.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The   file provides a centralized way to configure ACE-Step. Settings in   are:",
+   "canon": "capability:centralized way",
+   "status": "E2",
+   "evidence": "tests exercise the named capability"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 244,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Convert Chinese training data\npython convert_muse_to_acestep.py \\\n    --jsonl metadata/train_cn.jsonl \\\n    --audio-root . \\\n    --output acestep_dataset_cn\n\n# Convert English training data\npython convert_muse_to_acestep.py \\\n    --jsonl metadata/train_en.jsonl \\\n    --audio-root . \\\n    --output acestep_dataset_en\n\n# Merge into a single dataset directory (optional)\nmkdir -p acestep_dataset_all\ncp -r acestep_dataset_cn/* acestep_dataset_all/\ncp -r acestep_dataset_en/* acestep_dataset_all/",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Preprocess using the SideStep CLI\n# Process in batches to manage disk I/O\npython -m acestep.training_v2.cli.train_fixed \\\n    --preprocess \\\n    --audio-dir ./acestep_dataset_all \\\n    --tensor-output ./preprocessed_tensors \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --max-duration 240 \\\n    --device cuda:0\n\n# For very large datasets, you can split and run in parallel:\n# GPU 0: Chinese subset\npython -m acestep.training_v2.cli.train_fixed \\\n    --preprocess \\\n    --audio-dir ./acestep_dataset_cn \\\n    --tensor-output ./preprocessed_tensors_cn \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --device cuda:0 &\n\n# GPU 1: English subset\npython -m acestep.training_v2.cli.train_fixed \\\n    --preprocess \\\n    --audio-dir ./acestep_dataset_en \\\n    --tensor-output ./preprocessed_tensors_en \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --device cuda:1 &\n\nwait\n# Then merge the .pt files\nmkdir -p preprocessed_tensors_all\ncp preprocessed_tensors_cn/*.pt preprocessed_tensors_all/\ncp preprocessed_tensors_en/*.pt preprocessed_tensors_all/",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 318,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "python -m acestep.training_v2.cli.train_fixed \\\n    --dataset-dir ./preprocessed_tensors_all \\\n    --output-dir ./output/lora_test \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --adapter-type lora \\\n    --r 64 \\\n    --alpha 128 \\\n    --batch-size 4 \\\n    --gradient-accumulation-steps 4 \\\n    --max-epochs 5 \\\n    --learning-rate 1e-4 \\\n    --warmup-steps 100 \\\n    --device cuda:0 \\\n    --yes",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 340,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 8x GPU DDP training\npython -m acestep.training_v2.cli.train_fixed \\\n    --dataset-dir ./preprocessed_tensors_all \\\n    --output-dir ./output/lora_muse_full \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --adapter-type lora \\\n    --r 128 \\\n    --alpha 256 \\\n    --dropout 0.05 \\\n    --batch-size 16 \\\n    --gradient-accumulation-steps 2 \\\n    --max-epochs 50 \\\n    --learning-rate 5e-5 \\\n    --warmup-steps 500 \\\n    --weight-decay 0.01 \\\n    --optimizer-type adamw \\\n    --scheduler-type cosine \\\n    --gradient-checkpointing \\\n    --num-devices 8 \\\n    --strategy ddp \\\n    --save-every-n-epochs 5 \\\n    --log-every 10 \\\n    --yes",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 602,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 8x H100 full SFT\npython -m acestep.training_v2.cli.train_fixed \\\n    --dataset-dir ./preprocessed_tensors_all \\\n    --output-dir ./output/full_sft_muse \\\n    --checkpoint-dir ./checkpoints \\\n    --model-variant turbo \\\n    --full-sft \\\n    --batch-size 8 \\\n    --gradient-accumulation-steps 4 \\\n    --max-epochs 20 \\\n    --learning-rate 1e-5 \\\n    --warmup-steps 2000 \\\n    --weight-decay 0.01 \\\n    --optimizer-type adamw \\\n    --scheduler-type cosine \\\n    --gradient-checkpointing \\\n    --num-devices 8 \\\n    --strategy ddp \\\n    --save-every-n-epochs 2 \\\n    --yes",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Large_Scale_SFT_Training_Guide.md",
+   "line": 648,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Simple DDP (single node, multiple GPUs)\npython -m acestep.training_v2.cli.train_fixed \\\n    --num-devices 8 \\\n    --strategy ddp \\\n    ... # other args",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/LoRA_Training_Tutorial.md",
+   "line": 52,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n    \"caption\": \"A high-energy J-pop track with synthesizer leads and fast tempo\",\n    \"bpm\": 190,\n    \"keyscale\": \"D major\",\n    \"timesignature\": \"4\",\n    \"language\": \"ja\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/LoRA_Training_Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This project provides transcription scripts under  :",
+   "canon": "capability:transcription scripts",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/LoRA_Training_Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "LoKr (Low-rank Kronecker product) is an alternative adapter method that uses Kronecker decomposition instead of low-rank matrix factorization. Compared to standard LoRA, LoKr offers significantly faster training times -- what previously took an hour can often complete in around 5 minutes -- making i",
+   "canon": "capability:significantly faster",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/LoRA_Training_Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "For users who want more control over LoRA training \u2014 including corrected timestep sampling, LoKR adapters, CLI-based workflows, VRAM optimization, and gradient sensitivity analysis \u2014 the community-developed **Side-Step** toolkit provides an advanced alternative. Its documentation is bundled in this ",
+   "canon": "capability:advanced alternative.",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Your input content\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"Cover this song\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\n            \"data\": \"<base64 audio data>\",\n            \"format\": \"mp3\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 125,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"id\": \"chatcmpl-a1b2c3d4e5f6g7h8\",\n  \"object\": \"chat.completion\",\n  \"created\": 1706688000,\n  \"model\": \"acemusic/acestep-v15-turbo\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"## Metadata\\n**Caption:** Upbeat pop song...\\n**BPM:** 120\\n**Duration:** 30s\\n**Key:** C major\\n\\n## Lyrics\\n[Verse 1]\\nHello world...\",\n        \"audio\": [\n          {\n            \"type\": \"audio_url\",\n            \"audio_url\": {\n              \"url\": \"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAA...\"\n            }\n          }\n        ]\n      },\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 10,\n    \"completion_tokens\": 100,\n    \"total_tokens\": 110\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 202,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": [\n    {\n      \"id\": \"acemusic/acestep-v15-turbo\",\n      \"name\": \"ACE-Step\",\n      \"created\": 1706688000,\n      \"description\": \"High-performance text-to-music generation model. Supports multiple styles, lyrics input, and various audio durations.\",\n      \"input_modalities\": [\"text\", \"audio\"],\n      \"output_modalities\": [\"audio\", \"text\"],\n      \"context_length\": 4096,\n      \"pricing\": {\"prompt\": \"0\", \"completion\": \"0\", \"request\": \"0\"},\n      \"supported_sampling_parameters\": [\"temperature\", \"top_p\"]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "no test or schema checks the documented keys"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 228,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"status\": \"ok\",\n  \"service\": \"ACE-Step OpenRouter API\",\n  \"version\": \"1.0\"\n}",
+   "cmd": null,
+   "status": "E2",
+   "evidence": "documented keys appear in tests (status, service)"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 246,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"<prompt>A gentle acoustic ballad in C major, female vocal</prompt>\\n<lyrics>[Verse 1]\\nSunlight through the window\\nA brand new day begins\\n\\n[Chorus]\\nWe are the dreamers\\nWe are the light</lyrics>\"\n    }\n  ],\n  \"audio_config\": {\n    \"duration\": 30,\n    \"vocal_language\": \"en\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Generate an upbeat pop song about summer and travel\"}\n  ],\n  \"sample_mode\": true,\n  \"audio_config\": {\n    \"vocal_language\": \"en\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 288,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"[Verse 1]\\nWalking down the street\\nFeeling the beat\\n\\n[Chorus]\\nDance with me tonight\\nUnder the moonlight\"\n    }\n  ],\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 306,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Energetic EDM with heavy bass drops\"}\n  ],\n  \"lyrics\": \"[Verse 1]\\nFeel the rhythm in your soul\\nLet the music take control\\n\\n[Drop]\\n(instrumental break)\",\n  \"audio_config\": {\n    \"bpm\": 128,\n    \"duration\": 60\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 323,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"<prompt>Epic orchestral cinematic score, dramatic and powerful</prompt>\"}\n  ],\n  \"audio_config\": {\n    \"instrumental\": true,\n    \"duration\": 30\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 365,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Jazz style cover with saxophone</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 source audio>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"cover\",\n  \"audio_cover_strength\": 0.8,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 387,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Replace with guitar solo</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 source audio>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"repaint\",\n  \"repainting_start\": 10.0,\n  \"repainting_end\": 20.0,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Openrouter_API_DOC.md",
+   "line": 634,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"detail\": \"Error description message\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/en/Tutorial.md",
+   "line": 291,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# Download default models (turbo + 1.7B LM)\nuv run acestep-download\n\n# Download all models\nuv run acestep-download --all\n\n# Download specific model\nuv run acestep-download --model acestep-v15-base\nuv run acestep-download --model acestep-5Hz-lm-0.6B\n\n# List available models\nuv run acestep-download --list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/en/Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Therefore, we specifically optimized ACE-Step for this: while ensuring quality, we made generation fast enough to support a smooth human-machine dialogue rhythm.",
+   "canon": "capability:smooth human-machine",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "3. **CoT Rewrite** \u2014 If LM is initialized, whether   mode is enabled or not, we support rewriting and expanding captions through Chain-of-Thought (unless you actively disable it in settings, or LM is not initialized).",
+   "canon": "capability:rewriting and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/Tutorial.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You can use Cover to **Remix a song**, and it supports changing Caption and Lyrics:",
+   "canon": "capability:changing caption",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/UI_SUPPORT.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "beginner-friendly UI. It separates product UI, experimental UI, command-line workflows, and",
+   "canon": "status:experimental",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/ja/API.md",
+   "line": 43,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"ai_token\": \"your-api-key\",\n  \"prompt\": \"\u30a2\u30c3\u30d7\u30d3\u30fc\u30c8\u306a\u30dd\u30c3\u30d7\u30bd\u30f3\u30b0\",\n  ...\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/API.md",
+   "line": 382,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": [\n    {\n      \"task_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"status\": 1,\n      \"result\": \"[{\\\"file\\\": \\\"/v1/audio?path=...\\\", \\\"wave\\\": \\\"\\\", \\\"status\\\": 1, \\\"create_time\\\": 1700000000, \\\"env\\\": \\\"development\\\", \\\"prompt\\\": \\\"\u30a2\u30c3\u30d7\u30d3\u30fc\u30c8\u306a\u30dd\u30c3\u30d7\u30bd\u30f3\u30b0\\\", \\\"lyrics\\\": \\\"Hello world\\\", \\\"metas\\\": {\\\"bpm\\\": 120, \\\"duration\\\": 30, \\\"genres\\\": \\\"\\\", \\\"keyscale\\\": \\\"C Major\\\", \\\"timesignature\\\": \\\"4\\\"}, \\\"generation_info\\\": \\\"...\\\", \\\"seed_value\\\": \\\"12345,67890\\\", \\\"lm_model\\\": \\\"acestep-5Hz-lm-0.6B\\\", \\\"dit_model\\\": \\\"acestep-v15-turbo\\\"}]\"\n    }\n  ],\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/API.md",
+   "line": 447,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"caption\": \"\u5f37\u5316\u3055\u308c\u305f\u97f3\u697d\u306e\u8aac\u660e\",\n    \"lyrics\": \"\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u3055\u308c\u305f\u6b4c\u8a5e...\",\n    \"bpm\": 120,\n    \"key_scale\": \"C Major\",\n    \"time_signature\": \"4\",\n    \"duration\": 180,\n    \"vocal_language\": \"ja\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/API.md",
+   "line": 496,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"data\": {\n    \"caption\": \"\u30ae\u30bf\u30fc\u4f34\u594f\u306e\u3042\u308b\u8efd\u5feb\u306a\u30dd\u30c3\u30d7\u30bd\u30f3\u30b0\",\n    \"lyrics\": \"[Verse 1]\\n\u967d\u306e\u5149\u304c\u9854\u306b...\",\n    \"bpm\": 120,\n    \"key_scale\": \"G Major\",\n    \"time_signature\": \"4\",\n    \"duration\": 180,\n    \"vocal_language\": \"ja\"\n  },\n  \"code\": 200,\n  \"error\": null,\n  \"timestamp\": 1700000000000,\n  \"extra\": null\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/API.md",
+   "line": 724,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"detail\": \"\u554f\u984c\u3092\u8aac\u660e\u3059\u308b\u30a8\u30e9\u30fc\u30e1\u30c3\u30bb\u30fc\u30b8\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/GPU_COMPATIBILITY.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u3059\u3079\u3066\u306e\u30c6\u30a3\u30a2\u3092\u81ea\u52d5\u30c6\u30b9\u30c8\npython profile_inference.py --mode tier-test\n\n# \u7279\u5b9a\u306e\u30c6\u30a3\u30a2\u3092\u30c6\u30b9\u30c8\npython profile_inference.py --mode tier-test --tiers 6 8 16\n\n# LM \u3092\u6709\u52b9\u306b\u3057\u3066\u30c6\u30b9\u30c8\uff08\u30b5\u30dd\u30fc\u30c8\u3055\u308c\u308b\u30c6\u30a3\u30a2\u3067\uff09\npython profile_inference.py --mode tier-test --tier-with-lm\n\n# \u9ad8\u901f\u30c6\u30b9\u30c8\uff08\u975e\u91cf\u5b50\u5316\u30c6\u30a3\u30a2\u3067 torch.compile \u3092\u30b9\u30ad\u30c3\u30d7\uff09\npython profile_inference.py --mode tier-test --tier-skip-compile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/GPU_COMPATIBILITY.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u3059\u3079\u3066\u306e\u30c6\u30a3\u30a2\u3067\u5883\u754c\u30c6\u30b9\u30c8\u3092\u5b9f\u884c\npython profile_inference.py --mode tier-test --tier-boundary\n\n# \u7279\u5b9a\u306e\u30c6\u30a3\u30a2\u306e\u5883\u754c\u30c6\u30b9\u30c8\npython profile_inference.py --mode tier-test --tier-boundary --tiers 8 12 16 20 24\n\n# LM \u3092\u6709\u52b9\u306b\u3057\u305f\u5883\u754c\u30c6\u30b9\u30c8\uff08\u30b5\u30dd\u30fc\u30c8\u3055\u308c\u308b\u30c6\u30a3\u30a2\u3067\uff09\npython profile_inference.py --mode tier-test --tier-boundary --tier-with-lm\n\n# \u7d50\u679c\u3092 JSON \u306b\u4fdd\u5b58\npython profile_inference.py --mode tier-test --tier-boundary --benchmark-output boundary_results.json",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/GPU_COMPATIBILITY.md",
+   "line": 147,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# LM \u6709\u52b9\u3067\u30d0\u30c3\u30c1\u5883\u754c\u30c6\u30b9\u30c8\u3092\u5b9f\u884c\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm\n\n# \u7279\u5b9a\u306e\u30c6\u30a3\u30a2\u3092\u30c6\u30b9\u30c8\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm --tiers 8 12 16 24",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/GRADIO_GUIDE.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u57fa\u672c\u7684\u306a\u8d77\u52d5\npython app.py\n\n# \u4e8b\u524d\u521d\u671f\u5316\u4ed8\u304d\npython app.py --config acestep-v15-turbo --init-llm\n\n# \u7279\u5b9a\u306e\u30dd\u30fc\u30c8\u3067\npython app.py --port 7860",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/INSTALL.md",
+   "line": 72,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u307e\u305a\u74b0\u5883\u3092\u30a2\u30af\u30c6\u30a3\u30d9\u30fc\u30c8\u3057\u3066\u304b\u3089\uff1a\npython acestep/acestep_v15_pipeline.py          # Gradio UI\npython acestep/api_server.py                     # REST API",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/INSTALL.md",
+   "line": 333,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# 1. \u4eee\u60f3\u74b0\u5883\u3092\u4f5c\u6210\u3057\u3066\u30a2\u30af\u30c6\u30a3\u30d9\u30fc\u30c8\npython -m venv .venv\nsource .venv/bin/activate\n\n# 2. ROCm \u5bfe\u5fdc PyTorch \u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\npip install torch --index-url https://download.pytorch.org/whl/rocm6.0\n\n# 3. ACE-Step \u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\npip install -e .\n\n# 4. \u30b5\u30fc\u30d3\u30b9\u3092\u8d77\u52d5\npython -m acestep.acestep_v15_pipeline --port 7680",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/INSTALL.md",
+   "line": 477,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u516c\u958b + \u65e5\u672c\u8a9e UI\nuv run acestep --server-name 0.0.0.0 --share --language ja\n\n# \u8d77\u52d5\u6642\u306b\u30e2\u30c7\u30eb\u3092\u4e8b\u524d\u521d\u671f\u5316\nuv run acestep --init_service true --config_path acestep-v15-turbo\n\n# ModelScope \u304b\u3089\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\nuv run acestep --download-source modelscope",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/INSTALL.md",
+   "line": 496,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "uv run acestep-download                              # \u30e1\u30a4\u30f3\u30e2\u30c7\u30eb\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\nuv run acestep-download --all                         # \u5168\u30e2\u30c7\u30eb\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\nuv run acestep-download --download-source modelscope  # ModelScope \u304b\u3089\nuv run acestep-download --model acestep-v15-sft       # \u7279\u5b9a\u306e\u30e2\u30c7\u30eb\nuv run acestep-download --list                        # \u5229\u7528\u53ef\u80fd\u306a\u5168\u30e2\u30c7\u30eb\u3092\u4e00\u89a7\u8868\u793a",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/INSTALL.md",
+   "line": 560,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u4f9d\u5b58\u95a2\u4fc2\u3092\u8ffd\u52a0\nuv add package-name\nuv add --dev package-name\n\n# \u5168\u4f9d\u5b58\u95a2\u4fc2\u3092\u66f4\u65b0\nuv sync --upgrade",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"\u5165\u529b\u5185\u5bb9\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"\u3053\u306e\u66f2\u3092\u30ab\u30d0\u30fc\u3057\u3066\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\n            \"data\": \"<base64 \u30aa\u30fc\u30c7\u30a3\u30aa\u30c7\u30fc\u30bf>\",\n            \"format\": \"mp3\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"\u590f\u3068\u65c5\u884c\u3092\u30c6\u30fc\u30de\u306b\u3057\u305f\u660e\u308b\u3044\u65e5\u672c\u8a9e\u306e\u30dd\u30c3\u30d7\u30bd\u30f3\u30b0\u3092\u4f5c\u3063\u3066\u304f\u3060\u3055\u3044\"}\n  ],\n  \"sample_mode\": true,\n  \"audio_config\": {\n    \"vocal_language\": \"ja\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 365,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Jazz style cover with saxophone</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 \u5143\u30aa\u30fc\u30c7\u30a3\u30aa>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"cover\",\n  \"audio_cover_strength\": 0.8,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 387,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Replace with guitar solo</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 \u5143\u30aa\u30fc\u30c7\u30a3\u30aa>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"repaint\",\n  \"repainting_start\": 10.0,\n  \"repainting_end\": 20.0,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Openrouter_API_DOC.md",
+   "line": 634,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"detail\": \"\u30a8\u30e9\u30fc\u306e\u8aac\u660e\u30e1\u30c3\u30bb\u30fc\u30b8\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ja/Tutorial.md",
+   "line": 291,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \u30c7\u30d5\u30a9\u30eb\u30c8\u30e2\u30c7\u30eb\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff08turbo + 1.7B LM\uff09\nuv run acestep-download\n\n# \u3059\u3079\u3066\u306e\u30e2\u30c7\u30eb\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\nuv run acestep-download --all\n\n# \u7279\u5b9a\u306e\u30e2\u30c7\u30eb\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\nuv run acestep-download --model acestep-v15-base\nuv run acestep-download --model acestep-5Hz-lm-0.6B\n\n# \u5229\u7528\u53ef\u80fd\u306a\u30e2\u30c7\u30eb\u3092\u8868\u793a\nuv run acestep-download --list",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ko/GPU_COMPATIBILITY.md",
+   "line": 97,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \ubaa8\ub4e0 \ud2f0\uc5b4 \uc790\ub3d9 \ud14c\uc2a4\ud2b8\npython profile_inference.py --mode tier-test\n\n# \ud2b9\uc815 \ud2f0\uc5b4 \ud14c\uc2a4\ud2b8\npython profile_inference.py --mode tier-test --tiers 6 8 16\n\n# LM \ud65c\uc131\ud654\ud558\uc5ec \ud14c\uc2a4\ud2b8 (\uc9c0\uc6d0\ub418\ub294 \ud2f0\uc5b4\uc5d0\uc11c)\npython profile_inference.py --mode tier-test --tier-with-lm\n\n# \ube60\ub978 \ud14c\uc2a4\ud2b8 (\ube44\uc591\uc790\ud654 \ud2f0\uc5b4\uc5d0\uc11c torch.compile \uac74\ub108\ub6f0\uae30)\npython profile_inference.py --mode tier-test --tier-skip-compile",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ko/GPU_COMPATIBILITY.md",
+   "line": 127,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \ubaa8\ub4e0 \ud2f0\uc5b4\uc5d0\uc11c \uacbd\uacc4 \ud14c\uc2a4\ud2b8 \uc2e4\ud589\npython profile_inference.py --mode tier-test --tier-boundary\n\n# \ud2b9\uc815 \ud2f0\uc5b4\uc758 \uacbd\uacc4 \ud14c\uc2a4\ud2b8\npython profile_inference.py --mode tier-test --tier-boundary --tiers 8 12 16 20 24\n\n# LM \ud65c\uc131\ud654\ub41c \uacbd\uacc4 \ud14c\uc2a4\ud2b8 (\uc9c0\uc6d0\ub418\ub294 \ud2f0\uc5b4\uc5d0\uc11c)\npython profile_inference.py --mode tier-test --tier-boundary --tier-with-lm\n\n# \uacb0\uacfc\ub97c JSON\uc73c\ub85c \uc800\uc7a5\npython profile_inference.py --mode tier-test --tier-boundary --benchmark-output boundary_results.json",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ko/GPU_COMPATIBILITY.md",
+   "line": 147,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# LM \ud65c\uc131\ud654 \uc0c1\ud0dc\uc5d0\uc11c \ubc30\uce58 \uacbd\uacc4 \ud14c\uc2a4\ud2b8 \uc2e4\ud589\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm\n\n# \ud2b9\uc815 \ud2f0\uc5b4 \ud14c\uc2a4\ud2b8\npython profile_inference.py --mode tier-test --tier-batch-boundary --tier-with-lm --tiers 8 12 16 24",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ko/GRADIO_GUIDE.md",
+   "line": 26,
+   "kind": "code_block",
+   "type": "OUTPUT",
+   "body": "# \uae30\ubcf8 \uc2e4\ud589\npython app.py\n\n# \uc0ac\uc804 \ucd08\uae30\ud654 \ud3ec\ud568\npython app.py --config acestep-v15-turbo --init-llm\n\n# \ud2b9\uc815 \ud3ec\ud2b8 \uc9c0\uc815\npython app.py --port 7860",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "documented output is never compared by a test"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 91,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"\uc785\ub825 \ub0b4\uc6a9\"}\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 101,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"\uc774 \ub178\ub798\ub97c \ucee4\ubc84\ud574\uc918\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\n            \"data\": \"<base64 \uc624\ub514\uc624 \ub370\uc774\ud130>\",\n            \"format\": \"mp3\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 270,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"\uc5ec\ub984\uacfc \uc5ec\ud589\uc5d0 \uad00\ud55c \uc2e0\ub098\ub294 \ud31d\uc1a1\uc744 \ub9cc\ub4e4\uc5b4\uc918\"}\n  ],\n  \"sample_mode\": true,\n  \"audio_config\": {\n    \"vocal_language\": \"ko\"\n  }\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 365,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Jazz style cover with saxophone</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 \uc6d0\ubcf8 \uc624\ub514\uc624>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"cover\",\n  \"audio_cover_strength\": 0.8,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 387,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\"type\": \"text\", \"text\": \"<prompt>Replace with guitar solo</prompt>\"},\n        {\n          \"type\": \"input_audio\",\n          \"input_audio\": {\"data\": \"<base64 \uc6d0\ubcf8 \uc624\ub514\uc624>\", \"format\": \"mp3\"}\n        }\n      ]\n    }\n  ],\n  \"task_type\": \"repaint\",\n  \"repainting_start\": 10.0,\n  \"repainting_end\": 20.0,\n  \"audio_config\": {\"duration\": 30}\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  },
+  {
+   "file": "docs/ko/Openrouter_API_DOC.md",
+   "line": 634,
+   "kind": "code_block",
+   "type": "CONFIG",
+   "body": "{\n  \"detail\": \"\uc5d0\ub7ec \uc124\uba85 \uba54\uc2dc\uc9c0\"\n}",
+   "cmd": null,
+   "status": "E3",
+   "evidence": "configuration example does not reference the project"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 17138,
+ "size_kb": 14273,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 1222,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "bia-pain-bache/BPB-Worker-Panel",
+  "n_docs": 40,
+  "n_units": 10,
+  "E1": 0,
+  "E2": 0,
+  "E3": 8,
+  "U": 2,
+  "checkable": 8,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.2,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 7
+   },
+   "SECURITY_EVAL": {
+    "U": 1
+   },
+   "STATUS": {
+    "U": 1
+   },
+   "COMPAT": {
+    "E3": 1
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This project is aimed to provide a user panel to access FREE, SECURE, PRIVATE proxies and tools including **VLESS**, **Trojan** and **Warp** configs alongside a **private DoH** server for cross-platform clients. It ensures connectivity even when domains or Warp services are blocked by ISPs, offering",
+   "canon": "capability:user panel",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/configuration/common.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "You may enable Fake DNS to reduce DNS query latency, but use caution, it may be incompatible with some applications or interfere with system DNS. If you're unsure about its functionality, avoid enabling it.",
+   "canon": "capability:fake dns",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/configuration/common.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "The panel provides IPv6 VLESS/Trojan configs by default. If your ISP doesn\u2019t support IPv6, disable it to reduce the number of configs and also optimize DNS and routing settings for VLESS, Trojan and Warp configs.",
+   "canon": "capability:ipv6 vless/trojan",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/configuration/common.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "SECURITY_EVAL",
+   "text": "This is your secure path for accessing panel or getting subscriptions, if you change it, the panel automatically redirects to new URL and you need to get your subscriptions from panel again.",
+   "canon": "sec:secure",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/en/docs/configuration/fragment.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "STATUS",
+   "text": "You can also switch Fragment modes and test based on network situation. Usually default or   mode should be ok. Please note that by switching to  ,   or   profiles, handshake ping goes higher but it can result in better and more stable connection in high situations. The   config is always the best a",
+   "canon": "status:stable",
+   "status": "U",
+   "evidence": "no finite observable in the predicate; no command can settle it"
+  },
+  {
+   "file": "docs/en/docs/configuration/routing-rules.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "If you enable routing rules and the client does not connect, the primary reason is that the Geo asset is not updated. Go to the Geo assets settings in the v2rayNG menu and click the cloud or download icon to update them. If the update process is unsuccessful, you will not be able to connect. If you ",
+   "canon": "capability:routing rules",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/configuration/vless-trojan.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "COMPAT",
+   "text": "Please note that   option is available in Xray for a while, however sing-box supports this feature from 1.13.0 and Clash supports it from v1.19.20. So if your client doesn't meet these versions, please leave it empty.",
+   "canon": "compat:this feature from1.13.0",
+   "status": "E3",
+   "evidence": "documented version not in CI matrix or tests"
+  },
+  {
+   "file": "docs/en/docs/configuration/warp.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Endpoints for Warp function similarly to Clean IPs for VLESS and Trojan. The panel provides a scanner that you can run on Termux (Android), Windows, macOS or Linux and input the results here. Note that the results are not 100% reliable, so testing is necessary. Please note that you have to exit any ",
+   "canon": "capability:scanner that",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/faq.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "Right now v2rayN is experiencing some issues with custom configs and BPB panel configs are all custom. No worries, just enable config and use it. You also have Best Ping config in all subscriptions which connects to best IP automatically, so you don't need to test all configs everytime.",
+   "canon": "capability:config and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "docs/en/docs/wizard.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "To simplify the setup process and prevent user mistakes during installation, the BPB Wizard project was launched which provides online and CLI installations. It supports both Workers and Pages methods and just takes a few seconds to install panel!",
+   "canon": "capability:online and",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  }
+ ],
+ "stratum": "TypeScript",
+ "stars": 13988,
+ "size_kb": 66261,
+ "verify": {
+  "method": "tarball",
+  "branch": "main",
+  "files": 130,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}

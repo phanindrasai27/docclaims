@@ -1,0 +1,153 @@
+{
+ "version": "0.1.0",
+ "summary": {
+  "repo": "OpenSPG/KAG",
+  "n_docs": 5,
+  "n_units": 10,
+  "E1": 0,
+  "E2": 0,
+  "E3": 10,
+  "U": 0,
+  "checkable": 10,
+  "met": 0,
+  "met_share_of_checkable": 0.0,
+  "uncheckable_share": 0.0,
+  "by_type": {
+   "CAPABILITY": {
+    "E3": 5
+   },
+   "PERF_NUM": {
+    "E3": 1
+   },
+   "CLI": {
+    "E3": 4
+   }
+  },
+  "machinery": {
+   "doctest_glob": null,
+   "doctest_modules": false,
+   "sybil": false,
+   "sphinx_doctest": false,
+   "mdbook_test": false,
+   "cargo_test": false,
+   "nb_test": false,
+   "license_check": false,
+   "bench": false,
+   "ci": true,
+   "go_examples": false
+  }
+ },
+ "units": [
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "KAG is a logical reasoning and Q&A framework based on the OpenSPG engine and large language models, which is used to build logical reasoning and Q&A solutions for vertical domain knowledge bases.  KAG can effectively overcome the ambiguity of traditional RAG vector similarity calculation and the noi",
+   "canon": "capability:logical reasoning",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "This makes it compatible with schema-free information extraction and schema-constrained expertise construction on the same knowledge type (e. G., entity type, event type), and supports the cross-index representation between the graph structure and the original text block.",
+   "canon": "capability:cross-index representation",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "* First, we refactored the KAG-Solver framework. Added support for two task planning modes, static and iterative, while implementing a more rigorous knowledge layering mechanism for the reasoning phase.",
+   "canon": "capability:for two",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "PERF_NUM",
+   "text": "* Added an open_benchmark directory to the top level of the KAG repository, comparing various RAG methods under the same base to achieve state-of-the-art (SOTA) results.",
+   "canon": "perf:bench",
+   "status": "E3",
+   "evidence": "no benchmark harness"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "kg-builder implements a knowledge representation that is friendly to large-scale language models (LLM). Based on the hierarchical structure of DIKW (data, information, knowledge and wisdom), IT upgrades SPG knowledge representation ability, and is compatible with information extraction without schem",
+   "canon": "capability:mutual index",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README.md",
+   "line": 0,
+   "kind": "prose",
+   "type": "CAPABILITY",
+   "text": "kg-builder implements a knowledge representation that is friendly to large-scale language models (LLM). Based on the hierarchical structure of DIKW (data, information, knowledge and wisdom), IT upgrades SPG knowledge representation ability, and is compatible with information extraction without schem",
+   "canon": "capability:efficient retrieval",
+   "status": "E3",
+   "evidence": "no test exercises the named capability"
+  },
+  {
+   "file": "README_ja.md",
+   "line": 202,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "kag\n\u251c\u2500\u2500interface\n\u2502  \u251c\u2500\u2500 builder\n\u2502  \u2502   \u251c\u2500\u2500 aligner_abc.py\n\u2502  \u2502   \u251c\u2500\u2500 extractor_abc.py\n\u2502  \u2502   \u251c\u2500\u2500 mapping_abc.py\n\u2502  \u2502   \u251c\u2500\u2500 reader_abc.py\n\u2502  \u2502   \u251c\u2500\u2500 splitter_abc.py\n\u2502  \u2502   \u251c\u2500\u2500 vectorizer_abc.py\n\u2502  \u2502   \u2514\u2500\u2500 writer_abc.py",
+   "cmd": "kag",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "README_ja.md",
+   "line": 219,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "kag\n\u251c\u2500\u2500 solver\n\u2502   \u251c\u2500\u2500 logic\n\u2502   \u2502   \u2514\u2500\u2500 solver_pipeline.py\n\u251c\u2500\u2500 interface\n    \u251c\u2500\u2500 retriever\n    \u2502   \u251c\u2500\u2500 chunk_retriever_abc.py\n    \u2502   \u2514\u2500\u2500 kg_retriever_abc.py\n    \u2514\u2500\u2500 solver\n        \u251c\u2500\u2500 kag_generator_abc.py\n        \u251c\u2500\u2500 kag_memory_abc.py\n        \u251c\u2500\u2500 kag_reasoner_abc.py\n        \u251c\u2500\u2500 kag_reflector_abc.py\n        \u2514\u2500\u2500 lf_planner_abc.py",
+   "cmd": "kag",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "README_ja.md",
+   "line": 242,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "kag\n\u251c\u2500\u2500 common\n  \u251c\u2500\u2500 llm\n    \u251c\u2500\u2500 client\n    \u2502   \u251c\u2500\u2500 llm_client.py\n    \u2502   \u251c\u2500\u2500 ollama_client.py\n    \u2502   \u251c\u2500\u2500 openai_client.py\n    \u2502   \u251c\u2500\u2500 vllm_client.py",
+   "cmd": "kag",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  },
+  {
+   "file": "README_ja.md",
+   "line": 257,
+   "kind": "code_block",
+   "type": "CLI",
+   "body": "kag\n\u251c\u2500\u2500 common\n  \u251c\u2500\u2500 vectorizer\n  \u2502   \u251c\u2500\u2500 vectorizer.py\n  \u2502   \u251c\u2500\u2500 openai_vectorizer.py\n  \u2502   \u251c\u2500\u2500 local_bge_m3_vectorizer.py\n  \u2502   \u251c\u2500\u2500 local_bge_vectorizer.py",
+   "cmd": "kag",
+   "status": "E3",
+   "evidence": "no test invokes the documented command"
+  }
+ ],
+ "stratum": "Python",
+ "stars": 9251,
+ "size_kb": 190466,
+ "verify": {
+  "method": "tarball",
+  "branch": "master",
+  "files": 1211,
+  "readme": true,
+  "gzip_ok": true,
+  "verified": true
+ }
+}
