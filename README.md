@@ -2,8 +2,8 @@
 
 How much of what a project says about itself is backed by something that runs?
 
-Two of seventy-one of the most-starred active Python and TypeScript projects on GitHub run
-any of their own documentation. The median project has a check behind 31% of what it claims;
+Two of seventy-one active Python and TypeScript projects with 8,000 to 20,000 stars on
+GitHub run any of their own documentation. The median project has a check behind 31% of what it claims;
 21 of 71 have none behind anything. That is the finding. The method, the audits that make it
 survive scrutiny, and the one that failed are in [`paper.md`](paper.md).
 
@@ -49,6 +49,10 @@ figure as if it were as solid as the other.
     python3 corpus.py sample   # 40 per stratum, seed 20270101
     python3 refetch.py 0 40 && python3 refetch.py 40 80   # fetch as archives, verify, measure
     RESULTS_DIR=results5 python3 aggregate.py
+
+The page is generated, never hand-edited: `python3 build_page.py` rebuilds `index.html` from
+`paper.md`, `SPEC.md` and `RESULTS.md`. `python3 check_copy.py` refuses a page that overstates the
+study population or quotes a number a later run retired; run it before publishing.
 
 `PREREGISTRATION.md` is the design, frozen before any repository was read.
 `DEVIATIONS.md` is every change after that, including the two bugs that would have produced

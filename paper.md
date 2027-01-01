@@ -9,8 +9,8 @@ the deviations and every per-repository result are in the accompanying repositor
 
 ## Abstract
 
-Two of seventy-one of the most-starred active Python and TypeScript projects on GitHub run
-any of their own documentation.
+Two of seventy-one active Python and TypeScript projects with 8,000 to 20,000 stars on
+GitHub run any of their own documentation.
 
 That is the finding. The rest of this paper is the work that makes it survive scrutiny.
 
