@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claims and Checks: how much of a project's documentation is backed by something that runs</title>
+<style>
+:root{--bg:#101114;--fg:#e8e6e3;--mut:#a09c97;--acc:#7cc4ff;--line:#2a2c31;--code:#1a1c20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 22px 96px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 .2em;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.6em 0 .4em}
+p,li{color:var(--fg)}
+.lead{font-size:1.35rem;line-height:1.4;color:#fff;font-weight:600;margin:0 0 1.2em}
+code{background:var(--code);padding:.12em .35em;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:.5em .6em;text-align:left}
+th{color:var(--mut);font-weight:600}
+blockquote{margin:1.4em 0;padding:.6em 1em;border-left:3px solid var(--acc);background:#171a1f;color:var(--mut)}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.meta{color:var(--mut);font-size:.92rem;margin:0 0 2em}
+nav{position:sticky;top:0;background:#101114f0;border-bottom:1px solid var(--line);padding:10px 22px;font-size:.9rem;z-index:9}
+nav a{margin-right:16px;color:var(--mut)}
+nav a:hover{color:var(--acc)}
+@media (max-width:600px){main{padding:28px 16px 64px}h1{font-size:1.6rem}.lead{font-size:1.15rem}}
+</style></head><body>
+<nav><a href="#paper">Paper</a><a href="#spec">Spec</a><a href="#results">Results</a><a href="https://github.com/phanindrasai27/docclaims">Repository</a></nav>
+<main>
+<div class="lead">Two of seventy-one of the most-starred active Python and TypeScript projects on GitHub run any of their own documentation.</div>
+<p class="meta">Phanindra Sai Bollarapu &middot; January 2027 &middot; 2,757 claims in 71 repositories &middot; <a href="https://github.com/phanindrasai27/docclaims">code and data</a></p>
+<section id="paper">
+<p><strong>How much of what an open-source project says about itself is backed by something that runs</strong></p>
+<p>Phanindra Sai Bollarapu — January 2027</p>
+<p>Draft. Numbers from run 5 of the instrument described here; the corpus, the pre-registration,
+the deviations and every per-repository result are in the accompanying repository.</p>
+<h2>Abstract</h2>
+<p>Two of seventy-one of the most-starred active Python and TypeScript projects on GitHub run
+any of their own documentation.</p>
+<p>That is the finding. The rest of this paper is the work that makes it survive scrutiny.</p>
+<p>Projects describe themselves in their documentation: install this way, call this function,
+set this key, expect this output, supports this version, no dependencies, fast. This paper
+measures how many of those statements are attached to a check that would fail if the
+statement were false. From two fully enumerated strata of active Python and TypeScript
+repositories on GitHub (8,000–19,999 stars), 40 repositories were sampled from each with a
+rule fixed before any repository was read; 71 yielded measurable claims. Across 2,757 claim
+units, 121 (4.6% of checkable claims) are backed by a check that runs the documentation
+itself, 1,184 (44.8%) are backed by an equivalent check elsewhere, and 1,341 (50.7%) have
+no check at all. The median repository has a check behind 31% of what it claims; 21 of 71
+have none behind anything.</p>
+<h2>1. The question</h2>
+<p>Documentation is the part of a project that makes claims. Some of those claims can be
+settled by running something: an install line either resolves or does not, an example either
+produces the shown output or does not, a version claim is either in the CI matrix or is not.
+Others cannot be settled by any command: "production-ready", "battle-tested", "used by
+thousands of developers".</p>
+<p>Existing tooling runs code inside documentation (doctest, <code>pytest --doctest-glob</code>, Sphinx's
+doctest builder, mdBook's <code>test</code>, Sybil, <code>cargo test --doc</code>, Go's <code>Example</code> functions), and
+that tooling is decades old. What is missing is not a way to check documentation but a
+measurement of how much documentation is checked at all, across projects nobody selected for
+the purpose. That is what this paper reports.</p>
+<h2>2. Method</h2>
+<p><strong>Unit.</strong> A claim unit is one of: a fenced code block in a documentation file that refers to
+the project (an install command naming it, an invocation of its binary, an import or call of
+its API, or a block showing its output); an inline command naming it; or a prose sentence
+matched by a fixed pattern family. Identical blocks and repeated prose forms count once per
+repository: repetition is not extra claim volume.</p>
+<p><strong>Documentation set.</strong> <code>README.*</code>, other top-level Markdown and reStructuredText except
+changelogs, contribution guides, licences and community notes, then <code>docs/</code>, <code>doc/</code>,
+<code>documentation/</code>, <code>site/docs/</code>, <code>website/docs/</code>, <code>book/src/</code>, <code>guide/</code> recursively; at most
+40 files and 400 KB per file. Code comments and docstrings are out of scope.</p>
+<p><strong>Evidence.</strong> Each unit gets exactly one grade:</p>
+<ul>
+<li><strong>E1</strong> — the documented artifact itself is executed. The documentation file is wired into
+  doctest machinery (<code>--doctest-glob</code>, Sphinx doctest, <code>mdbook test</code>, Sybil), or the exact
+  documented command appears in CI or a Dockerfile.</li>
+<li><strong>E2</strong> — an equivalent check exists elsewhere: a test exercises the same two distinctive
+  API identifiers, the documented version appears in the CI matrix, the LICENSE file matches
+  the licence claimed, a benchmark harness exists for a numeric performance claim, a test
+  asserts the dependency property.</li>
+<li><strong>E3</strong> — checkable in principle, no check found.</li>
+<li><strong>U</strong> — no executable procedure could settle the claim.</li>
+</ul>
+<p><strong>The checkability rule</strong>, the only place judgement enters: a claim is checkable in principle
+if and only if its predicate names a finite observable — an exit code, a parsed value from a
+documented command, a registry record, a file property, or a numeric threshold with a
+comparator. Unthresholded evaluatives, maturity labels and endorsements are not.</p>
+<p><strong>Corpus.</strong> Two strata enumerated in full through the GitHub search API on 2027-01-01:
+<code>language:python stars:8000..19999 fork:false archived:false pushed:&gt;2026-01-01</code> (728
+repositories) and the same filter for <code>typescript</code> (631). The star band was chosen so the
+whole population fits inside one enumerable result set (GitHub exposes at most 1,000 results
+per query) and is wide enough that no project was picked for its fame. Repositories above
+200 MB were excluded before sampling. From the eligible lists, 40 per stratum were drawn with
+<code>random.Random(20270101).sample</code>. All 80 were fetched; 79 were measurable; 71 contained
+extractable claims and are the sample reported here.</p>
+<p><strong>Tree integrity.</strong> Each repository is fetched as a single archive at a recorded commit and
+verified by gzip integrity, extraction, a README check and a non-trivial file count. The
+first attempt at this measurement used <code>git clone --depth 1</code>; 31 of 78 checkouts failed an
+integrity check, one with 1,978 tracked files missing from the working tree while HEAD still
+matched the remote. Every affected repository was re-fetched and re-measured. The instrument
+never executes project code, never installs anything, and never writes to the repository
+under measurement.</p>
+<h2>3. Results</h2>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Units</th>
+<th>Share of checkable claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1, documentation itself executed</td>
+<td>121</td>
+<td>4.6%</td>
+</tr>
+<tr>
+<td>E2, equivalent check exists</td>
+<td>1,184</td>
+<td>44.8%</td>
+</tr>
+<tr>
+<td>E3, checkable and unchecked</td>
+<td>1,341</td>
+<td>50.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Pooled MET share of checkable claims is 49.3% (95% interval by cluster bootstrap over
+repositories: 38.5%–61.1%). The pooled figure is not the finding, because units cluster:
+the three largest repositories contribute 28% of all units.</p>
+<p>Per repository, the median share of checkable claims with any check behind them is 31.2%
+(mean 36.2%, interquartile range 0%–60%). Twenty-one of 71 repositories have no check behind
+any checkable claim. Two of 71 execute any of their documentation as written, and one of
+those two supplies 104 of the 121 E1 units.</p>
+<p>By claim type:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Units</th>
+<th>MET share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration example</td>
+<td>822</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>Capability statement</td>
+<td>535</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>API usage example</td>
+<td>608</td>
+<td>87.8%</td>
+</tr>
+<tr>
+<td>CLI invocation</td>
+<td>392</td>
+<td>91.3%</td>
+</tr>
+<tr>
+<td>Documented output</td>
+<td>124</td>
+<td>1.6%</td>
+</tr>
+<tr>
+<td>Install line</td>
+<td>75</td>
+<td>5.3%</td>
+</tr>
+<tr>
+<td>Version compatibility</td>
+<td>58</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>Evaluative and status claims</td>
+<td>111</td>
+<td>not checkable</td>
+</tr>
+</tbody>
+</table>
+<p>Two patterns are worth naming. Documented <strong>output</strong> is almost never compared: 1.6% of the
+124 output blocks are executed with their expected output. Documented <strong>configuration</strong> is
+validated for 12.8% of 822 blocks. The claims projects are most confident about in prose —
+that an example works, that a config key does something — are the ones least often attached
+to a check.</p>
+<h2>4. Reliability: three blind audits, one failure</h2>
+<p>Every classification in this paper was re-checked by a blind second pass: 60 units per audit,
+30 drawn from the machine-checkable bucket and 30 from the uncheckable bucket, machine labels
+stripped, re-classified by hand against the written rules.</p>
+<table>
+<thead>
+<tr>
+<th>Audit</th>
+<th>Checkable bucket</th>
+<th>Uncheckable bucket</th>
+<th>Kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>29/30 correct, 1 not a claim</td>
+<td>9/30 uncheckable, 4 checkable, 17 not claims</td>
+<td>0.757</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30/30 correct, 0 not claims</td>
+<td>11/30 uncheckable, 11 checkable, 8 not claims</td>
+<td>0.536</td>
+</tr>
+<tr>
+<td>5</td>
+<td>29/30 correct, 1 not a claim</td>
+<td>9/30 uncheckable, 14 checkable, 7 not claims</td>
+<td>0.418</td>
+</tr>
+</tbody>
+</table>
+<p>The checkable side is stable: across three independent samples, 88 of 90 units the
+instrument called checkable were claims and checkable in principle. <strong>Every number in this
+paper rests on that side.</strong></p>
+<p>The uncheckable side failed. Only about a third of the units the instrument calls
+uncheckable survive a blind read, and adding claim patterns did not fix it: each fix lowered
+the share of non-claims and left the agreement where it was. The remaining errors are
+semantic. A sentence that carries an evaluative word and a behavioural statement at once —
+"ioredis sends commands one by one", "peer-to-peer synchronisation is supported, commonlib
+owns the transport lifecycle" — is typed by the evaluative word. That is a limit of
+mechanical classification at sentence granularity, not a missing rule. <strong>The uncheckable
+share (4.0% of units in this run) is therefore reported as not measured.</strong> It appears in the
+data and nowhere in the claims.</p>
+<p>The sequence is itself a result, and worth stating for anyone who will try this next. Three
+successive rule sets were written, each removing a specific class of error found by the
+previous audit: changelog lines and fragments, then sentences about other projects, then
+sentences that name a capability in passing. The non-claim rate fell at every step. The
+agreement did not rise; it fell, from 0.757 to 0.536 to 0.418. Each fix moved the boundary
+between the two buckets and re-cut the population the audit sampled, while the class of
+error that remained — one sentence, two kinds of claim — stayed untouched. More patterns
+will not fix it. A pattern engine can be taught the three sentences quoted above; it cannot
+be taught the class of them without a semantic model, and a measurement whose reliability
+depends on the sentence mix of its corpus is not a measurement anyone should quote.</p>
+<h2>5. What this does not show</h2>
+<ul>
+<li>It measures whether a check exists, not whether it passes. A repository can wire its docs
+  into doctest machinery and still be failing.</li>
+<li>Static analysis only: no project code is executed, so "the documented command works" is
+  never verified, only "a command that would test it exists".</li>
+<li>E2 for API examples and CLI invocations is an API-coverage proxy, not a documentation test.
+  The honest headline is E1 and the per-repository median.</li>
+<li>Prose claims are extracted and graded but not reliably classifiable; only code-block claims
+  carry the finding.</li>
+<li>The code-block numbers depend on which code blocks a project writes, not on how much prose
+  it writes, so a corpus with a different prose density would move the prose figures and
+  leave the code-block figures where they are. A corpus with different <em>code-block</em> density —
+  reference documentation full of examples, for instance, rather than tutorial prose — would
+  move both, and this sample cannot say by how much.</li>
+<li>Two ecosystems, one star band, one year of activity. 71 repositories drawn from two
+  enumerable strata. This is not the field.</li>
+</ul>
+<h2>6. Reproduction</h2>
+<p>The instrument is a single Python file with no dependencies. Given a checkout:</p>
+<pre><code>python3 docclaims.py path/to/repo --json out.json
+</code></pre>
+<p>It prints, for that repository, the claim units, their types, their evidence grade, and the
+sentence or file that justifies each grade. The corpus script enumerates the two frames,
+samples with the recorded seed, fetches each repository as an archive at a recorded commit,
+and reproduces the tables in this paper. Every per-repository result is stored as JSON.</p>
+<h2>7. Related work, incomplete</h2>
+<p>Literate programming and doc-testing tooling (doctest, Sphinx doctest, mdBook test, Sybil,
+<code>cargo test --doc</code>, Go examples) provide the execution mechanisms this paper measures the use
+of. Documentation-quality research and documentation-linting tools address readability,
+completeness and style rather than executability. A systematic literature review has not been
+done for this draft; that is a known gap, not a claim of novelty over work I have not read.</p></section>
+<hr>
+<section id="spec"><h2 style="border:0;padding:0">The spec, in ten minutes</h2>
+<p><code>docclaims</code> measures how much of a repository's own documentation is attached to a check that
+would fail if the documentation were wrong. This file is the whole method. If you only read
+one thing, read section 4, because it is the part that decides whether a number from this
+tool means anything.</p>
+<h2>1. What counts as a claim</h2>
+<p>A <strong>claim unit</strong> is one of:</p>
+<ul>
+<li>a fenced code block in a documentation file that refers to the project: an install command
+  naming it, an invocation of its binary, an import or call of its API, or a block showing
+  its output;</li>
+<li>an inline command that names it;</li>
+<li>a prose sentence that matches a fixed pattern family (compatibility, dependencies,
+  licence, performance, security, scale, status, endorsement, quality, capability).</li>
+</ul>
+<p>Blocks that do not refer to the project are not claims about it and are dropped. Identical
+blocks and repeated prose forms count once per repository: repetition is not extra claim
+volume.</p>
+<p>Documentation files are <code>README.*</code>, other top-level Markdown and reStructuredText except
+changelogs, contribution guides, licences and community notes, then <code>docs/</code>, <code>doc/</code>,
+<code>documentation/</code>, <code>site/docs/</code>, <code>website/docs/</code>, <code>book/src/</code>, <code>guide/</code>; at most 40 files,
+400 KB each. Code comments and docstrings are out of scope.</p>
+<h2>2. What counts as a check</h2>
+<p>Each unit gets exactly one grade:</p>
+<table>
+<thead>
+<tr>
+<th>Grade</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1</strong></td>
+<td>The documented artifact itself is executed: the documentation file is wired into doctest machinery (<code>--doctest-glob</code>, Sphinx doctest, <code>mdbook test</code>, Sybil), or the exact documented command appears in CI or a Dockerfile.</td>
+</tr>
+<tr>
+<td><strong>E2</strong></td>
+<td>An equivalent check exists elsewhere: a test exercises the same two distinctive API identifiers, the documented version is in the CI matrix, the LICENSE file matches the licence claimed, a benchmark harness exists, a test asserts the dependency property.</td>
+</tr>
+<tr>
+<td><strong>E3</strong></td>
+<td>Checkable in principle; no check found.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>No executable procedure could settle the claim.</td>
+</tr>
+</tbody>
+</table>
+<p>The tool is static. It never executes project code, never installs anything, never writes to
+the repository.</p>
+<h2>3. The checkability rule</h2>
+<p>The only place judgement enters, written down so it can be argued with:</p>
+<blockquote>
+<p>A claim is checkable in principle if and only if its predicate names a finite observable:
+an exit code, a parsed value from a documented command, a registry record, a file property,
+or a numeric threshold with a comparator.</p>
+</blockquote>
+<p>Unthresholded evaluatives ("blazing fast"), maturity labels ("production-ready") and
+endorsements ("used by thousands") are not checkable.</p>
+<h2>4. Where the numbers are reliable, and where they are not</h2>
+<p>The tool reports two buckets, and they are not equally trustworthy. This is measured, not
+asserted. Three blind audits of 60 units each (30 from each bucket, machine labels hidden,
+re-classified by hand against section 3):</p>
+<table>
+<thead>
+<tr>
+<th>Audit</th>
+<th>Checkable bucket</th>
+<th>Uncheckable bucket</th>
+<th>Kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>29/30 correct</td>
+<td>9/30 survived</td>
+<td>0.757</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30/30 correct</td>
+<td>11/30 survived</td>
+<td>0.536</td>
+</tr>
+<tr>
+<td>3</td>
+<td>29/30 correct</td>
+<td>9/30 survived</td>
+<td>0.418</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Code-block claims audited clean: 88 of 90 across three samples.</strong> Quote those.
+<strong>Prose claims did not: about one in three survives a blind read.</strong> The uncheckable share is
+an upper bound, not a measurement. More patterns did not fix it and will not: the remaining
+errors are sentences that carry an evaluative word and a behavioural statement at once, which
+is a semantic problem, not a lexical one.</p>
+<p>The tool prints this boundary on every run, in the output and in the Markdown report, so
+nobody quotes the prose figure as if it were as solid as the other.</p>
+<h2>5. Reading the output</h2>
+<pre><code>python3 docclaims.py path/to/repo
+
+myproject: 63 claim units
+  code-block claims    33  met 51.5% of checkable   [RELIABLE: 88/90 correct in three blind audits]
+  prose claims         30  met 69.2% of checkable   [NOT RELIABLE: about 1 in 3 survives a blind read]
+  executed as written (E1): 0 code-block units, 0 prose units
+</code></pre>
+<p><code>--json out.json</code> gives every unit with its type, grade, file, line and the evidence string
+that justifies the grade. <code>--md out.md</code> gives the same as a report.</p>
+<h2>6. What the tool cannot see</h2>
+<ul>
+<li>Whether a check passes. A repository can wire its docs into doctest machinery and still be
+  failing.</li>
+<li>Anything in code comments or docstrings.</li>
+<li>Whether a documented command actually works, only whether a check that would test it exists.</li>
+<li>Anything about prose claims beyond section 4.</li>
+</ul>
+<h2>7. Reference</h2>
+<p><code>paper.md</code> in this repository reports the measurement: 71 repositories sampled from two
+enumerable strata, 2,757 claim units, 4.6% of checkable claims executed as written, median
+repository 31%, 2 of 71 with any documentation executed at all. <code>PREREGISTRATION.md</code> is the
+design frozen before the corpus was read; <code>DEVIATIONS.md</code> is every change made after that,
+including two bugs that would have produced confident false findings.</p></section>
+<hr>
+<section id="results"><h2 style="border:0;padding:0">Results and reliability</h2>
+<p>Run 5, 2027-01-01, final for this dataset. Instrument <code>docclaims.py</code> (static: never executes project code). Design: PREREGISTRATION.md. Every change after freezing: DEVIATIONS.md.</p>
+<h2>Corpus</h2>
+<ul>
+<li>Frame A (Python): <code>language:python stars:8000..19999 fork:false archived:false pushed:&gt;2026-01-01</code> - 728 repositories enumerated; 602 eligible after the pre-registered &gt;200 MB exclusion.</li>
+<li>Frame B (TypeScript): same filter - 631 enumerated; 472 eligible.</li>
+<li>Sample: <code>random.Random(20270101).sample(eligible, 40)</code> per stratum, 80 total; 79 fetched and measured, 1 never verified.</li>
+<li>Included: 71 repositories; 8 excluded (no extractable claim or failed verification).</li>
+</ul>
+<h2>Distribution (pooled, 2757 claim units)</h2>
+<table>
+<thead>
+<tr>
+<th>outcome</th>
+<th>units</th>
+<th>share of checkable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 - the documented artifact itself is executed</td>
+<td>121</td>
+<td>4.6%</td>
+</tr>
+<tr>
+<td>E2 - an equivalent check exists elsewhere</td>
+<td>1184</td>
+<td>44.7%</td>
+</tr>
+<tr>
+<td>E3 - checkable, no check</td>
+<td>1341</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>U - no command could settle it</td>
+<td>111</td>
+<td>4.0% of all units (NOT RELIABLE, see audits)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>MET share of checkable claims: 49.3%, 95% cluster bootstrap [38.5%, 61.1%]</li>
+<li>E1 share: 4.6% [0.0%, 15.7%]</li>
+<li>Per repository: median met share 31.2%, mean 36.2%, IQR 0.0%-60.0%; 21 of 71 repositories have no check behind any checkable claim; 2 of 71 execute any documentation as written.</li>
+</ul>
+<h2>By claim type</h2>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>units</th>
+<th>E1</th>
+<th>E2</th>
+<th>E3</th>
+<th>U</th>
+<th>met share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONFIG</td>
+<td>822</td>
+<td>0</td>
+<td>105</td>
+<td>717</td>
+<td>0</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>USAGE</td>
+<td>608</td>
+<td>119</td>
+<td>415</td>
+<td>74</td>
+<td>0</td>
+<td>87.8%</td>
+</tr>
+<tr>
+<td>CAPABILITY</td>
+<td>535</td>
+<td>0</td>
+<td>271</td>
+<td>264</td>
+<td>0</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>392</td>
+<td>0</td>
+<td>358</td>
+<td>34</td>
+<td>0</td>
+<td>91.3%</td>
+</tr>
+<tr>
+<td>OUTPUT</td>
+<td>124</td>
+<td>2</td>
+<td>0</td>
+<td>122</td>
+<td>0</td>
+<td>1.6%</td>
+</tr>
+<tr>
+<td>INSTALL</td>
+<td>75</td>
+<td>0</td>
+<td>4</td>
+<td>71</td>
+<td>0</td>
+<td>5.3%</td>
+</tr>
+<tr>
+<td>COMPAT</td>
+<td>58</td>
+<td>0</td>
+<td>8</td>
+<td>50</td>
+<td>0</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>STATUS</td>
+<td>45</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>45</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SECURITY_EVAL</td>
+<td>26</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>26</td>
+<td>-</td>
+</tr>
+<tr>
+<td>QUALITY</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>23</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PERF_EVAL</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SECURITY_OBS</td>
+<td>10</td>
+<td>0</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>90.0%</td>
+</tr>
+<tr>
+<td>ENDORSE</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>-</td>
+</tr>
+<tr>
+<td>DEPS</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>LICENSE</td>
+<td>5</td>
+<td>0</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>80.0%</td>
+</tr>
+<tr>
+<td>DEPS_OBS</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>SCALE</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>PERF_NUM</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>METRIC</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<h2>The three audits, and what they settle</h2>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>checkable bucket</th>
+<th>uncheckable bucket</th>
+<th>kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>29/30 correct, 1 not a claim</td>
+<td>9/30 uncheckable, 4 checkable, 17 not claims</td>
+<td>0.757</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30/30 correct, 0 not a claim</td>
+<td>11/30 uncheckable, 11 checkable, 8 not claims</td>
+<td>0.536</td>
+</tr>
+<tr>
+<td>5</td>
+<td>29/30 correct, 1 not a claim</td>
+<td>9/30 uncheckable, 14 checkable, 7 not claims</td>
+<td>0.418</td>
+</tr>
+</tbody>
+</table>
+<p>What this settles:
+- The checkable side is stable and clean: across three independent blind samples, 88 of 90 units the instrument called checkable were claims and checkable in principle. The E1/E2/E3 distribution rests on that side and is the finding.
+- The uncheckable side is not reliable: only about a third of the units the instrument calls uncheckable survive a blind read, and adding patterns did not fix it (kappa 0.757 -&gt; 0.536 -&gt; 0.418). The remaining errors are semantic: a sentence that carries an evaluative word and a behavioural statement at once ("ioredis sends commands one by one", "P2P sync is supported, commonlib owns the transport lifecycle") is typed by the evaluative word. That is not a rule-set gap; it is a limit of mechanical classification at sentence granularity.
+- Therefore the paper reports the checkable side and reports the uncheckable share as not measured, with the audit numbers that say why. The U column stays in the data and out of the claims.</p>
+<h2>What the method cannot see</h2>
+<ul>
+<li>It measures whether a check exists, not whether it passes.</li>
+<li>Code comments and docstrings are out of scope; only README and docs/.</li>
+<li>Static only: no project code is executed.</li>
+<li>E2 for USAGE/CLI is an API-coverage proxy, not a documentation test. The honest headline is E1 and the per-repository median.</li>
+<li>Prose claims are extracted and graded but not reliably classifiable; only the code-block claims carry the finding.</li>
+<li>Python and TypeScript only, 8k-20k stars, pushed within the last year. 71 repositories from two enumerable strata; not the field.</li>
+</ul></section>
+</main></body></html>
