@@ -11,12 +11,12 @@ Run 5, 2027-01-01, final for this dataset. Instrument `docclaims.py` (static: ne
 
 ## Distribution (pooled, 2757 claim units)
 
-| outcome | units | share of checkable |
+| outcome | units | share |
 |---|---|---|
-| E1 - the documented artifact itself is executed | 121 | 4.6% |
-| E2 - an equivalent check exists elsewhere | 1184 | 44.7% |
-| E3 - checkable, no check | 1341 | 50.7% |
-| U - no command could settle it | 111 | 4.0% of all units (NOT RELIABLE, see audits) |
+| E1 - the documentation itself is executed by a test | 121 | 4.6% of checkable claims |
+| E2 - an equivalent check exists elsewhere (a test, the CI matrix, the licence file) | 1184 | 44.7% of checkable claims |
+| E3 - checkable in principle, but nothing checks it | 1341 | 50.7% of checkable claims |
+| U - not checkable in principle: no command could settle it | 111 | 4.0% of all units (NOT RELIABLE, see audits) |
 
 - MET share of checkable claims: 49.3%, 95% cluster bootstrap [38.5%, 61.1%]
 - E1 share: 4.6% [0.0%, 15.7%]

@@ -38,6 +38,14 @@ RETIRED = {
 }
 
 
+# Each grade's row label must say what the grade means without help from the paragraph above.
+LABEL_RULES = {
+    'E1': 'executed',
+    'E2': 'equivalent check',
+    'E3': 'nothing checks it',
+    'U': 'no command could settle it',
+}
+
 CHECKABLE = 2646      # run 5: E1 + E2 + E3
 UNITS = 2757
 COUNTS = {121: 'E1', 1184: 'E2', 1341: 'E3'}
@@ -80,6 +88,13 @@ def main():
                 line = text[:m.start()].count('\n') + 1
                 failures.append('%s:%d: "%s" - %s' % (name, line, m.group(0), why))
         failures.extend(share_failures(name, text))
+        for line in text.splitlines():
+            if not line.startswith('|'):
+                continue
+            for grade, must in LABEL_RULES.items():
+                if re.match(r'^\|\s*\**%s\**\s*[-\u2013|]' % grade, line) and must not in line.lower():
+                    failures.append('%s: the %s row does not say "%s" in its own label' %
+                                    (name, grade, must))
         for value, why in RETIRED.items():
             if value in text:
                 line = text[:text.index(value)].count('\n') + 1

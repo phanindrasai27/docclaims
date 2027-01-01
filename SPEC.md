@@ -31,10 +31,10 @@ Each unit gets exactly one grade:
 
 | Grade | Meaning |
 |---|---|
-| **E1** | The documented artifact itself is executed: the documentation file is wired into doctest machinery (`--doctest-glob`, Sphinx doctest, `mdbook test`, Sybil), or the exact documented command appears in CI or a Dockerfile. |
+| **E1** | The documentation itself is executed by a test: the documentation file is wired into doctest machinery (`--doctest-glob`, Sphinx doctest, `mdbook test`, Sybil), or the exact documented command appears in CI or a Dockerfile. |
 | **E2** | An equivalent check exists elsewhere: a test exercises the same two distinctive API identifiers, the documented version is in the CI matrix, the LICENSE file matches the licence claimed, a benchmark harness exists, a test asserts the dependency property. |
-| **E3** | Checkable in principle; no check found. |
-| **U** | No executable procedure could settle the claim. |
+| **E3** | Checkable in principle, but nothing checks it: no test, no CI step, no doctest. |
+| **U** | Not checkable in principle: no command could settle it. |
 
 The tool is static. It never executes project code, never installs anything, never writes to
 the repository.

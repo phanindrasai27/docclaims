@@ -110,24 +110,29 @@ under measurement.</p>
 <tr>
 <th>Outcome</th>
 <th>Units</th>
-<th>Share of checkable claims</th>
+<th>Share</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>E1, documentation itself executed</td>
+<td>E1 - the documentation itself is executed by a test</td>
 <td>121</td>
-<td>4.6%</td>
+<td>4.6% of checkable claims</td>
 </tr>
 <tr>
-<td>E2, equivalent check exists</td>
+<td>E2 - an equivalent check exists elsewhere (a test, the CI matrix, the licence file)</td>
 <td>1,184</td>
-<td>44.7%</td>
+<td>44.7% of checkable claims</td>
 </tr>
 <tr>
-<td>E3, checkable and unchecked</td>
+<td>E3 - checkable in principle, but nothing checks it</td>
 <td>1,341</td>
-<td>50.7%</td>
+<td>50.7% of checkable claims</td>
+</tr>
+<tr>
+<td>U - not checkable in principle: no command could settle it</td>
+<td>111</td>
+<td>4.0% of all units</td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +323,7 @@ changelogs, contribution guides, licences and community notes, then <code>docs/<
 <tbody>
 <tr>
 <td><strong>E1</strong></td>
-<td>The documented artifact itself is executed: the documentation file is wired into doctest machinery (<code>--doctest-glob</code>, Sphinx doctest, <code>mdbook test</code>, Sybil), or the exact documented command appears in CI or a Dockerfile.</td>
+<td>The documentation itself is executed by a test: the documentation file is wired into doctest machinery (<code>--doctest-glob</code>, Sphinx doctest, <code>mdbook test</code>, Sybil), or the exact documented command appears in CI or a Dockerfile.</td>
 </tr>
 <tr>
 <td><strong>E2</strong></td>
@@ -326,11 +331,11 @@ changelogs, contribution guides, licences and community notes, then <code>docs/<
 </tr>
 <tr>
 <td><strong>E3</strong></td>
-<td>Checkable in principle; no check found.</td>
+<td>Checkable in principle, but nothing checks it: no test, no CI step, no doctest.</td>
 </tr>
 <tr>
 <td><strong>U</strong></td>
-<td>No executable procedure could settle the claim.</td>
+<td>Not checkable in principle: no command could settle it.</td>
 </tr>
 </tbody>
 </table>
@@ -426,27 +431,27 @@ including two bugs that would have produced confident false findings.</p></secti
 <tr>
 <th>outcome</th>
 <th>units</th>
-<th>share of checkable</th>
+<th>share</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>E1 - the documented artifact itself is executed</td>
+<td>E1 - the documentation itself is executed by a test</td>
 <td>121</td>
-<td>4.6%</td>
+<td>4.6% of checkable claims</td>
 </tr>
 <tr>
-<td>E2 - an equivalent check exists elsewhere</td>
+<td>E2 - an equivalent check exists elsewhere (a test, the CI matrix, the licence file)</td>
 <td>1184</td>
-<td>44.7%</td>
+<td>44.7% of checkable claims</td>
 </tr>
 <tr>
-<td>E3 - checkable, no check</td>
+<td>E3 - checkable in principle, but nothing checks it</td>
 <td>1341</td>
-<td>50.7%</td>
+<td>50.7% of checkable claims</td>
 </tr>
 <tr>
-<td>U - no command could settle it</td>
+<td>U - not checkable in principle: no command could settle it</td>
 <td>111</td>
 <td>4.0% of all units (NOT RELIABLE, see audits)</td>
 </tr>

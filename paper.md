@@ -90,11 +90,12 @@ under measurement.
 
 ## 3. Results
 
-| Outcome | Units | Share of checkable claims |
+| Outcome | Units | Share |
 |---|---|---|
-| E1, documentation itself executed | 121 | 4.6% |
-| E2, equivalent check exists | 1,184 | 44.7% |
-| E3, checkable and unchecked | 1,341 | 50.7% |
+| E1 - the documentation itself is executed by a test | 121 | 4.6% of checkable claims |
+| E2 - an equivalent check exists elsewhere (a test, the CI matrix, the licence file) | 1,184 | 44.7% of checkable claims |
+| E3 - checkable in principle, but nothing checks it | 1,341 | 50.7% of checkable claims |
+| U - not checkable in principle: no command could settle it | 111 | 4.0% of all units |
 
 Pooled MET share of checkable claims is 49.3% (95% interval by cluster bootstrap over
 repositories: 38.5%–61.1%). The pooled figure is not the finding, because units cluster:
