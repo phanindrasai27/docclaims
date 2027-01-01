@@ -20,10 +20,12 @@ measures how many of those statements are attached to a check that would fail if
 statement were false. From two fully enumerated strata of active Python and TypeScript
 repositories on GitHub (8,000–19,999 stars), 40 repositories were sampled from each with a
 rule fixed before any repository was read; 71 yielded measurable claims. Across 2,757 claim
-units, 121 (4.6% of checkable claims) are backed by a check that runs the documentation
-itself, 1,184 (44.8%) are backed by an equivalent check elsewhere, and 1,341 (50.7%) have
-no check at all. The median repository has a check behind 31% of what it claims; 21 of 71
-have none behind anything.
+units, 2,646 are checkable in principle. Of those, 121 (4.6%) are backed by a check that runs
+the documentation itself, 1,184 (44.7%) are backed by an equivalent check elsewhere, and
+1,341 (50.7%) have no check at all; those percentages are shares of the checkable claims and
+sum to 100% up to rounding. The remaining 111 units (4.0% of all units) name no observable a
+command could settle. Per repository, the median share of checkable claims with a check
+behind them is 31.2%, and 21 of 71 repositories have no check behind any checkable claim.
 
 ## 1. The question
 
@@ -91,7 +93,7 @@ under measurement.
 | Outcome | Units | Share of checkable claims |
 |---|---|---|
 | E1, documentation itself executed | 121 | 4.6% |
-| E2, equivalent check exists | 1,184 | 44.8% |
+| E2, equivalent check exists | 1,184 | 44.7% |
 | E3, checkable and unchecked | 1,341 | 50.7% |
 
 Pooled MET share of checkable claims is 49.3% (95% interval by cluster bootstrap over

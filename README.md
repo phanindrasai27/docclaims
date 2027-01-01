@@ -3,8 +3,9 @@
 How much of what a project says about itself is backed by something that runs?
 
 Two of seventy-one active Python and TypeScript projects with 8,000 to 20,000 stars on
-GitHub run any of their own documentation. The median project has a check behind 31% of what it claims;
-21 of 71 have none behind anything. That is the finding. The method, the audits that make it
+GitHub run any of their own documentation. Of the 2,757 claims they make, 2,646 can be checked
+by something at all; the median repository has a check behind 31.2% of those, and 21 of 71
+repositories have no check behind any of them. That is the finding. The method, the audits that make it
 survive scrutiny, and the one that failed are in [`paper.md`](paper.md).
 
 ## Run it on your own repository

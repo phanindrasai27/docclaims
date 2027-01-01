@@ -22,6 +22,10 @@ BANNED = [
     (r'most[- ]starred', 'the frame is an 8,000-20,000 star band, not "most-starred"'),
     (r'\btop[- ]starred\b', 'the frame is an 8,000-20,000 star band, not "top-starred"'),
     (r'\bthe most popular (Python|TypeScript) projects\b', 'the frame is a star band, not a popularity ranking'),
+    (r'\d+(?:\.\d+)?% of what (?:it|a project|the project|they) claims',
+     'state the denominator: the share is of checkable claims, not of all claims'),
+    (r'behind anything\b',
+     'say "no check behind any checkable claim": the denominator is the checkable claims'),
 ]
 
 # Superseded figures, with the run that produced them. None may appear on a page.
@@ -32,6 +36,35 @@ RETIRED = {
     '5.9%': 'uncheckable share, run 3',
     '7.1%': 'E1 share, run 1',
 }
+
+
+CHECKABLE = 2646      # run 5: E1 + E2 + E3
+UNITS = 2757
+COUNTS = {121: 'E1', 1184: 'E2', 1341: 'E3'}
+
+
+def share_failures(name, text):
+    """Every "<count> (<pct>%)" pair must match the share of the checkable claims."""
+    out = []
+    for count, label in COUNTS.items():
+        for m in re.finditer(r'%s\s*\(([0-9.]+)%%\)' % format(count, ','), text):
+            stated = float(m.group(1))
+            expected = round(100.0 * count / CHECKABLE, 1)
+            if abs(stated - expected) > 0.05:
+                out.append('%s: %s says %s%% but %d/%d is %.1f%%' %
+                           (name, label, m.group(1), count, CHECKABLE, expected))
+    for line in text.splitlines():
+        if '|' not in line:
+            continue
+        for count, label in COUNTS.items():
+            if format(count, ',') not in line:
+                continue
+            for pct in re.findall(r'([0-9]+\.[0-9])%', line):
+                expected = round(100.0 * count / CHECKABLE, 1)
+                if abs(float(pct) - expected) > 0.05:
+                    out.append('%s: table row for %s says %s%% but %d/%d is %.1f%%' %
+                               (name, label, pct, count, CHECKABLE, expected))
+    return out
 
 
 def main():
@@ -46,6 +79,7 @@ def main():
             for m in re.finditer(pattern, text, re.I):
                 line = text[:m.start()].count('\n') + 1
                 failures.append('%s:%d: "%s" - %s' % (name, line, m.group(0), why))
+        failures.extend(share_failures(name, text))
         for value, why in RETIRED.items():
             if value in text:
                 line = text[:text.index(value)].count('\n') + 1
